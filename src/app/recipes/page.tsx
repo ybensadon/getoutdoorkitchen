@@ -42,14 +42,14 @@ export default function RecipesPage() {
         <div className="wrap">
           <div className="sec-head" style={{ marginBottom: 24 }}>
             <div className="l"><p className="eyebrow">Browse by cooking method</p><h2 className="h2">What are you cooking on?</h2></div>
-            <div className="r"><span className="mcount">{RECIPES.length} recipes</span></div>
+            <div className="r">{RECIPES.length > 0 && <span className="mcount">{RECIPES.length} recipes</span>}</div>
           </div>
           <div className="methods">
             {RECIPE_METHODS.map((m) => (
               <Link key={m.slug} className="method" href={methodPath(m)}>
                 <Icon name={m.icon} />
                 <b>{m.name}</b>
-                <small>{recipesFor(m.slug).length} recipes</small>
+                {recipesFor(m.slug).length > 0 && <small>{recipesFor(m.slug).length} recipes</small>}
               </Link>
             ))}
           </div>

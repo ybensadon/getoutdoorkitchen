@@ -41,7 +41,7 @@ const CRITERIA: { n: string; icon: IconName; title: string; body: string }[] = [
   { n: "01", icon: "idea", title: "Outdoor kitchens on their own site", body: "We read each builder's own website and list the pages that show outdoor kitchen or BBQ island work, with the date we checked." },
   { n: "02", icon: "shield", title: "License checked", body: "Where the state publishes contractor licenses, we match the builder to the board's record and show the number and check date." },
   { n: "03", icon: "check", title: "Open data, no ratings", body: "Builders come from open business data (Overture Maps). We don't copy or show ratings or reviews from other sites." },
-  { n: "04", icon: "users", title: "No pay-to-rank", body: "Order is never for sale. It is based on the evidence above and distance from the city." },
+  { n: "04", icon: "users", title: "Distance from the city", body: "Builders that pass the checks above are listed in order of distance from the city center." },
 ];
 
 function LicenseLine({ c, state }: { c: ContractorCard; state: string }) {
@@ -250,12 +250,12 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             <div className="note">
               <Icon name="info" />
               <span>
-                Listings come from Overture Maps open data (CDLA-Permissive-2.0), checked against each builder&apos;s own website and, where the state publishes them, contractor license records. We don&apos;t show ratings or reviews, and no builder pays to be listed. Always confirm licenses and insurance before you hire.
+                Listings come from Overture Maps open data (CDLA-Permissive-2.0), checked against each builder&apos;s own website and, where the state publishes them, contractor license records. We don&apos;t show ratings or reviews. Always confirm licenses and insurance before you hire.
               </span>
             </div>
           </div>
           <aside className="side">
-            <PinPlot contractors={contractors} center={city} />
+            {contractors.some((c) => c.lat != null && c.lng != null) && <PinPlot contractors={contractors} center={city} />}
             <div className="hint">
               <b>Getting quotes, the direct way</b>
               Call two or three builders, share your sketch, and ask for an itemized written quote that covers structure, utilities, appliances and permits.{" "}
@@ -270,7 +270,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
           <div className="sec-head">
             <div className="l">
               <p className="eyebrow">How builders are chosen</p>
-              <h2 className="h2">Earned, not bought.</h2>
+              <h2 className="h2">How we pick builders.</h2>
             </div>
             <div className="r">
               <Link className="link" href="/contractors/how-we-choose">Full methodology <Arrow /></Link>

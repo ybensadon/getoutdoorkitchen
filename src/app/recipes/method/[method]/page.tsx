@@ -61,14 +61,14 @@ export default async function MethodPage({ params }: PageProps<"/recipes/method/
               <p className="eyebrow">Recipes · {m.name}</p>
               <h1 className="h1" style={{ marginTop: 12 }}>{m.name} <i>recipes.</i></h1>
             </div>
-            <div className="r"><span className="mcount">{list.length} recipes</span></div>
+            <div className="r">{list.length > 0 && <span className="mcount">{list.length} recipes</span>}</div>
           </div>
           <div className="methods">
             {RECIPE_METHODS.map((x) => (
               <Link key={x.slug} className={"method" + (x.slug === m.slug ? " on" : "")} href={methodPath(x)} aria-current={x.slug === m.slug ? "page" : undefined}>
                 <Icon name={x.icon} />
                 <b>{x.name}</b>
-                <small>{recipesFor(x.slug).length} recipes</small>
+                {recipesFor(x.slug).length > 0 && <small>{recipesFor(x.slug).length} recipes</small>}
               </Link>
             ))}
           </div>

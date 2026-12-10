@@ -8,14 +8,14 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   path: "/contractors/how-we-choose",
   title: "How we choose outdoor kitchen builders",
-  description: "The criteria behind our city lists of outdoor kitchen builders: outdoor-kitchen evidence, license status from state boards, and whether the listing is paid.",
+  description: "The criteria behind our city lists of outdoor kitchen builders: outdoor-kitchen evidence, license status from state boards, and distance from the city center.",
 });
 
 const CRITERIA: { n: string; icon: IconName; title: string; body: string }[] = [
   { n: "01", icon: "idea", title: "Outdoor kitchens, not just patios", body: "A builder is listed only if its own website has outdoor kitchen or BBQ island work: a page about it, or repeated mentions. We link the pages we found and the date we checked them." },
   { n: "02", icon: "shield", title: "License status", body: "Where a state board publishes contractor records we can check, the license must be active, and we show the number, the board and the check date. Where a state has no license for this work, we say so and cite the source." },
   { n: "03", icon: "check", title: "Open data, still operating", body: "Builders come from the open Overture Maps places dataset, which includes Foursquare open places. Places marked closed are dropped. We don't show star ratings or reviews from other sites." },
-  { n: "04", icon: "users", title: "Not paid placements", body: "Order is set by the checks above and distance from the city center. No one pays to be listed or ranked. If we ever offer paid features, they will be clearly labeled as paid." },
+  { n: "04", icon: "users", title: "Distance from the city", body: "Builders that pass the checks above are ordered by distance from the city center." },
 ];
 
 const STATES: [string, string][] = [
@@ -41,7 +41,7 @@ export default function HowWeChoose() {
           <div className="soon-head">
             <div className="t">
               <p className="eyebrow">How recommendations are chosen</p>
-              <h1 className="h1">Earned on the <i>criteria.</i></h1>
+              <h1 className="h1">How we <i>pick builders.</i></h1>
               <p className="lede">Every builder on a city list shows why it is there: the outdoor kitchen pages on its own site, its license record where one exists, and when we last checked. These are the checks, in order of weight.</p>
             </div>
             <div className="m">

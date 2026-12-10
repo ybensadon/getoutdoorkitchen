@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
-    "lint": "eslint",
+    "lint": "eslint && node scripts/check-placeholders.mjs",
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
@@ -14,7 +14,9 @@
     "ingest:licenses": "node scripts/ingest/licenses.mjs",
     "ingest:photos": "node scripts/ingest/photos.mjs",
     "ingest:recipes-support": "node scripts/ingest/recipes-support.mjs",
-    "test": "node --test --experimental-strip-types --no-warnings \"tests/*.test.mjs\""
+    "test": "node --test --experimental-strip-types --no-warnings \"tests/*.test.mjs\"",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:placeholders:built": "node scripts/check-placeholders.mjs --built"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.1-r.1",

@@ -5,7 +5,7 @@
 // Files are self-hosted copies, resized from the mock's img/ folder. Never hotlink.
 // Only photos listed here may render, and every render shows the credit.
 
-export type PhotoKey = "hero" | "ok_pool" | "ok_island" | "ok_pergola" | "ok_steel" | "pizza_oven" | "pizza_paddle" | "brisket" | "asado_fire" | "shawarma_wrap" | "ok_bar" | "ok_dining" | "ok_fireplace" | "ok_plants" | "grill_veg" | "ok_glass" | "grill_garden";
+export type PhotoKey = "hero" | "ok_pool" | "ok_island" | "ok_pergola" | "ok_steel" | "pizza_oven" | "pizza_paddle" | "brisket" | "asado_fire" | "shawarma_wrap" | "ok_bar" | "ok_dining" | "ok_fireplace" | "ok_plants" | "grill_veg" | "ok_glass" | "grill_garden" | "ok_covered";
 
 export interface LicensedPhoto {
   src: string;
@@ -46,6 +46,7 @@ export const PHOTOS: Record<PhotoKey, LicensedPhoto> = {
   grill_veg: { ...LICENSE, src: "/photos/grill-veg.jpg", width: 1100, height: 734, title: "A person is cooking food on a grill", photographer: "Jeremy Bishop", handle: "jeremybishop", sourceUrl: "https://unsplash.com/photos/a-person-is-cooking-food-on-a-grill-ifyCg2yVOSk" },
   ok_glass: { ...LICENSE, src: "/photos/ok-glass.jpg", width: 1100, height: 735, title: "Clear drinking glass on brown wooden table", photographer: "luana niemann", handle: "luana_niemann", sourceUrl: "https://unsplash.com/photos/clear-drinking-glass-on-brown-wooden-table-JKEu3R4RCkk" },
   grill_garden: { ...LICENSE, src: "/photos/grill-garden.avif", width: 1600, height: 2400, title: "Fire burning under a grill grate in a green yard", photographer: "zeliha turk", handle: "zaliha", sourceUrl: "https://unsplash.com/photos/fire-burning-under-a-grill-grate-in-a-green-yard--Cm583Ww2vo" },
+  ok_covered: { ...LICENSE, src: "/photos/ok-covered.avif", width: 1800, height: 1201, title: "A covered patio with a grill and a table", photographer: "Brian Wangenheim", handle: "brianwangenheim", sourceUrl: "https://unsplash.com/photos/a-covered-patio-with-a-grill-and-a-table-YcPm9Z9b2m0" },
 };
 
 export const UTM = "utm_source=getoutdoorkitchen&utm_medium=referral";

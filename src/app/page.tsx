@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
+import { HeroRotator } from "@/components/HeroRotator";
+import { HERO_SLIDES } from "@/lib/hero";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
-import { MAP_PLACEHOLDER_CITIES, RECIPE_METHODS } from "@/lib/site";
+import { RECIPE_METHODS } from "@/lib/site";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
 import type { IconName } from "@/lib/icons";
@@ -47,13 +49,6 @@ const MINI_APPS: [IconName, string, boolean][] = [
   ["kamado", "Kamado", false], ["asado", "Asado grill", false], ["shawarma", "Shawarma spit", false], ["burner", "Side burner", false], ["hood", "Vent hood", false],
 ];
 
-const CITY_PINS = [
-  { left: "30%", top: "28%" },
-  { left: "68%", top: "40%" },
-  { left: "40%", top: "64%" },
-  { left: "74%", top: "78%" },
-];
-
 export default async function Home() {
   const liveCities = await indexableCityStatuses();
   const orgLd = {
@@ -74,8 +69,7 @@ export default async function Home() {
     <div className="pg-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(orgLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteLd)} />
-      <section className="hero">
-        <Photo k="hero" alt="Outdoor kitchen bar and stools beneath old trees" pos="50% 55%" priority sizes="100vw" />
+      <HeroRotator slides={HERO_SLIDES}>
         <div style={{ position: "absolute", inset: 0, zIndex: 2 }}>
           <Embers n={16} />
         </div>
@@ -103,7 +97,7 @@ export default async function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroRotator>
 
       <section className="sec">
         <div className="wrap">
@@ -260,31 +254,16 @@ export default async function Home() {
                 <button className="btn btn-clay" type="submit">Search</button>
               </label>
             </form>
-            <div className="how">
-              <div><b>License checks</b><span>Planned: checked against state license boards where they publish licenses, with the date of the check.</span></div>
-              <div><b>Built portfolio</b><span>Planned: outdoor kitchen work on the builder&apos;s own site, not just patios.</span></div>
-              <div><b>No paid ranking today</b><span>Rankings are not paid placements. Any paid feature would be clearly labeled.</span></div>
-            </div>
           </div>
           <div className="r">
-            <div className="mapcard" role="img" aria-label="Map placeholder with example city labels">
-              <svg className="m" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#D8CDB9" strokeWidth="1" /></pattern>
-                </defs>
-                <rect width="600" height="440" fill="url(#gr)" />
-                <path d="M-20 300C80 260 120 330 220 290S380 180 460 210 600 160 640 170" fill="none" stroke="#B9CDB8" strokeWidth="26" opacity=".55" />
-                <path d="M60 -10C120 120 90 220 160 300S260 420 250 460" fill="none" stroke="#FBF6EE" strokeWidth="10" />
-                <path d="M-10 140H620M330 -10V460" stroke="#FBF6EE" strokeWidth="7" />
-                <circle cx="420" cy="120" r="70" fill="#DCE4D2" opacity=".7" />
-              </svg>
-              {MAP_PLACEHOLDER_CITIES.map((c, i) => (
-                <span key={c.slug} className="pinx" style={CITY_PINS[i]}>
-                  <i>{String.fromCharCode(65 + i)}</i>
-                  {c.name}, {c.state}
-                </span>
-              ))}
-              <span className="tag ex" style={{ position: "absolute", left: 16, bottom: 16 }}>Map placeholder · city pages coming soon</span>
+            <div className="howcard">
+              <p className="eyebrow">How we pick builders</p>
+              <div className="how">
+                <div><b>Website evidence</b><span>A builder is listed when its own website shows outdoor kitchen or BBQ island work. We link the pages and show the date we checked.</span></div>
+                <div><b>License check</b><span>Where a state board publishes contractor licenses, we match the builder to its record and show the check date.</span></div>
+                <div><b>Distance</b><span>Builders that pass those checks are ordered by distance from the city center.</span></div>
+              </div>
+              <Link className="link" href="/contractors/how-we-choose" style={{ marginTop: 22 }}>The full method <Arrow /></Link>
             </div>
           </div>
         </div>

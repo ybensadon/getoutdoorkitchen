@@ -62,4 +62,7 @@ export const SHARE_IMAGES = {
   guides: { url: "/photos/og-guides.jpg", width: 1200, height: 630, alt: "Covered patio with a built-in grill island under a timber pavilion roof" },
   guideLayout: { url: "/photos/og-guide-layout.jpg", width: 1200, height: 630, alt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof" },
   about: { url: "/photos/og-about.jpg", width: 1200, height: 630, alt: "Stainless steel built-in grill with cabinets in a backyard outdoor kitchen" },
+  guideCountertops: { url: "/photos/og-guide-countertops.jpg", width: 1200, height: 630, alt: "Stainless steel built-in grill with cabinets in a backyard outdoor kitchen" },
+  guideDeck: { url: "/photos/og-guide-deck.jpg", width: 1200, height: 630, alt: "Modern outdoor kitchen and pool area" },
+  guideDimensions: { url: "/photos/og-guide-dimensions.jpg", width: 1200, height: 630, alt: "An outdoor kitchen with a bar and stools" },
 } as const;

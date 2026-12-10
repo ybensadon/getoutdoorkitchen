@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
     title: g.title,
     description: g.description ?? g.summary,
     ogType: "article",
-    image: SHARE_IMAGES.guideLayout,
+    image: SHARE_IMAGES[g.share ?? "guideLayout"],
   });
 }
 
@@ -39,8 +39,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   if (!g || !body) notFound();
   const Body = body.Body;
   const gate = await getLinkGate();
-  // Next steps: only real, indexable pages (no "coming soon" cards). Three at most, in this order.
+  // Next steps: the other published guides first (each is a real, indexable page), then the shared links. No "coming soon" cards.
+  // Three at most.
+  const guideIcons: Record<string, IconName> = { planning: "ruler", materials: "layers", utilities: "bolt", permits: "shield", hiring: "users" };
+  const otherGuides = renderableGuides()
+    .filter((x) => x.slug !== g.slug)
+    .map((x) => ({ href: "/guides/" + x.slug, icon: guideIcons[x.category] ?? "book", title: x.title, body: x.summary }));
   const nextSteps: { href: string; icon: IconName; title: string; body: string }[] = [
+    ...otherGuides,
     { href: "/contractors/how-we-choose", icon: "shield", title: "How we choose builders", body: "What a builder's own website has to show, and how license records fit in." },
     ...(gate.contractors ? [{ href: "/contractors", icon: "pin" as const, title: "Find a builder near you", body: "Explained recommendations, city by city." }] : []),
     ...(gate.calculator ? [{ href: "/cost-calculator", icon: "calc" as const, title: "Price your kitchen", body: "Pick appliances and extras and see what each part is based on." }] : []),
@@ -61,7 +67,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
     description: g.description ?? g.summary,
     ...(g.publishedAt ? { datePublished: g.publishedAt } : {}),
     dateModified: g.updated,
-    image: [SITE_URL + SHARE_IMAGES.guideLayout.url, SITE_URL + PHOTOS[body.photo].src],
+    image: [SITE_URL + SHARE_IMAGES[g.share ?? "guideLayout"].url, SITE_URL + PHOTOS[body.photo].src],
     author: publisherJsonLd(SITE_URL),
     publisher: publisherJsonLd(SITE_URL),
     mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`,
@@ -123,7 +129,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             )}
             <div className="acard">
               <span className="eyebrow">Printable</span>
-              <h4>Layout checklist</h4>
+              <h4>{g.slug === "planning-your-outdoor-kitchen-layout" ? "Layout checklist" : "Guide checklist"}</h4>
               <p>Print this page for site visits. No email needed.</p>
               <PrintButton className="btn btn-ghost" label="Print this guide" />
             </div>

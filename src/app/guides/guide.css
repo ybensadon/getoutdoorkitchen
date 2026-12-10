@@ -79,3 +79,12 @@
 @media print{.toc,.aside,.next{display:none}.prose{grid-column:1/-1}}
 .crumb{display:inline-flex;gap:8px;align-items:center}
 }
+/* Comparison tables and source lists used by the countertop and dimensions guides. They sit inside the prose
+   column of the 12-column article grid; wide tables scroll sideways instead of widening the page. */
+.prose .cmp-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.prose .cmp{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.prose .cmp th{font:650 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.prose .cmp td{padding:14px 16px;border-bottom:1px dashed var(--line);vertical-align:top;color:var(--ink-2)}
+.prose .cmp td:first-child{font-weight:650;color:var(--ink);white-space:nowrap}
+.prose .cmp tr:last-child td{border-bottom:0}
+.prose .srcs{padding-left:20px;margin:0 0 16px}.prose .srcs li{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin-bottom:8px}

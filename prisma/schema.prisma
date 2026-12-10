@@ -22,6 +22,8 @@ enum LicenseStatus {
   inactive
   not_found
   not_required
+  name_mismatch // a license number was found but the board's business name does not match
+  no_adapter // the state has a license board but we have no automated lookup for it yet
 }
 
 enum RecipeOrigin {
@@ -49,7 +51,18 @@ model City {
   launchWave  Int? // owner decision (Dec 9, 2026): all main US cities launch at once; kept for optional batching
   regionMultiplier Float? // calculator region factor, set only from a cited source
   regionSource     String?
+  censusGeoid String? // US Census place GEOID of the city point
+  radiusKm    Float            @default(40) // discovery radius around lat/lng
+  // City-specific text written by an editor (paragraphs separated by blank lines). Counted by the
+  // eligibility gate (>= 600 words). Never generated from a template.
+  cityText    String?
+  // Cited local facts: [{ text, sourceName, sourceUrl, checkedAt }]. Only facts with a source count.
+  localFactsJson Json?
+  maxOverlap  Float? // highest 5-word-shingle overlap of cityText with any other city (0..1), set by the ingest job
   liveAt      DateTime? // set when a person approves the city's list
+  approvedBy  String?
+  gateReasons String[]         @default([]) // why the page is not indexable, refreshed by the ingest jobs
+  gateCheckedAt DateTime?
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
   contractors ContractorCity[]
@@ -59,27 +72,41 @@ model City {
 
 model Contractor {
   id            String           @id @default(cuid())
-  source        String // foursquare_os_places | overture | contractor_site | claim (open data, verified with license boards)
+  source        String // overture | foursquare_os_places | contractor_site | claim (open data, verified with license boards)
   sourceId      String
+  sourceIds     String[]         @default([]) // every open-data record merged into this contractor
+  sourceRelease String? // e.g. Overture release 2026-11-18.0
+  sourceLicense String? // license of the open-data record (CDLA-Permissive-2.0, Apache-2.0...)
   name          String
   categories    String[]
   address       String?
+  locality      String?
+  region        String? // two-letter state code
+  postcode      String?
   lat           Float?
   lng           Float?
-  phone         String?
+  phone         String? // E.164, e.g. +15125550100
   website       String?
-  domain        String? // normalized, for dedupe
-  // Do not populate or display these: no third-party ratings (Google, Yelp, Foursquare).
-  // Contractor data comes from open datasets (Foursquare OS Places, Overture Maps), verified with
-  // state license boards and contractors' own sites. Columns kept so the schema matches migration 0001.
-  rating        Float?
-  reviewCount   Int?
-  ratingSource  String?
+  domain        String? // normalized registrable host, for dedupe
+  operatingStatus String?
+  // No third-party ratings or reviews are stored or shown (owner decision, Dec 9, 2026).
   licenseStatus LicenseStatus    @default(unknown)
-  licenseSource String?
+  licenseSource String? // adapter id, e.g. ca-cslb, wa-lni, or-ccb, nc-lbgc, tx-none
+  licenseNumber String?
+  licenseState  String?
+  licenseName   String? // business name on the board record
+  licenseClass  String? // classification(s) on the board record
+  licenseUrl    String? // board record, or the board's search page when records have no stable URL
+  licenseIssuedAt  DateTime?
+  licenseExpiresAt DateTime?
+  licenseNote   String?
   licenseCheckedAt DateTime?
+  siteLicenseNumbers String[]    @default([]) // license numbers printed on the contractor's own site
   insuredFlag   Boolean?
-  evidenceJson  Json? // website evidence of outdoor-kitchen work
+  // Website evidence of outdoor-kitchen work: [{ url, title, phrases, count, dedicated, checkedAt }]
+  evidenceJson  Json?
+  websiteStatus String? // ok | no_evidence | robots_disallowed | unreachable | not_html | no_website
+  evidenceCheckedAt DateTime?
   fetchedAt     DateTime
   status        ContractorStatus @default(candidate)
   editorNote    String?
@@ -92,6 +119,7 @@ model Contractor {
   @@unique([source, sourceId])
   @@index([status])
   @@index([domain])
+  @@index([phone])
 }
 
 model ContractorCity {
@@ -218,6 +246,7 @@ model CostRule {
 model IngestRun {
   id         String    @id @default(cuid())
   job        String // contractors | licenses | photos | recipes-support
+  status     String    @default("running") // running | ok | failed
   startedAt  DateTime  @default(now())
   finishedAt DateTime?
   counts     Json?

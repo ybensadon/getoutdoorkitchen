@@ -23,11 +23,34 @@ Design source: the GetOutdoorKitchen mocks and HANDOFF.md (kept outside this rep
 - Photos only if licensed and credited (`src/lib/photos.ts`; credit rendered on every image).
 - One aligned 12-column grid; no single box centered over two columns.
 
+## Contractors pipeline (phase 2)
+
+Owner decisions (Dec 9, 2026): builders come only from open data (Overture Maps places, which include
+Foursquare open places), are checked against the builder's own website and state license boards, and no
+third-party ratings or reviews are stored or shown. No Google Places, Yelp or Foursquare API.
+
+- `scripts/ingest/contractors.mjs` (cron `gok-ingest-contractors`): upserts `src/content/cities.json`
+  (72 main cities, Census 2024 Gazetteer points), reads the latest Overture release with DuckDB, dedupes on
+  name + phone + domain, then reads each builder's site (robots.txt, 1.5 s per host minimum, user agent
+  `GetOutdoorKitchenBot/1.0`) for outdoor-kitchen pages. Stores evidence URLs with the check date.
+- `scripts/ingest/licenses.mjs` (cron `gok-ingest-licenses`): checks builders that have evidence.
+  Adapters: WA (L&I open data), OR (CCB open data), NC (NCLBGC search), CA (CSLB master file via
+  `CSLB_MASTER_CSV`, optional). Texas: no state license, cited. AZ ROC, FL DBPR and NV NSCB put their searches
+  behind bot challenges, so those states get `no_adapter` and their builders are not verified.
+- A builder is **verified** when its site has outdoor-kitchen evidence and its license is active (or not
+  required). City pages render from the DB through `cityEligibility` (src/lib/indexing.ts): 3+ verified
+  builders render (noindex), and indexing also needs 600+ words of city text, 3 cited local facts, low
+  overlap, fresh data, and a person's approval. Unknown or non-qualifying cities 404 from `src/proxy.ts`.
+- Editor CLIs (run with the database's DATABASE_URL):
+  `node scripts/admin/city.mjs status|list|set-text|add-fact|approve|unapprove` and
+  `node scripts/admin/contractor.mjs show|hide|unhide|recheck`.
+- Every run writes an `IngestRun` row (counts and errors). Both jobs are idempotent.
+
 ## Develop
 
 ```bash
 npm ci
 cp .env.example .env.local   # fill in locally; never commit values
 npm run dev
-npm run build && npm run lint && npm run typecheck
+npm run build && npm run lint && npm run typecheck && npm test
 ```

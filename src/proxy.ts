@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { renderableGuides } from "@/content/guides";
 import { RECIPE_METHODS } from "@/lib/site";
-import { getCity, eligibilityOf } from "@/lib/cities";
+import { isCityRendered } from "@/lib/city-gate";
 
 /**
  * Unknown slugs under the dynamic routes get a real 404 with the branded not-found page,
@@ -9,28 +9,29 @@ import { getCity, eligibilityOf } from "@/lib/cities";
  * We rewrite to a path no route matches, so Next renders app/not-found.tsx with status 404.
  *
  * City pages: all main US cities are known (owner decision: launch all main cities at once),
- * but a city whose eligibility is "not_rendered" (fewer than 3 verified contractors) is a 404.
- * The same `cityEligibility` decides robots, sitemap and internal links.
+ * but a city whose eligibility is "not_rendered" (fewer than 3 verified contractors in the
+ * database) is a 404. The check runs here, before streaming starts, because with Cache Components
+ * a notFound() inside the page would arrive after a 200 status. The same `cityEligibility`
+ * decides robots, sitemap and internal links.
  */
-function isKnown(prefix: string, slug: string): boolean {
+async function isKnown(prefix: string, slug: string): Promise<boolean> {
   if (prefix === "/guides/") return renderableGuides().some((g) => g.slug === slug);
   if (prefix === "/recipes/method/") return RECIPE_METHODS.some((m) => m.slug === slug);
   if (prefix === "/contractors/") {
     if (slug === "how-we-choose") return true;
-    const city = getCity(slug);
-    return !!city && eligibilityOf(city).rendered;
+    return isCityRendered(slug);
   }
   return true;
 }
 
 const PREFIXES = ["/guides/", "/contractors/", "/recipes/method/"];
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   for (const prefix of PREFIXES) {
     if (!pathname.startsWith(prefix)) continue;
     const slug = pathname.slice(prefix.length).split("/")[0];
-    if (slug && !isKnown(prefix, slug)) {
+    if (slug && !(await isKnown(prefix, slug))) {
       return NextResponse.rewrite(new URL("/_not-found-page", request.url));
     }
   }

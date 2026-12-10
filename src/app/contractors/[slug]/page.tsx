@@ -13,8 +13,8 @@ import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "../city.css";
 
 // City pages read the database at request time (the build has no database). The proxy
-// (src/proxy.ts) returns a real 404 for cities with fewer than 3 verified contractors before
-// streaming starts, so this page only renders cities that pass the render gate.
+// (src/proxy.ts) returns a real 404 for cities with fewer than 3 qualifying builders (or hidden by
+// an admin) before streaming starts, so this page only renders cities that pass the render gate.
 export const instant = false;
 
 const load = cache(async (slug: string) => {
@@ -39,9 +39,9 @@ export async function generateMetadata({ params }: PageProps<"/contractors/[slug
 
 const CRITERIA: { n: string; icon: IconName; title: string; body: string }[] = [
   { n: "01", icon: "idea", title: "Outdoor kitchens on their own site", body: "We read each builder's own website and list the pages that show outdoor kitchen or BBQ island work, with the date we checked." },
-  { n: "02", icon: "shield", title: "License checked", body: "Where the state publishes contractor licenses, we match the builder to the board's record and show the number and check date." },
+  { n: "02", icon: "shield", title: "License shown when we find one", body: "Where the state publishes contractor licenses, we match the builder to the board's record and show the number and check date. It's an extra: builders without a match are still listed for their outdoor kitchen work." },
   { n: "03", icon: "check", title: "Open data, no ratings", body: "Builders come from open business data (Overture Maps). We don't copy or show ratings or reviews from other sites." },
-  { n: "04", icon: "users", title: "Distance from the city", body: "Builders that pass the checks above are listed in order of distance from the city center." },
+  { n: "04", icon: "users", title: "Clear evidence first, then distance", body: "Builders are ordered by how clearly their own site shows outdoor kitchen work, with a license match and distance from the city center as smaller factors." },
 ];
 
 function LicenseLine({ c, state }: { c: ContractorCard; state: string }) {
@@ -55,6 +55,14 @@ function LicenseLine({ c, state }: { c: ContractorCard; state: string }) {
           {checked}.{" "}
           {c.licenseUrl && <a href={c.licenseUrl} rel="noopener">Source ↗</a>}
         </span>
+      </li>
+    );
+  }
+  if (c.licenseStatus !== "active") {
+    return (
+      <li>
+        <Icon name="shield" />
+        <span>No state license record matched in the data we check. That doesn&apos;t mean there isn&apos;t one: ask for the license number and confirm it with the state board.</span>
       </li>
     );
   }
@@ -210,7 +218,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
     name: `Outdoor kitchen builders in ${city.name}, ${city.state}`,
     itemListElement: contractors.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, ...(c.website ? { url: c.website } : {}) })),
   };
-  const paragraphs = (city.cityText || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const paragraphs = p.writeup.paragraphs;
 
   return (
     <div className="pg-city">
@@ -242,7 +250,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
           <div className="list">
             <div className="count">
               <span><b>{contractors.length} builders</b>{p.lastVerified ? <> · last checked {formatDate(p.lastVerified)}</> : null}</span>
-              {!p.eligibility.indexable && <span className="tag">List under review</span>}
+              {!p.eligibility.indexable && <span className="tag">Short list</span>}
             </div>
             {contractors.map((c, i) => (
               <Card key={c.id} c={c} i={i} cityName={city.name} state={city.state} />
@@ -295,8 +303,8 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             {(paragraphs.length > 0 || p.facts.length > 0) && (
               <div className="sec-head">
                 <div className="l">
-                  <p className="eyebrow">Planning in {city.name}</p>
-                  <h2 className="h2">Local rules and conditions.</h2>
+                  <p className="eyebrow">About this list</p>
+                  <h2 className="h2">Outdoor kitchen builders in {city.name}.</h2>
                 </div>
               </div>
             )}
@@ -306,6 +314,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
                   {paragraphs.map((t, i) => (
                     <p key={i}>{t}</p>
                   ))}
+                  {p.writeup.disclosure && <p><small>{p.writeup.disclosure}</small></p>}
                 </div>
               </div>
             )}

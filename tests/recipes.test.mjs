@@ -42,3 +42,13 @@ test("no invented claims of testing or reviews in recipe copy", () => {
     assert.ok(!new RegExp("\\b" + phrase + "\\b").test(all), phrase);
   }
 });
+
+test("recipes publish without approval; the sitemap logic still keys on reviewedBy + reviewedAt", () => {
+  for (const r of data.recipes) assert.ok(r.publishedAt, r.slug + " has no publishedAt, so it would not look published");
+  const src = readFileSync(new URL("../src/lib/recipes.ts", import.meta.url), "utf8");
+  assert.match(src, /isRecipeIndexable = \(r: Recipe\) => isReviewed\(r\)/);
+  const sm = readFileSync(new URL("../src/app/sitemap.ts", import.meta.url), "utf8");
+  assert.match(sm, /RECIPES\.filter\(isRecipeIndexable\)/);
+  // No recipe may claim a person tested it unless reviewedBy and reviewedAt are both set.
+  for (const r of data.recipes) assert.ok(!r.reviewedBy && !r.reviewedAt, r.slug);
+});

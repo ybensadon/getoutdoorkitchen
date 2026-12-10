@@ -42,11 +42,15 @@ export const RECIPES = data.recipes as unknown as Recipe[];
 export const METHOD_INFO = data.methods as Record<RecipeMethodSlug, { blurb: string; heat: string; fuel: string }>;
 
 /**
- * Indexing policy. A recipe page is indexable once a person has cooked and edited it
- * (reviewedBy + reviewedAt in src/content/recipes.json). A method page is indexable once it has
- * at least MIN_RECIPES_FOR_METHOD_INDEX indexable recipes, and the hub once any method is.
- * Until then pages render for visitors with noindex. We never say a recipe was tested by a person
- * unless reviewedBy is set.
+ * Publishing: every recipe in src/content/recipes.json is live as soon as it ships; nothing needs
+ * approval to be visible (owner decision, Dec 10, 2026: no manual approval steps).
+ *
+ * Indexing policy (unchanged, so the sitemap stays consistent): a recipe page is listed in the sitemap
+ * and indexable only once a person has cooked and edited it (reviewedBy + reviewedAt in
+ * recipes.json), because we never say a recipe was tested by a person unless it was, and unreviewed
+ * pages are not offered to search engines. A method page is indexable once it has at least
+ * MIN_RECIPES_FOR_METHOD_INDEX indexable recipes, and the hub once any method is. Until then the pages
+ * render for visitors with noindex.
  */
 export const MIN_RECIPES_FOR_METHOD_INDEX = 3;
 

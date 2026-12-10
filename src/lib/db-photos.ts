@@ -2,7 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
 
 /**
- * Approved photos from the database (photos job + editor approval). A photo is "live" only once
+ * Approved photos from the database (the photos job approves licensed, credited photos by rule; an admin
+ * can hide one). A photo is "live" only once
  * its provider's terms are met: Unsplash after the download endpoint was fired (we hotlink their
  * URL), Pixabay once our own copy is stored (no hotlinking), Pexels once approved (hotlink allowed).
  */

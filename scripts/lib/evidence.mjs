@@ -120,6 +120,9 @@ export function extractLicenseNumbers(text, state) {
     for (const m of t.matchAll(/\b(?:lic(?:ense|\.)?|L&I|contractor\s+reg(?:istration)?)\s*(?:no\.?|number|#)?\s*[:#]?\s*#?\s*([A-Z]{5,6}\*?[A-Z0-9]{3,6})\b/gi)) {
       if (/\d/.test(m[1])) add(m[1].replace("*", "*"));
     }
+  } else if (state === "FL") {
+    // Florida advertising rules require the license number, e.g. CGC1234567 or RG 0012345.
+    for (const m of t.matchAll(/\b(CGC|CBC|CRC|RG|RB|RR)\s*[-#:]?\s*(\d{6,7})\b/gi)) add(m[1] + m[2]);
   } else if (state === "NC") {
     for (const m of t.matchAll(/\b(?:NC\s*)?(?:general\s+contractor|GC|lic(?:ense|\.)?)\s*(?:no\.?|number|#)?\s*[:#]?\s*#?\s*(?:L\.)?(\d{4,6})\b/gi)) add(m[1]);
   }

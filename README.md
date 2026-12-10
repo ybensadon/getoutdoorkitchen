@@ -33,10 +33,17 @@ third-party ratings or reviews are stored or shown. No Google Places, Yelp or Fo
   (72 main cities, Census 2024 Gazetteer points), reads the latest Overture release with DuckDB, dedupes on
   name + phone + domain, then reads each builder's site (robots.txt, 1.5 s per host minimum, user agent
   `GetOutdoorKitchenBot/1.0`) for outdoor-kitchen pages. Stores evidence URLs with the check date.
-- `scripts/ingest/licenses.mjs` (cron `gok-ingest-licenses`): checks builders that have evidence.
-  Adapters: WA (L&I open data), OR (CCB open data), NC (NCLBGC search), CA (CSLB master file via
-  `CSLB_MASTER_CSV`, optional). Texas: no state license, cited. AZ ROC, FL DBPR and NV NSCB put their searches
-  behind bot challenges, so those states get `no_adapter` and their builders are not verified.
+- `scripts/ingest/licenses.mjs` (cron `gok-ingest-licenses`, monthly): checks builders that have evidence.
+  Adapters: WA (L&I open data), OR (CCB open data), NC (NCLBGC search), and two bulk-file adapters that
+  download the board's public file once per run and stream it (flat memory, no per-contractor lookups):
+  CA (CSLB License Master, `DownLoadFile.ashx?fName=MasterLicenseData&type=C`, matched by site license number
+  or phone) and FL (DBPR `CONSTRUCTIONLICENSE_1.csv`, no header row; keeps CGC/CBC/CRC/RG/RB/RR and SCC class SM;
+  active = primary C and secondary A; QB and FRO rows skipped; matched by site license number, or by licensee/DBA
+  name plus city or ZIP). `CSLB_MASTER_CSV` and `FL_CONSTRUCTION_CSV` (path or https URL) are optional overrides tried
+  before the default download. A name that is not found stays unverified; it is never marked revoked. Texas: no
+  state license, cited. AZ ROC and NV NSCB put their searches behind bot challenges (no free automated file), so
+  those states get `no_adapter` and their builders are not verified. Pages read only Postgres; nothing is looked up
+  at page load. Check a file locally: `node scripts/admin/license-files-check.mjs fl|ca [path-or-url] [business name]...`.
 - A builder is **verified** when its site has outdoor-kitchen evidence and its license is active (or not
   required). City pages render from the DB through `cityEligibility` (src/lib/indexing.ts): 3+ verified
   builders render (noindex), and indexing also needs 600+ words of city text, 3 cited local facts, low

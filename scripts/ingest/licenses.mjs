@@ -1,17 +1,20 @@
-// Cron: gok-ingest-licenses (weekly, after the contractors job).
+// Cron: gok-ingest-licenses (monthly, an hour after the contractors job).
 // Checks each contractor that has outdoor-kitchen evidence against its state's public license
 // source (see scripts/lib/licenses.mjs for adapters and states that block automated access),
 // stores status, number, board name, classification, dates and the check date, then recomputes
 // verification, ranks and the city gate. Idempotent. Env: DATABASE_URL (required),
-// INGEST_CITIES, INGEST_LICENSE_RECHECK_DAYS (default 30), INGEST_MAX_LICENSE_CHECKS (default 2000),
-// CSLB_MASTER_CSV (optional path/URL to the CSLB License Master CSV for California).
+// INGEST_CITIES, INGEST_LICENSE_RECHECK_DAYS (default 25, so a monthly run re-checks everything),
+// INGEST_MAX_LICENSE_CHECKS (default 2000). California and Florida read the boards' bulk licensee files,
+// downloaded once per run and streamed (no per-page or per-contractor lookups; pages only read
+// Postgres). Optional overrides: CSLB_MASTER_CSV and FL_CONSTRUCTION_CSV (a local path or https URL,
+// tried before the default download), INGEST_DOWNLOAD_TIMEOUT_MS (default 900000).
 import { requireDatabase, startRun, cityFilter } from "../lib/db.mjs";
-import { checkLicense, licensingFor } from "../lib/licenses.mjs";
+import { checkLicense, licensingFor, prepareLicenseChecks } from "../lib/licenses.mjs";
 import { evidenceItems, refreshStatusesAndGates } from "../lib/status.mjs";
 import { mapLimit } from "../lib/http.mjs";
 
 const JOB = "licenses";
-const RECHECK_DAYS = Number(process.env.INGEST_LICENSE_RECHECK_DAYS || 30);
+const RECHECK_DAYS = Number(process.env.INGEST_LICENSE_RECHECK_DAYS || 25);
 const MAX_CHECKS = Number(process.env.INGEST_MAX_LICENSE_CHECKS || 2000);
 
 async function main() {
@@ -33,6 +36,9 @@ async function main() {
     // Only contractors with website evidence need a license check.
     const due = rows.filter((c) => evidenceItems(c).length).slice(0, MAX_CHECKS);
     run.inc("due", due.length);
+    // Download and index the state files (California, Florida) once, before any check.
+    const fileCounts = await prepareLicenseChecks(due.map((c) => ({ ...c, region: c.region || c.cities[0]?.city.state || null })));
+    for (const [k, v] of Object.entries(fileCounts)) run.inc(k, v);
     // One worker per board keeps each board at our per-host rate limit.
     const byAdapter = new Map();
     for (const c of due) {

@@ -22,7 +22,9 @@ const STATES: [string, string][] = [
   ["Washington", "Contractor registration from the Department of Labor & Industries open data (data.wa.gov)."],
   ["Oregon", "Active licenses from the Construction Contractors Board open data (data.oregon.gov)."],
   ["North Carolina", "License search of the NC Licensing Board for General Contractors."],
-  ["California", "The Contractors State License Board's license master file, when we have a current copy."],
+  ["California", "The Contractors State License Board's license master file, downloaded from the board's public data portal and re-read monthly. We match a builder by the license number or phone number on its record."],
+  ["Florida", "The Department of Business and Professional Regulation's public construction license file (certified and registered general, building and residential contractors, and structural masonry specialty contractors), re-read monthly. Registered contractors are licensed through a local jurisdiction. We match by license number, business name or trade name."],
+  ["Arizona and Nevada", "Not yet checked. Builders in these states aren't listed until we can check their license."],
   ["Texas", "Texas has no statewide license for residential contractors since its Residential Construction Commission was abolished in 2009, so we show that instead of a license number."],
 ];
 
@@ -72,7 +74,7 @@ export default function HowWeChoose() {
                   <li key={s} style={{ marginBottom: 6 }}><b>{s}:</b> {d}</li>
                 ))}
               </ul>
-              <p style={{ marginTop: 8 }}>In other states, builders aren&apos;t listed until we can check their license automatically and within the board&apos;s terms.</p>
+              <p style={{ marginTop: 8 }}>In states not listed here, builders aren&apos;t listed until we can check their license automatically and within the board&apos;s terms. A builder we can&apos;t find on a board&apos;s list isn&apos;t shown as unlicensed; it simply isn&apos;t listed until we can confirm an active license.</p>
             </div>
             <div className="soon-card">
               <Icon name="info" />

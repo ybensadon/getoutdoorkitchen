@@ -33,6 +33,7 @@ const BOARDS: Record<string, string> = {
   "or-ccb": "Oregon CCB",
   "nc-lbgc": "NC Licensing Board for General Contractors",
   "ca-cslb-file": "California CSLB",
+  "fl-dbpr-file": "Florida DBPR",
 };
 
 export function licenseBoardName(source: string | null): string {

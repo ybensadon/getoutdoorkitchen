@@ -2,10 +2,16 @@
 // returns a normalized result. Only public records are used; we respect robots.txt and rate limits
 // (politeFetch), and we never solve captchas or work around bot protection. A board that blocks
 // automated access is listed in BLOCKED with the reason, and its contractors stay unverified.
-import { politeFetch, rawFetch } from "./http.mjs";
+import { politeFetch, robotsAllows, USER_AGENT } from "./http.mjs";
 import { namesMatch, normalizeName, phoneDigits } from "./normalize.mjs";
 import { decodeEntities } from "./evidence.mjs";
+import {
+  parseCsv, createCslbIndexer, caSources, createFlIndexer, flSources, pickFlRecord, flDisplayName, loadIndexFromSources, describeSource,
+} from "./license-files.mjs";
 import fs from "node:fs";
+
+// Re-exported so callers and tests keep one import path.
+export { parseCsv };
 
 /**
  * Per-state licensing model:
@@ -24,9 +30,9 @@ export const STATE_LICENSING = {
   OR: { model: "adapter", adapter: "or-ccb" },
   NC: { model: "adapter", adapter: "nc-lbgc" },
   CA: { model: "adapter", adapter: "ca-cslb-file" },
-  AZ: { model: "blocked", note: "AZ ROC posting list and search sit behind a Cloudflare bot challenge (checked 2026-12-09)." },
-  FL: { model: "blocked", note: "FL DBPR license search and public-record downloads sit behind a Cloudflare bot challenge (checked 2026-12-09)." },
-  NV: { model: "blocked", note: "NV State Contractors Board site sits behind a Cloudflare bot challenge (checked 2026-12-09)." },
+  AZ: { model: "blocked", note: "AZ ROC publishes a posting list, but it and the search sit behind a Cloudflare bot challenge that blocks automated downloads (checked 2026-12-09)." },
+  FL: { model: "adapter", adapter: "fl-dbpr-file" },
+  NV: { model: "blocked", note: "NV State Contractors Board has no free licensee file, and its site sits behind a Cloudflare bot challenge (checked 2026-12-09)." },
 };
 
 export function licensingFor(state) {
@@ -183,78 +189,117 @@ async function ncLbgc(c) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// California: CSLB "License Master" file from the CSLB Public Data Portal
-// (https://www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList). The portal rejects scripted
-// downloads (F5 WAF, 2026-12-09) and the Instant License Check uses a captcha, so an editor downloads
-// the CSV by hand and points CSLB_MASTER_CSV at it (a local path or an https URL). Without it,
-// California contractors stay unverified. Column names are matched loosely.
-let caIndex = null;
-export function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let q = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (q) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else q = false;
-      } else field += ch;
-    } else if (ch === '"') q = true;
-    else if (ch === ",") {
-      row.push(field);
-      field = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else field += ch;
+// File-based adapters (California, Florida). The state publishes its licensee list as a bulk file
+// (public records), so the job downloads it once per run, streams it into a small in-memory index
+// (see license-files.mjs) and matches every contractor against that index. Pages never trigger a
+// lookup: they read the results the job wrote to Postgres.
+// Note: a name that is not found is not evidence of an invalid license, so it stays "not_found"
+// (unverified) and nothing is ever marked revoked from a missing match.
+const CA_URL = "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx";
+const FL_URL = "https://www.myfloridalicense.com/wl11.asp?mode=0&SID=&brd=&typ=";
+const DOWNLOAD_TIMEOUT_MS = Number(process.env.INGEST_DOWNLOAD_TIMEOUT_MS || 900_000);
+
+/**
+ * Open a license file as an async iterable of string chunks: an https URL (robots.txt checked, body
+ * streamed, never buffered whole) or a local path. Rejects HTML (a bot-challenge page) and short bodies.
+ */
+export async function* openLicenseFile(src, { fetchFn = fetch, robots = robotsAllows } = {}) {
+  if (!/^https?:\/\//i.test(src)) {
+    yield* fs.createReadStream(src, { encoding: "utf8" });
+    return;
   }
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
+  if (!(await robots(src))) throw new Error("robots.txt disallows the file");
+  const res = await fetchFn(src, {
+    headers: { "User-Agent": USER_AGENT, Accept: "text/csv,text/plain;q=0.9,*/*;q=0.5" },
+    redirect: "follow",
+    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const type = String(res.headers.get("content-type") || "").toLowerCase();
+  if (type.includes("html")) throw new Error("got an HTML page instead of the file (bot challenge or moved)");
+  const expected = Number(res.headers.get("content-length") || 0);
+  const encoded = !!res.headers.get("content-encoding");
+  const dec = new TextDecoder("utf-8");
+  let bytes = 0;
+  for await (const part of res.body) {
+    bytes += part.length;
+    yield dec.decode(part, { stream: true });
   }
-  return rows;
+  yield dec.decode();
+  if (expected && !encoded && bytes < expected) throw new Error("download cut short (" + bytes + " of " + expected + " bytes)");
 }
-export function indexCslb(text) {
-  const rows = parseCsv(text);
-  const head = rows.shift().map((h) => h.trim().toLowerCase());
-  const col = (re) => head.findIndex((h) => re.test(h));
-  const ix = {
-    number: col(/^lic(ense)?\s*(no|num|number)/), name: col(/business\s*name/), phone: col(/phone/), status: col(/(primary\s*)?status/),
-    cls: col(/classif/), issued: col(/issue/), expires: col(/expir/),
-  };
-  if (ix.number < 0 || ix.name < 0) throw new Error("CSLB file: license number or business name column not found");
-  const byNumber = new Map();
-  const byPhone = new Map();
-  for (const r of rows) {
-    const rec = { number: (r[ix.number] || "").trim(), name: (r[ix.name] || "").trim(), phone: ix.phone >= 0 ? (r[ix.phone] || "").replace(/\D/g, "").slice(-10) : "", status: ix.status >= 0 ? r[ix.status] : "", cls: ix.cls >= 0 ? r[ix.cls] : "", issued: ix.issued >= 0 ? r[ix.issued] : "", expires: ix.expires >= 0 ? r[ix.expires] : "" };
-    if (!rec.number) continue;
-    byNumber.set(rec.number, rec);
-    if (rec.phone) byPhone.set(rec.phone, [...(byPhone.get(rec.phone) || []), rec]);
-  }
-  return { byNumber, byPhone };
+
+// Loaded indexes, shared by every check in the run (adapter id -> Promise<index>).
+const loaded = new Map();
+
+/** Reset loaded indexes (tests). */
+export function resetLicenseIndexes() {
+  loaded.clear();
 }
+
+function loadCa(wants, { open, env }) {
+  return loadIndexFromSources(caSources(env), () => createCslbIndexer(wants), open);
+}
+function loadFl({ open, env, minRelevant }) {
+  return loadIndexFromSources(flSources(env), () => createFlIndexer({ minRelevant }), open);
+}
+
+/**
+ * Load the state files that this run's contractors need, once, in parallel. Returns counts for the
+ * run log. A file that cannot be loaded does not stop the run: its contractors' checks throw the
+ * same error (recorded per contractor) and are retried on the next run.
+ */
+export async function prepareLicenseChecks(contractors, { open = openLicenseFile, env = process.env, minRelevant } = {}) {
+  const counts = {};
+  const jobs = [];
+  const states = (adapter) => contractors.filter((c) => licensingFor(c.region).adapter === adapter);
+  const ca = states("ca-cslb-file");
+  if (ca.length) {
+    const wants = {
+      numbers: new Set(ca.flatMap((c) => c.siteLicenseNumbers || [])),
+      phones: new Set(ca.map((c) => phoneDigits(c.phone)).filter(Boolean)),
+    };
+    const p = loadCa(wants, { open, env });
+    loaded.set("ca-cslb-file", p);
+    jobs.push(p.then((r) => {
+      counts.ca_file_rows = r.index.stats.rows;
+      counts.ca_file_matched_rows = r.index.stats.kept;
+      if (r.failures.length) console.warn("[licenses] California: used " + describeSource(r.source) + " after: " + r.failures.join("; "));
+    }, () => {}));
+  }
+  if (states("fl-dbpr-file").length) {
+    const p = loadFl({ open, env, minRelevant });
+    loaded.set("fl-dbpr-file", p);
+    jobs.push(p.then((r) => {
+      Object.assign(counts, Object.fromEntries(Object.entries(r.index.stats).map(([k, v]) => ["fl_file_" + k, v])));
+      if (r.failures.length) console.warn("[licenses] Florida: used " + describeSource(r.source) + " after: " + r.failures.join("; "));
+    }, () => {}));
+  }
+  await Promise.all(jobs);
+  return counts;
+}
+
+async function indexFor(adapter, c) {
+  if (!loaded.has(adapter)) {
+    // Not prepared (a single recheck): load for just this contractor and do not keep it.
+    const wants = { numbers: new Set(c.siteLicenseNumbers || []), phones: new Set([phoneDigits(c.phone)].filter(Boolean)) };
+    const env = process.env;
+    const r = await (adapter === "ca-cslb-file" ? loadCa(wants, { open: openLicenseFile, env }) : loadFl({ open: openLicenseFile, env }));
+    return r.index;
+  }
+  return (await loaded.get(adapter)).index;
+}
+
 async function caCslbFile(c) {
-  const src = process.env.CSLB_MASTER_CSV;
-  if (!src) return { status: "no_adapter", source: "ca-cslb-file", url: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx", note: "CSLB master file not configured (set CSLB_MASTER_CSV)." };
-  if (!caIndex) {
-    const text = /^https?:/.test(src) ? (await rawFetch(src, { accept: "text/csv,*/*", maxBytes: 400_000_000 })).text() : fs.readFileSync(src, "utf8");
-    caIndex = indexCslb(text);
-  }
+  const idx = await indexFor("ca-cslb-file", c);
   const cands = [
-    ...(c.siteLicenseNumbers || []).map((n) => caIndex.byNumber.get(n)).filter(Boolean),
-    ...(caIndex.byPhone.get(phoneDigits(c.phone) || "") || []),
+    ...(c.siteLicenseNumbers || []).map((n) => idx.byNumber.get(n)).filter(Boolean),
+    ...(idx.byPhone.get(phoneDigits(c.phone) || "") || []),
   ];
   const rec = cands.find((r) => namesMatch(r.name, c.name)) || null;
   const mismatch = !rec && cands.length ? cands[0] : null;
-  if (mismatch) return { status: "name_mismatch", source: "ca-cslb-file", number: mismatch.number, name: mismatch.name, url: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" };
-  if (!rec) return { status: "not_found", source: "ca-cslb-file", url: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" };
+  if (mismatch) return { status: "name_mismatch", source: "ca-cslb-file", number: mismatch.number, name: mismatch.name, url: CA_URL };
+  if (!rec) return { status: "not_found", source: "ca-cslb-file", url: CA_URL };
   return {
     status: /active|clear/i.test(rec.status) ? "active" : "inactive",
     source: "ca-cslb-file",
@@ -268,7 +313,31 @@ async function caCslbFile(c) {
   };
 }
 
-export const ADAPTERS = { "wa-lni": waLni, "or-ccb": orCcb, "nc-lbgc": ncLbgc, "ca-cslb-file": caCslbFile };
+async function flDbprFile(c) {
+  const idx = await indexFor("fl-dbpr-file", c);
+  const m = pickFlRecord(idx, c);
+  if (!m) return { status: "not_found", source: "fl-dbpr-file", url: FL_URL };
+  if (m.mismatch) return { status: "name_mismatch", source: "fl-dbpr-file", number: m.rec.number, url: FL_URL };
+  const registered = m.rec.occ.startsWith("R");
+  return {
+    status: m.rec.active ? "active" : "inactive",
+    source: "fl-dbpr-file",
+    number: m.rec.number,
+    name: flDisplayName(m),
+    className: m.rec.className,
+    issuedAt: parseDate(m.rec.original || m.rec.effective),
+    expiresAt: parseDate(m.rec.expires),
+    url: FL_URL,
+    note:
+      "Florida DBPR Construction Industry Licensing Board license file (public record, Chapter 119)." +
+      (registered ? " A registered contractor is registered with the state but licensed through a local jurisdiction." : "") +
+      " Search the board's site by license number to see the record.",
+  };
+}
+
+export const ADAPTERS = { "wa-lni": waLni, "or-ccb": orCcb, "nc-lbgc": ncLbgc, "ca-cslb-file": caCslbFile, "fl-dbpr-file": flDbprFile };
+
+export { indexCslb } from "./license-files.mjs";
 
 /**
  * Check one contractor. Returns the fields to write on Contractor (license*), never throws for

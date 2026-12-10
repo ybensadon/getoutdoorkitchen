@@ -43,7 +43,7 @@ services:
     plan: starter
     region: oregon
     branch: main
-    schedule: "0 9 * * 1" # Mondays 09:00 UTC
+    schedule: "0 9 1 * *" # 1st of the month, 09:00 UTC
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/contractors.mjs
     envVars:
@@ -60,11 +60,13 @@ services:
     plan: starter
     region: oregon
     branch: main
-    schedule: "0 10 * * 1" # Mondays 10:00 UTC
+    schedule: "0 10 1 * *" # 1st of the month, 10:00 UTC (an hour after contractors)
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/licenses.mjs
     # State boards: WA L&I and OR CCB open data, NC NCLBGC search; Texas needs no license.
-    # California reads a CSLB License Master file if CSLB_MASTER_CSV points at one (optional).
+    # California (CSLB License Master) and Florida (DBPR construction license file) are downloaded
+    # directly from the boards' public data pages once per run and streamed, so memory stays small.
+    # Optional overrides: CSLB_MASTER_CSV, FL_CONSTRUCTION_CSV (path or https URL, tried first).
     envVars:
       - key: NODE_VERSION
         value: "22"

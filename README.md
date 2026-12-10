@@ -33,6 +33,11 @@ third-party ratings or reviews are stored or shown. No Google Places, Yelp or Fo
   (72 main cities, Census 2024 Gazetteer points), reads the latest Overture release with DuckDB, dedupes on
   name + phone + domain, then reads each builder's site (robots.txt, 1.5 s per host minimum, user agent
   `GetOutdoorKitchenBot/1.0`) for outdoor-kitchen pages. Stores evidence URLs with the check date.
+  Built for the 512 MB cron plan: `contractors.mjs` is a thin launcher that runs `contractors-job.mjs` with a small
+  fixed heap; DuckDB runs in its own short-lived process per city (`scripts/lib/overture-worker.mjs`) on only the
+  Overture file(s) that overlap the city; every city is saved to Postgres as it finishes. A killed run is marked
+  `failed` by the next run, which resumes from the cities already saved (same release, within 7 days;
+  `INGEST_FRESH=1` starts over). Each city logs its memory (`rss`) so a regression shows up in the Render logs.
 - `scripts/ingest/licenses.mjs` (cron `gok-ingest-licenses`, monthly): checks builders that have evidence.
   Adapters: WA (L&I open data), OR (CCB open data), NC (NCLBGC search), and two bulk-file adapters that
   download the board's public file once per run and stream it (flat memory, no per-contractor lookups):

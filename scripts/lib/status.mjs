@@ -93,7 +93,13 @@ export function gate(s) {
 /** Recompute contractor statuses, per-city ranks and each city's gate. Idempotent. */
 export async function refreshStatusesAndGates(prisma, log = console.log) {
   const now = new Date();
-  const contractors = await prisma.contractor.findMany({ include: { cities: true } });
+  // Only the fields the rules read, so a big directory stays small in memory.
+  const contractors = await prisma.contractor.findMany({
+    select: {
+      id: true, status: true, operatingStatus: true, evidenceJson: true, evidenceCheckedAt: true, licenseStatus: true, licenseIssuedAt: true,
+      cities: { select: { cityId: true, distanceKm: true } },
+    },
+  });
   let verified = 0;
   for (const c of contractors) {
     const v = verification(c);
@@ -102,10 +108,13 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
     c.status = v.status;
   }
 
-  const cities = await prisma.city.findMany();
+  const linksByCity = new Map();
+  for (const c of contractors) for (const l of c.cities) (linksByCity.get(l.cityId) || linksByCity.set(l.cityId, []).get(l.cityId)).push({ c, l });
+
+  const cities = await prisma.city.findMany({ select: { id: true, hiddenAt: true } });
   const summary = { index: 0, noindex: 0, not_rendered: 0 };
   for (const city of cities) {
-    const links = contractors.flatMap((c) => c.cities.filter((l) => l.cityId === city.id).map((l) => ({ c, l })));
+    const links = linksByCity.get(city.id) || [];
     const ranked = links
       .map(({ c, l }) => ({ c, l, ...scoreFor(c, l.distanceKm, now) }))
       .sort((a, b) => Number(b.c.status === "verified") - Number(a.c.status === "verified") || b.score - a.score);

@@ -29,9 +29,9 @@ const LICENSE = {
 } as const;
 
 export const PHOTOS: Record<PhotoKey, LicensedPhoto> = {
-  hero: { ...LICENSE, src: "/photos/hero.jpg", width: 1800, height: 2250, title: "Brown wooden table with chairs and trees", photographer: "Rawness Grow", handle: "rawness_grow_biza", sourceUrl: "https://unsplash.com/photos/brown-wooden-table-with-chairs-and-trees-_okIzHheWus" },
+  hero: { ...LICENSE, src: "/photos/hero.avif", width: 1600, height: 2000, title: "Brown wooden table with chairs and trees", photographer: "Rawness Grow", handle: "rawness_grow_biza", sourceUrl: "https://unsplash.com/photos/brown-wooden-table-with-chairs-and-trees-_okIzHheWus" },
   ok_pool: { ...LICENSE, src: "/photos/ok-pool.jpg", width: 1100, height: 619, title: "Modern outdoor kitchen and pool area", photographer: "Alef Morais", handle: "alef_visuals", sourceUrl: "https://unsplash.com/photos/modern-outdoor-kitchen-and-pool-area-YTnLXCH0jWw" },
-  ok_island: { ...LICENSE, src: "/photos/ok-island.jpg", width: 1800, height: 2250, title: "Modern outdoor kitchen with island and bar stools", photographer: "Alef Morais", handle: "alef_visuals", sourceUrl: "https://unsplash.com/photos/modern-outdoor-kitchen-with-island-and-bar-stools-aUsRyb_gPTI" },
+  ok_island: { ...LICENSE, src: "/photos/ok-island.avif", width: 1600, height: 2000, title: "Modern outdoor kitchen with island and bar stools", photographer: "Alef Morais", handle: "alef_visuals", sourceUrl: "https://unsplash.com/photos/modern-outdoor-kitchen-with-island-and-bar-stools-aUsRyb_gPTI" },
   ok_pergola: { ...LICENSE, src: "/photos/ok-pergola.jpg", width: 1100, height: 733, title: "A wooden bench sitting under a wooden pergoline", photographer: "Rafael Hoyos Weht", handle: "rhweht", sourceUrl: "https://unsplash.com/photos/a-wooden-bench-sitting-under-a-wooden-pergoline-mNgxr1qMDxI" },
   ok_steel: { ...LICENSE, src: "/photos/ok-steel.jpg", width: 1100, height: 734, title: "Stainless steel outdoor grill with built-in cabinets", photographer: "Kyle Ledyard", handle: "rosewooddecks", sourceUrl: "https://unsplash.com/photos/stainless-steel-outdoor-grill-with-built-in-cabinets-giUVzB5_QVY" },
   pizza_oven: { ...LICENSE, src: "/photos/pizza-oven.jpg", width: 1100, height: 733, title: "Pizza baking in wood-fired oven", photographer: "Fabrizio Pullara", handle: "fabrizio_photopf", sourceUrl: "https://unsplash.com/photos/pizza-baking-in-wood-fired-oven-vHRFraV4U00" },
@@ -45,7 +45,7 @@ export const PHOTOS: Record<PhotoKey, LicensedPhoto> = {
   ok_plants: { ...LICENSE, src: "/photos/ok-plants.jpg", width: 1100, height: 733, title: "A grill outside with plants in the back", photographer: "little plant", handle: "little_plant", sourceUrl: "https://unsplash.com/photos/a-grill-outside-with-plants-in-the-back-_iqtG29jKvQ" },
   grill_veg: { ...LICENSE, src: "/photos/grill-veg.jpg", width: 1100, height: 734, title: "A person is cooking food on a grill", photographer: "Jeremy Bishop", handle: "jeremybishop", sourceUrl: "https://unsplash.com/photos/a-person-is-cooking-food-on-a-grill-ifyCg2yVOSk" },
   ok_glass: { ...LICENSE, src: "/photos/ok-glass.jpg", width: 1100, height: 735, title: "Clear drinking glass on brown wooden table", photographer: "luana niemann", handle: "luana_niemann", sourceUrl: "https://unsplash.com/photos/clear-drinking-glass-on-brown-wooden-table-JKEu3R4RCkk" },
-  grill_garden: { ...LICENSE, src: "/photos/grill-garden.jpg", width: 1800, height: 2700, title: "Fire burning under a grill grate in a green yard", photographer: "zeliha turk", handle: "zaliha", sourceUrl: "https://unsplash.com/photos/fire-burning-under-a-grill-grate-in-a-green-yard--Cm583Ww2vo" },
+  grill_garden: { ...LICENSE, src: "/photos/grill-garden.avif", width: 1600, height: 2400, title: "Fire burning under a grill grate in a green yard", photographer: "zeliha turk", handle: "zaliha", sourceUrl: "https://unsplash.com/photos/fire-burning-under-a-grill-grate-in-a-green-yard--Cm583Ww2vo" },
 };
 
 export const UTM = "utm_source=getoutdoorkitchen&utm_medium=referral";

@@ -5,12 +5,15 @@ import { Icon, Arrow } from "@/components/Icon";
 import { GUIDES, GUIDE_CATEGORIES } from "@/content/guides";
 import type { IconName } from "@/lib/icons";
 import "./guide.css";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/guides",
   title: "Outdoor kitchen guides",
   description: "Plain-spoken guides to planning an outdoor kitchen: layout, utilities, materials, permits and hiring a builder.",
-  alternates: { canonical: "/guides" },
-};
+});
 
 const CAT_ICON: Record<string, IconName> = { planning: "ruler", utilities: "bolt", materials: "layers", permits: "shield", hiring: "users" };
 
@@ -19,6 +22,8 @@ export default function GuidesIndex() {
   const planned = GUIDES.filter((g) => !g.published);
   return (
     <div className="pg-guide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]))} />
+
       <section className="gtop">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

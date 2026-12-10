@@ -1,15 +1,21 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import "@/components/coming-soon.css";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy",
-  alternates: { canonical: "/privacy" },
-};
+  description: "How GetOutdoorKitchen handles your data: no accounts, no lead forms and no email walls. You contact builders directly.",
+});
 
 export default function Privacy() {
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }]))} />
+
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

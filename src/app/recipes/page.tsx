@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
 import { Icon } from "@/components/Icon";
 import { RECIPE_METHODS } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/recipes",
   title: "Fire-cooking recipes by method",
   description: "Recipes for every kind of fire: wood-fire oven, charcoal grill, smoker, asado, shawarma spit, kamado and griddle. Coming soon.",
-  alternates: { canonical: "/recipes" },
-  robots: { index: false, follow: true },
-};
+  index: false,
+});
 
 export default function RecipesPage() {
   return (

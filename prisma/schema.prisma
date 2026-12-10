@@ -46,7 +46,7 @@ model City {
   lat         Float
   lng         Float
   population  Int?
-  launchWave  Int? // 1 = pilot cities, 2 = top ~100 metros, ...
+  launchWave  Int? // owner decision (Dec 9, 2026): all main US cities launch at once; kept for optional batching
   regionMultiplier Float? // calculator region factor, set only from a cited source
   regionSource     String?
   liveAt      DateTime? // set when a person approves the city's list
@@ -59,7 +59,7 @@ model City {
 
 model Contractor {
   id            String           @id @default(cuid())
-  source        String // google_places | yelp | foursquare | claim
+  source        String // foursquare_os_places | overture | contractor_site | claim (open data, verified with license boards)
   sourceId      String
   name          String
   categories    String[]
@@ -69,7 +69,10 @@ model Contractor {
   phone         String?
   website       String?
   domain        String? // normalized, for dedupe
-  rating        Float? // shown only with ratingSource and fetchedAt
+  // Do not populate or display these: no third-party ratings (Google, Yelp, Foursquare).
+  // Contractor data comes from open datasets (Foursquare OS Places, Overture Maps), verified with
+  // state license boards and contractors' own sites. Columns kept so the schema matches migration 0001.
+  rating        Float?
   reviewCount   Int?
   ratingSource  String?
   licenseStatus LicenseStatus    @default(unknown)

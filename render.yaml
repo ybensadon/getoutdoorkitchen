@@ -14,12 +14,6 @@ databases:
 envVarGroups:
   - name: getoutdoorkitchen-ingest
     envVars:
-      - key: GOOGLE_PLACES_API_KEY
-        sync: false
-      - key: YELP_API_KEY
-        sync: false
-      - key: FOURSQUARE_API_KEY
-        sync: false
       - key: UNSPLASH_ACCESS_KEY
         sync: false
       - key: PEXELS_API_KEY

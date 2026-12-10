@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/ideas",
   title: "Outdoor kitchen design ideas",
   description: "A gallery of outdoor kitchens by style, budget, size and climate. Coming soon.",
-  alternates: { canonical: "/ideas" },
-  robots: { index: false, follow: true },
-};
+  index: false,
+});
 
 export default function IdeasPage() {
   return (

@@ -1,0 +1,224 @@
+// GetOutdoorKitchen data model (HANDOFF.md section 3).
+// Ingest jobs fill these tables; pages render only rows that are approved/verified.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContractorStatus {
+  candidate
+  verified
+  hidden
+}
+
+enum LicenseStatus {
+  unknown
+  active
+  inactive
+  not_found
+  not_required
+}
+
+enum RecipeOrigin {
+  original
+  licensed
+  api
+}
+
+enum PhotoSource {
+  unsplash
+  pexels
+  pixabay
+  own
+}
+
+model City {
+  id          String           @id @default(cuid())
+  slug        String           @unique // e.g. austin-tx
+  name        String
+  state       String // two-letter code
+  country     String           @default("US")
+  lat         Float
+  lng         Float
+  population  Int?
+  launchWave  Int? // 1 = pilot cities, 2 = top ~100 metros, ...
+  regionMultiplier Float? // calculator region factor, set only from a cited source
+  regionSource     String?
+  liveAt      DateTime? // set when a person approves the city's list
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  contractors ContractorCity[]
+
+  @@index([state])
+}
+
+model Contractor {
+  id            String           @id @default(cuid())
+  source        String // google_places | yelp | foursquare | claim
+  sourceId      String
+  name          String
+  categories    String[]
+  address       String?
+  lat           Float?
+  lng           Float?
+  phone         String?
+  website       String?
+  domain        String? // normalized, for dedupe
+  rating        Float? // shown only with ratingSource and fetchedAt
+  reviewCount   Int?
+  ratingSource  String?
+  licenseStatus LicenseStatus    @default(unknown)
+  licenseSource String?
+  licenseCheckedAt DateTime?
+  insuredFlag   Boolean?
+  evidenceJson  Json? // website evidence of outdoor-kitchen work
+  fetchedAt     DateTime
+  status        ContractorStatus @default(candidate)
+  editorNote    String?
+  reviewedBy    String?
+  reviewedAt    DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  cities        ContractorCity[]
+
+  @@unique([source, sourceId])
+  @@index([status])
+  @@index([domain])
+}
+
+model ContractorCity {
+  contractorId String
+  cityId       String
+  rank         Int?
+  score        Float?
+  scoreInputs  Json? // shown on the page under "How we pick"
+  distanceKm   Float?
+  contractor   Contractor @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  city         City       @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@id([contractorId, cityId])
+  @@index([cityId, rank])
+}
+
+model Photo {
+  id              String      @id @default(cuid())
+  source          PhotoSource
+  sourceId        String
+  url             String // provider URL (hotlink only where the provider sanctions it)
+  localPath       String? // our cached copy, if the license allows
+  photographer    String
+  photographerUrl String
+  sourceUrl       String // photo page
+  licenseText     String
+  downloadTrackedAt DateTime? // Unsplash download endpoint fired
+  width           Int
+  height          Int
+  alt             String?
+  tags            String[]
+  approvedAt      DateTime? // only approved photos render
+  approvedBy      String?
+  createdAt       DateTime    @default(now())
+  recipes         Recipe[]
+
+  @@unique([source, sourceId])
+  @@index([approvedAt])
+}
+
+model Recipe {
+  slug          String       @id
+  title         String
+  method        String // wood-fire-oven | charcoal-grill | smoker | asado-parrilla | shawarma-spit | kamado | griddle-plancha
+  prepMinutes   Int?
+  cookMinutes   Int?
+  totalMinutes  Int?
+  servings      Int?
+  tempsJson     Json?
+  timelineJson  Json?
+  ingredientsJson Json
+  stepsJson     Json
+  equipmentJson Json? // "What you need in your outdoor kitchen" -> calculator appliance ids
+  photoId       String?
+  photo         Photo?       @relation(fields: [photoId], references: [id])
+  origin        RecipeOrigin @default(original)
+  sourceUrl     String?
+  license       String?
+  reviewedBy    String? // a person who cooked and edited it
+  publishedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([method, publishedAt])
+}
+
+model Idea {
+  slug               String    @id
+  title              String
+  style              String
+  budgetBand         String
+  size               String
+  climate            String
+  layout             String?
+  photoIds           String[]
+  appliancePresetJson Json?
+  publishedAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([style])
+}
+
+model Appliance {
+  id         String   @id // e.g. wood-fire-oven
+  category   String // one of the 9 calculator rows
+  sortOrder  Int      @default(0)
+  name       String
+  subtitle   String?
+  icon       String?
+  // Costs stay null until a dated, cited source exists. The UI shows no dollar range without them.
+  lowCost    Int?
+  likelyCost Int?
+  highCost   Int?
+  unit       String? // each | per ft | per run
+  costSource String?
+  costSourceUrl String?
+  costUpdatedAt DateTime?
+  notes      String?
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([category, sortOrder])
+}
+
+model CostRule {
+  id         String   @id @default(cuid())
+  kind       String // layout | cover | materials | site | region
+  key        String // e.g. l-shape, pergola, porcelain, gas-run-per-ft
+  multiplier Float?
+  lowCost    Int?
+  likelyCost Int?
+  highCost   Int?
+  unit       String?
+  source     String?
+  sourceUrl  String?
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+
+  @@unique([kind, key])
+}
+
+model IngestRun {
+  id         String    @id @default(cuid())
+  job        String // contractors | licenses | photos | recipes-support
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  counts     Json?
+  errors     Json?
+
+  @@index([job, startedAt])
+}

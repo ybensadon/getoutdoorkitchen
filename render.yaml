@@ -1,0 +1,122 @@
+# Render Blueprint for GetOutdoorKitchen (Phase 1 foundation).
+# Nothing is created until the Blueprint is applied from the Render dashboard.
+# Secrets use sync: false, so Render asks for their values in the dashboard;
+# no secret values live in this file.
+
+databases:
+  - name: getoutdoorkitchen-db
+    databaseName: getoutdoorkitchen
+    user: getoutdoorkitchen
+    plan: basic-256mb
+    region: oregon
+    postgresMajorVersion: "16"
+
+envVarGroups:
+  - name: getoutdoorkitchen-ingest
+    envVars:
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: YELP_API_KEY
+        sync: false
+      - key: FOURSQUARE_API_KEY
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      - key: PEXELS_API_KEY
+        sync: false
+      - key: PIXABAY_API_KEY
+        sync: false
+
+services:
+  - type: web
+    name: getoutdoorkitchen
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    healthCheckPath: /api/health
+    buildCommand: npm ci && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: getoutdoorkitchen-db
+          property: connectionString
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.getoutdoorkitchen.com
+    domains:
+      - www.getoutdoorkitchen.com
+
+  # Ingest job stubs. Each one logs and exits; real ingest lands in later phases.
+  - type: cron
+    name: gok-ingest-contractors
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    schedule: "0 9 * * 1" # Mondays 09:00 UTC
+    buildCommand: npm ci && npx prisma generate
+    startCommand: node scripts/ingest/contractors.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: getoutdoorkitchen-db
+          property: connectionString
+      - fromGroup: getoutdoorkitchen-ingest
+
+  - type: cron
+    name: gok-ingest-licenses
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    schedule: "0 10 * * 1" # Mondays 10:00 UTC
+    buildCommand: npm ci && npx prisma generate
+    startCommand: node scripts/ingest/licenses.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: getoutdoorkitchen-db
+          property: connectionString
+
+  - type: cron
+    name: gok-ingest-photos
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    schedule: "0 11 * * *" # daily 11:00 UTC
+    buildCommand: npm ci && npx prisma generate
+    startCommand: node scripts/ingest/photos.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: getoutdoorkitchen-db
+          property: connectionString
+      - fromGroup: getoutdoorkitchen-ingest
+
+  - type: cron
+    name: gok-ingest-recipes-support
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    schedule: "0 12 * * 0" # Sundays 12:00 UTC
+    buildCommand: npm ci && npx prisma generate
+    startCommand: node scripts/ingest/recipes-support.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: getoutdoorkitchen-db
+          property: connectionString

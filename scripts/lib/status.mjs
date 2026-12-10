@@ -2,20 +2,32 @@
 // (unit-tested), then the DB pass that applies them.
 
 export const FRESH_EVIDENCE_DAYS = 90;
-export const FRESH_LICENSE_DAYS = 120;
+export const FRESH_LICENSE_DAYS = 120; // how old a license check may be before the page stops saying "checked"
 const DAY = 86_400_000;
+
+// Auto-publish rules (owner decision, Dec 10, 2026: "get everything auto approved"):
+//  - a builder is listed when its own website shows outdoor-kitchen work (existing evidence rules);
+//  - a license match is a trust extra, never a requirement;
+//  - the one license result that keeps a builder off the list is a board record that says the license
+//    is inactive, so we never recommend someone whose license the board shows as expired or revoked.
+//    Set to false to list those builders too (they would still show no license line).
+export const EXCLUDE_INACTIVE_LICENSE = true;
 
 export function evidenceItems(c) {
   return Array.isArray(c.evidenceJson) ? c.evidenceJson.filter((e) => e && e.isEvidence !== false && e.url) : [];
 }
 
-/** Why a contractor is or isn't verified. An editor's "hidden" always wins. */
+/**
+ * Why a contractor is or isn't published ("verified" in the DB). An admin "hidden" always wins.
+ * Published = open + website evidence of outdoor-kitchen work. License status never decides it,
+ * except that a board record showing an inactive license keeps the builder off the list.
+ */
 export function verification(c) {
   const reasons = [];
-  if (c.status === "hidden") return { status: "hidden", reasons: ["hidden by an editor"] };
+  if (c.status === "hidden") return { status: "hidden", reasons: ["hidden by an admin"] };
   if (c.operatingStatus && c.operatingStatus !== "open") reasons.push("not listed as open");
   if (!evidenceItems(c).length) reasons.push("no outdoor-kitchen evidence on their own website");
-  if (!["active", "not_required"].includes(c.licenseStatus)) reasons.push("license not verified (" + (c.licenseStatus || "unknown") + ")");
+  if (EXCLUDE_INACTIVE_LICENSE && c.licenseStatus === "inactive") reasons.push("the state board lists the license as inactive");
   return { status: reasons.length ? "candidate" : "verified", reasons };
 }
 
@@ -43,13 +55,13 @@ export function scoreFor(c, distanceKm, now = new Date()) {
   return { score: Math.round(score * 1000) / 1000, inputs };
 }
 
+/** Fresh = the website evidence was checked within 90 days. License checks are an extra and don't count. */
 export function isFresh(c, now = new Date()) {
   const ev = c.evidenceCheckedAt ? (now - new Date(c.evidenceCheckedAt)) / DAY : Infinity;
-  const li = c.licenseCheckedAt ? (now - new Date(c.licenseCheckedAt)) / DAY : Infinity;
-  return ev <= FRESH_EVIDENCE_DAYS && li <= FRESH_LICENSE_DAYS;
+  return ev <= FRESH_EVIDENCE_DAYS;
 }
 
-/** Word count of editor-written city text. */
+/** Word count of text. */
 export function countWords(text) {
   return (String(text || "").match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 }
@@ -59,33 +71,19 @@ export function citedFacts(json) {
   return Array.isArray(json) ? json.filter((f) => f && f.text && /^https?:\/\//.test(f.sourceUrl || "")) : [];
 }
 
-function shingles(text, n = 5) {
-  const w = String(text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-  const s = new Set();
-  for (let i = 0; i + n <= w.length; i++) s.add(w.slice(i, i + n).join(" "));
-  return s;
-}
-
-/** Share of a's 5-word shingles that also appear in b (0..1). */
-export function overlap(a, b) {
-  const A = shingles(a);
-  if (!A.size) return 0;
-  const B = shingles(b);
-  let hit = 0;
-  for (const x of A) if (B.has(x)) hit++;
-  return hit / A.size;
-}
-
-/** JS port of src/lib/indexing.ts cityEligibility (tests assert both agree). */
+/**
+ * JS port of src/lib/indexing.ts cityEligibility (tests assert both agree).
+ * Auto-publish: 3+ qualifying builders render the page, 5+ with current data make it indexable.
+ * An admin-hidden city is not rendered.
+ */
+export const MIN_BUILDERS_TO_RENDER = 3;
+export const MIN_BUILDERS_TO_INDEX = 5;
 export function gate(s) {
-  if (s.verifiedContractors < 3) return { disposition: "not_rendered", reasons: ["fewer than 3 verified contractors"] };
+  if (s.hidden) return { disposition: "not_rendered", reasons: ["hidden by an admin"] };
+  if (s.verifiedContractors < MIN_BUILDERS_TO_RENDER) return { disposition: "not_rendered", reasons: ["fewer than " + MIN_BUILDERS_TO_RENDER + " qualifying builders"] };
   const reasons = [];
-  if (s.verifiedContractors < 5) reasons.push("fewer than 5 verified contractors");
-  if (!s.approved) reasons.push("city list not approved by a person");
-  if (s.citySpecificWords < 600) reasons.push("under 600 words of city-specific text");
-  if (s.citedLocalFacts < 3) reasons.push("fewer than 3 cited local facts");
-  if (s.maxOverlap >= 0.4) reasons.push("overlap with another city is 40% or more");
-  if (!s.dataFresh) reasons.push("data is stale");
+  if (s.verifiedContractors < MIN_BUILDERS_TO_INDEX) reasons.push("fewer than " + MIN_BUILDERS_TO_INDEX + " qualifying builders");
+  if (!s.dataFresh) reasons.push("builder website checks are older than " + FRESH_EVIDENCE_DAYS + " days");
   return { disposition: reasons.length ? "noindex" : "index", reasons };
 }
 
@@ -105,9 +103,8 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
   }
 
   const cities = await prisma.city.findMany();
-  const texts = cities.map((c) => c.cityText || "");
   const summary = { index: 0, noindex: 0, not_rendered: 0 };
-  for (const [i, city] of cities.entries()) {
+  for (const city of cities) {
     const links = contractors.flatMap((c) => c.cities.filter((l) => l.cityId === city.id).map((l) => ({ c, l })));
     const ranked = links
       .map(({ c, l }) => ({ c, l, ...scoreFor(c, l.distanceKm, now) }))
@@ -119,19 +116,14 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
       });
     }
     const shown = ranked.filter((r) => r.c.status === "verified");
-    let maxOverlap = 0;
-    if (texts[i]) for (const [j, t] of texts.entries()) if (j !== i && t) maxOverlap = Math.max(maxOverlap, overlap(texts[i], t));
     const signals = {
       verifiedContractors: shown.length,
-      citySpecificWords: countWords(city.cityText),
-      citedLocalFacts: citedFacts(city.localFactsJson).length,
-      maxOverlap,
       dataFresh: shown.length > 0 && shown.every((r) => isFresh(r.c, now)),
-      approved: !!city.liveAt,
+      hidden: !!city.hiddenAt,
     };
     const g = gate(signals);
     summary[g.disposition]++;
-    await prisma.city.update({ where: { id: city.id }, data: { maxOverlap, gateReasons: g.reasons, gateCheckedAt: now } });
+    await prisma.city.update({ where: { id: city.id }, data: { gateReasons: g.reasons, gateCheckedAt: now } });
   }
   log("[status] contractors verified: " + verified + "/" + contractors.length + "; cities index/noindex/404: " + summary.index + "/" + summary.noindex + "/" + summary.not_rendered);
   return { verified, contractors: contractors.length, cities: summary };

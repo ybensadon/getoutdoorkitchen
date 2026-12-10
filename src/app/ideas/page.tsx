@@ -16,7 +16,7 @@ export default function IdeasPage() {
       eyebrow="Design ideas"
       title={<>Kitchens worth <i>stealing from.</i></>}
       lede="Real outdoor kitchens you can filter by style, budget, size and climate, each with the appliances it uses so you can price a version of it."
-      status="The gallery opens once each photo is licensed, credited and approved by an editor. Every photo will carry its photographer's credit."
+      status="The gallery opens once its photos are in. Every photo will be licensed and carry its photographer's credit."
       planned={[
         { icon: "filter", title: "Filters that matter", body: "Style, budget, size and climate, kept in the URL so you can share a view." },
         { icon: "idea", title: "An idea page per kitchen", body: "What's in it, why it works, and the layout it uses." },

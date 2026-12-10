@@ -1,5 +1,7 @@
-// Cron: gok-ingest-licenses (monthly, an hour after the contractors job).
-// Checks each contractor that has outdoor-kitchen evidence against its state's public license
+// Cron: gok-ingest-licenses (monthly, an hour after the contractors job). Run it second.
+// A license match is a trust extra shown on a builder's card; it never decides whether a builder or a
+// city is published (a board record showing an inactive license is the one exception: that builder is
+// not listed). Checks each contractor that has outdoor-kitchen evidence against its state's public license
 // source (see scripts/lib/licenses.mjs for adapters and states that block automated access),
 // stores status, number, board name, classification, dates and the check date, then recomputes
 // verification, ranks and the city gate. Idempotent. Env: DATABASE_URL (required),

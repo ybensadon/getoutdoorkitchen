@@ -1,4 +1,5 @@
-// Cron: gok-ingest-contractors (weekly).
+// Cron: gok-ingest-contractors (monthly). Run it first: everything below publishes automatically.
+// 0. Seeds the calculator appliances (idempotent; also runs in every deploy).
 // 1. Upserts the main-city list (src/content/cities.json) into City.
 // 2. Discovers outdoor-kitchen, landscape, hardscape and patio contractors around each city from the
 //    latest Overture Maps Places release (open data; no Google, Yelp or Foursquare API; no ratings).
@@ -6,7 +7,10 @@
 // 4. Reads each contractor's own website (robots.txt respected, polite rate limits) for evidence of
 //    outdoor-kitchen work, storing URLs, phrases found and the check date, plus any license number
 //    printed on the site.
-// 5. Recomputes verification, ranks and the city gate, and logs an IngestRun.
+// 5. Recomputes verification, ranks and the city gate, and logs an IngestRun. A builder is published when
+//    its own site shows outdoor-kitchen work (a license match is only an extra); a city page renders at
+//    3+ such builders and is indexable at 5+ with website checks under 90 days old (src/lib/indexing.ts).
+//    No manual approval step. Admin hides (scripts/admin/*.mjs) are never overridden.
 // Idempotent: re-running updates the same rows. Env: DATABASE_URL (required), INGEST_CITIES
 // (comma-separated slugs), INGEST_MAX_SITES (default 8000), INGEST_CONCURRENCY (default 12), INGEST_RECHECK_DAYS (default 60),
 // OVERTURE_RELEASE (default: latest), INGEST_SKIP_CRAWL=1.
@@ -17,6 +21,7 @@ import { dedupe, mergeGroup } from "../lib/normalize.mjs";
 import { politeFetch, mapLimit } from "../lib/http.mjs";
 import { evaluatePage, pickLinks, extractLicenseNumbers } from "../lib/evidence.mjs";
 import { refreshStatusesAndGates } from "../lib/status.mjs";
+import { seedAppliances } from "../seed-appliances.mjs";
 
 const JOB = "contractors";
 const MAX_SITES = Number(process.env.INGEST_MAX_SITES || 8000);
@@ -31,7 +36,7 @@ export async function upsertCities(prisma) {
     await prisma.city.upsert({
       where: { slug: c.slug },
       create: { slug: c.slug, name: c.name, state: c.state, lat: c.lat, lng: c.lng, censusGeoid: c.censusGeoid },
-      // Editor fields (cityText, localFactsJson, liveAt, radiusKm) are never overwritten.
+      // Admin fields (cityText, localFactsJson, hiddenAt, radiusKm) are never overwritten.
       update: { name: c.name, state: c.state, lat: c.lat, lng: c.lng, censusGeoid: c.censusGeoid },
     });
   }
@@ -92,6 +97,11 @@ async function main() {
   const prisma = requireDatabase(JOB);
   const run = await startRun(prisma, JOB);
   try {
+    try {
+      await seedAppliances(prisma);
+    } catch (e) {
+      run.error("seed appliances", e);
+    }
     const allCities = await upsertCities(prisma);
     const only = cityFilter();
     const cities = only ? allCities.filter((c) => only.has(c.slug)) : allCities;

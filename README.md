@@ -44,30 +44,42 @@ third-party ratings or reviews are stored or shown. No Google Places, Yelp or Fo
   state license, cited. AZ ROC and NV NSCB put their searches behind bot challenges (no free automated file), so
   those states get `no_adapter` and their builders are not verified. Pages read only Postgres; nothing is looked up
   at page load. Check a file locally: `node scripts/admin/license-files-check.mjs fl|ca [path-or-url] [business name]...`.
-- A builder is **verified** when its site has outdoor-kitchen evidence and its license is active (or not
-  required). City pages render from the DB through `cityEligibility` (src/lib/indexing.ts): 3+ verified
-  builders render (noindex), and indexing also needs 600+ words of city text, 3 cited local facts, low
-  overlap, fresh data, and a person's approval. Unknown or non-qualifying cities 404 from `src/proxy.ts`.
-- Editor CLIs (run with the database's DATABASE_URL):
-  `node scripts/admin/city.mjs status|list|set-text|add-fact|approve|unapprove` and
-  `node scripts/admin/contractor.mjs show|hide|unhide|recheck`.
-- Every run writes an `IngestRun` row (counts and errors). Both jobs are idempotent.
+- **Everything publishes automatically** (owner decision, Dec 10, 2026). A builder is published
+  (`status = verified`) when it is open and its own site shows outdoor-kitchen work. A license match is only a
+  trust extra shown on its card; the one license result that keeps a builder off the list is a board record
+  that says the license is inactive (`EXCLUDE_INACTIVE_LICENSE` in scripts/lib/status.mjs). City pages
+  render from the DB through `cityEligibility` (src/lib/indexing.ts, twin: `gate` in scripts/lib/status.mjs):
+  fewer than 3 qualifying builders (or hidden by an admin) is a 404 from `src/proxy.ts`; 3 or 4 render with
+  noindex; 5+ with website checks under 90 days old are indexable and in the sitemap. The write-up is
+  generated from real data (src/lib/city-writeup.ts: builder count, where they are based, distances,
+  dedicated pages, matched license files, check date; no LLM, no invented numbers) with a short automatic-
+  generation note. An admin's own text (`City.cityText`) replaces it.
+- Admin CLIs (run with the database's DATABASE_URL; they are only for hiding or looking, nothing needs approval):
+  `node scripts/admin/contractor.mjs show|hide|unhide|recheck`,
+  `node scripts/admin/city.mjs status|list|hide|unhide|set-text|clear-text|add-fact|clear-facts` and
+  `node scripts/admin/photo.mjs slots|list|hide|unhide|approve`. Hidden builders, cities and photos are never
+  brought back by the jobs. Pages update within 15 minutes.
+- Run order the first time: `gok-ingest-contractors` (also seeds the appliances), then `gok-ingest-licenses`
+  (trust extra only), then `gok-ingest-photos`. Appliances also seed in every deploy (preDeployCommand).
+- Every run writes an `IngestRun` row (counts and errors). All jobs are idempotent.
 
 ## Photos and recipes (phase 2)
 
 - `scripts/ingest/photos.mjs` (cron `gok-ingest-photos`): searches Unsplash and Pixabay (Pexels only if
   `PEXELS_API_KEY` is set) for each photo slot (one per recipe, one per cooking method) and stores candidates
   with license and attribution. Each query is searched at most once a week per provider.
-- Nothing renders until an editor approves it: `node scripts/admin/photo.mjs slots|list|approve|reject`.
-  Then the job meets each provider's terms: Unsplash photos are hotlinked and render only after the
+- Photos are approved automatically (scripts/lib/photo-approval.mjs): a licensed source with the license
+  recorded, a photographer name and profile link, a photo page link and an image at least 1000 px wide is
+  approved (one per slot, `approvedBy = auto`); anything missing a license or credit is rejected. Then the
+  job meets each provider's terms in the same run: Unsplash photos are hotlinked and render only after the
   download endpoint has been fired; Pixabay forbids hotlinking, so approved images are copied into
   `PhotoAsset` and served from `/photo-assets/{id}`. Credits ("Name / Provider") are on every image and on
   /photo-credits. Without an approved photo, pages fall back to the self-hosted set in `src/lib/photos.ts`,
   then to a labeled placeholder.
 - Recipes live in `src/content/recipes.json` (original, 2–3 per method, USDA safe temperatures) and render
   at `/recipes`, `/recipes/method/{method}` and `/recipes/{slug}` with Recipe + BreadcrumbList JSON-LD.
-  A recipe is indexable only after a person cooks and edits it (`reviewedBy` + `reviewedAt`); method pages
-  need 3 indexable recipes. Until then they render with noindex.
+  They are live without approval. For the sitemap, a recipe is indexable only after a person cooks and edits it
+  (`reviewedBy` + `reviewedAt`); method pages need 3 indexable recipes. Until then they render with noindex.
 
 ## Develop
 

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
+    "seed:appliances": "node scripts/seed-appliances.mjs",
     "ingest:contractors": "node scripts/ingest/contractors.mjs",
     "ingest:licenses": "node scripts/ingest/licenses.mjs",
     "ingest:photos": "node scripts/ingest/photos.mjs",

@@ -1,10 +1,13 @@
 // Cron: gok-ingest-photos (daily).
 // 1. For every photo slot (one per recipe, one per cooking method) without an approved photo, search
 //    the enabled providers (Unsplash, Pixabay; Pexels only if its key is set) and store candidates
-//    with license and attribution. Nothing renders until an editor approves it
-//    (node scripts/admin/photo.mjs approve <id> --by Name).
-// 2. For approved photos: fire Unsplash's download endpoint once; download approved Pixabay images
-//    into PhotoAsset (Pixabay forbids hotlinking).
+//    with license and attribution.
+// 2. Auto-approve (scripts/lib/photo-approval.mjs): a candidate with a licensed source and complete
+//    attribution is approved, one per slot; anything missing a license or credit is rejected. No
+//    manual step. An admin can hide a photo (node scripts/admin/photo.mjs hide <id>); it is never
+//    approved again and the slot takes the next candidate on the next run.
+// 3. For approved photos: fire Unsplash's download endpoint once; download approved Pixabay images
+//    into PhotoAsset (Pixabay forbids hotlinking). A photo goes live in the same run it is approved.
 // Works with any subset of keys, including none (then it only reports). Keys are never printed.
 // Env: DATABASE_URL, UNSPLASH_ACCESS_KEY, PIXABAY_API_KEY, PEXELS_API_KEY (all optional but the DB),
 // PHOTO_MAX_SEARCHES (per provider per run, default 40; Unsplash demo apps get 50 requests/hour),
@@ -13,6 +16,7 @@ import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { requireDatabase, startRun } from "../lib/db.mjs";
 import { enabledProviders, searchProvider, trackUnsplashDownload, downloadPixabay, scrub } from "../lib/photo-providers.mjs";
+import { autoApprovePhotos } from "../lib/photo-approval.mjs";
 
 const JOB = "photos";
 const SEARCH_CACHE_DAYS = 7; // Pixabay requires >= 24 h; we are stricter for every provider
@@ -48,7 +52,7 @@ export async function runPhotos({ prisma, env = process.env, fetchImpl = fetch, 
       }
       const have = await prisma.photo.count({ where: { slot, rejectedAt: null } });
       if (have >= perSlot) {
-        run.inc("slots_awaiting_review");
+        run.inc("slots_with_candidates");
         continue;
       }
       for (const source of providers) {
@@ -64,7 +68,7 @@ export async function runPhotos({ prisma, env = process.env, fetchImpl = fetch, 
           for (const row of rows) {
             await prisma.photo.upsert({
               where: { source_sourceId: { source: row.source, sourceId: row.sourceId } },
-              // Keep editor decisions; refresh provider data.
+              // Keep approval and rejection decisions; refresh provider data.
               update: { url: row.url, previewUrl: row.previewUrl, downloadLocation: row.downloadLocation, photographer: row.photographer, photographerUrl: row.photographerUrl, sourceUrl: row.sourceUrl, width: row.width, height: row.height },
               create: { ...row, slot, query },
             });
@@ -78,8 +82,12 @@ export async function runPhotos({ prisma, env = process.env, fetchImpl = fetch, 
       }
     }
 
-    // 2. Obligations for approved photos.
-    const approved = await prisma.photo.findMany({ where: { approvedAt: { not: null } }, include: { asset: { select: { photoId: true } } } });
+    // 2. Automatic approval by rule.
+    const auto = await autoApprovePhotos(prisma);
+    for (const [k, v] of Object.entries(auto)) if (v) run.inc("auto_" + k, v);
+
+    // 3. Obligations for approved photos.
+    const approved = await prisma.photo.findMany({ where: { approvedAt: { not: null }, rejectedAt: null }, include: { asset: { select: { photoId: true } } } });
     for (const p of approved) {
       try {
         if (p.source === "unsplash" && !p.downloadTrackedAt) {

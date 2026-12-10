@@ -1,7 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
-import { cityEligibility, type CityEligibility, type CitySignals } from "./indexing";
-import { MAIN_CITIES, getMainCity, nearbyCandidates, type MainCity } from "./cities";
+import { CITY_GATES, cityEligibility, type CityEligibility, type CitySignals } from "./indexing";
+import { MAIN_CITIES, STATE_NAMES, getMainCity, nearbyCandidates, type MainCity } from "./cities";
+import { cityWriteup, type WriteupInput } from "./city-writeup";
+import { formatDate, licenseBoardName } from "./contractor-format";
 
 /**
  * Read side of the contractor directory. Everything shown comes from rows the ingest jobs wrote
@@ -10,7 +12,7 @@ import { MAIN_CITIES, getMainCity, nearbyCandidates, type MainCity } from "./cit
  */
 
 export const FRESH_EVIDENCE_DAYS = 90;
-export const FRESH_LICENSE_DAYS = 120;
+export const FRESH_LICENSE_DAYS = 120; // license checks older than this are no longer shown as current
 const DAY = 86_400_000;
 
 export type EvidenceItem = { url: string; title: string | null; phrases: Record<string, number>; count: number; dedicated: boolean; checkedAt: string };
@@ -44,9 +46,11 @@ export type ContractorCard = {
 };
 
 export type CityPage = {
-  city: MainCity & { cityText: string | null; liveAt: Date | null };
+  city: MainCity & { cityText: string | null };
   contractors: ContractorCard[];
   facts: LocalFact[];
+  /** Paragraphs for the "About this list" section: the admin's own text if set, else generated from real data. */
+  writeup: { paragraphs: string[]; generated: boolean; disclosure: string | null };
   signals: CitySignals;
   eligibility: CityEligibility;
   lastVerified: Date | null;
@@ -66,10 +70,10 @@ function evidenceOf(json: unknown): EvidenceItem[] {
   return Array.isArray(json) ? (json as EvidenceItem[]).filter((e) => e && typeof e.url === "string") : [];
 }
 
-export function isFresh(c: { evidenceCheckedAt: Date | null; licenseCheckedAt: Date | null }, now = new Date()): boolean {
+/** Fresh = the builder's website evidence was checked within 90 days. License checks are an extra. */
+export function isFresh(c: { evidenceCheckedAt: Date | null }, now = new Date()): boolean {
   const ev = c.evidenceCheckedAt ? (now.getTime() - c.evidenceCheckedAt.getTime()) / DAY : Infinity;
-  const li = c.licenseCheckedAt ? (now.getTime() - c.licenseCheckedAt.getTime()) / DAY : Infinity;
-  return ev <= FRESH_EVIDENCE_DAYS && li <= FRESH_LICENSE_DAYS;
+  return ev <= FRESH_EVIDENCE_DAYS;
 }
 
 /** Verified contractor counts per city slug (one query). Empty when the database is unavailable. */
@@ -78,7 +82,7 @@ async function verifiedCounts(): Promise<Map<string, { verified: number; lastVer
   const out = new Map<string, { verified: number; lastVerified: Date | null; fresh: boolean }>();
   if (!prisma) return out;
   const links = await prisma.contractorCity.findMany({
-    where: { contractor: { status: "verified" } },
+    where: { contractor: { status: "verified" }, city: { hiddenAt: null } },
     select: { city: { select: { slug: true } }, contractor: { select: { evidenceCheckedAt: true, licenseCheckedAt: true } } },
   });
   const now = new Date();
@@ -108,7 +112,7 @@ export async function cityStatuses(): Promise<CityStatus[]> {
   try {
     const [counts, rows] = await Promise.all([
       verifiedCounts(),
-      prisma.city.findMany({ select: { slug: true, cityText: true, localFactsJson: true, maxOverlap: true, liveAt: true } }),
+      prisma.city.findMany({ select: { slug: true, hiddenAt: true } }),
     ]);
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
     return MAIN_CITIES.map((c) => {
@@ -116,11 +120,8 @@ export async function cityStatuses(): Promise<CityStatus[]> {
       const n = counts.get(c.slug);
       const signals: CitySignals = {
         verifiedContractors: n?.verified ?? 0,
-        citySpecificWords: countWords(row?.cityText),
-        citedLocalFacts: citedFacts(row?.localFactsJson).length,
-        maxOverlap: row?.maxOverlap ?? 0,
         dataFresh: !!n && n.fresh,
-        approved: !!row?.liveAt,
+        hidden: !!row?.hiddenAt,
       };
       return { slug: c.slug, name: c.name, state: c.state, disposition: cityEligibility(signals).disposition, verified: signals.verifiedContractors, lastVerified: n?.lastVerified ?? null };
     });
@@ -132,6 +133,32 @@ export async function cityStatuses(): Promise<CityStatus[]> {
 
 export async function indexableCityStatuses(): Promise<CityStatus[]> {
   return (await cityStatuses()).filter((c) => c.disposition === "index");
+}
+
+function writeupInput(main: MainCity, contractors: ContractorCard[]): WriteupInput {
+  const checks = contractors.map((c) => c.evidenceCheckedAt).filter((d): d is Date => !!d);
+  const lastSiteCheck = checks.length ? new Date(Math.max(...checks.map((d) => d.getTime()))) : null;
+  const places = new Map<string, number>();
+  for (const c of contractors) if (c.locality) places.set(c.locality, (places.get(c.locality) ?? 0) + 1);
+  const dists = contractors.map((c) => c.distanceKm).filter((d): d is number => d != null).map((d) => d * 0.621371);
+  const boards = new Map<string, number>();
+  for (const c of contractors) if (c.licenseStatus === "active") boards.set(licenseBoardName(c.licenseSource), (boards.get(licenseBoardName(c.licenseSource)) ?? 0) + 1);
+  const release = contractors.find((c) => c.sourceRelease)?.sourceRelease ?? null;
+  return {
+    city: main.name,
+    stateName: STATE_NAMES[main.state] ?? main.state,
+    builders: contractors.length,
+    dedicatedPages: contractors.filter((c) => c.evidence.some((e) => e.dedicated)).length,
+    places: [...places].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    nearestMiles: dists.length ? Math.max(1, Math.round(Math.min(...dists))) : null,
+    withinTenMiles: dists.filter((d) => d <= 10).length,
+    withinTwentyFiveMiles: dists.filter((d) => d <= 25).length,
+    licenseMatches: [...boards].map(([board, count]) => ({ board, count })).sort((a, b) => b.count - a.count || a.board.localeCompare(b.board)),
+    noStateLicense: contractors.filter((c) => c.licenseStatus === "not_required").length,
+    lastChecked: lastSiteCheck ? formatDate(lastSiteCheck) : null,
+    release,
+    minToIndex: CITY_GATES.minVerifiedToIndex,
+  };
 }
 
 /** Full data for one city page, read at request time. Null when the city is unknown or the DB is unavailable. */
@@ -149,7 +176,7 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
       },
     },
   });
-  if (!row) return null;
+  if (!row || row.hiddenAt) return null;
   const now = new Date();
   const contractors: ContractorCard[] = row.contractors.map(({ contractor: c, distanceKm }) => ({
     id: c.id,
@@ -180,19 +207,21 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
   const facts = citedFacts(row.localFactsJson);
   const signals: CitySignals = {
     verifiedContractors: contractors.length,
-    citySpecificWords: countWords(row.cityText),
-    citedLocalFacts: facts.length,
-    maxOverlap: row.maxOverlap ?? 0,
     dataFresh: contractors.length > 0 && contractors.every((c) => isFresh(c, now)),
-    approved: !!row.liveAt,
+    hidden: false,
   };
   let lastVerified: Date | null = null;
   for (const c of contractors) for (const d of [c.evidenceCheckedAt, c.licenseCheckedAt]) if (d && (!lastVerified || d > lastVerified)) lastVerified = d;
   const indexable = new Set((await indexableCityStatuses()).map((c) => c.slug));
+  const own = (row.cityText || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const writeup = own.length
+    ? { paragraphs: own, generated: false, disclosure: null }
+    : { ...cityWriteup(writeupInput(main, contractors)), generated: true };
   return {
-    city: { ...main, cityText: row.cityText, liveAt: row.liveAt },
+    city: { ...main, cityText: row.cityText },
     contractors,
     facts,
+    writeup,
     signals,
     eligibility: cityEligibility(signals),
     lastVerified,

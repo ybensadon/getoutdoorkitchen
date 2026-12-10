@@ -1,5 +1,6 @@
 // GetOutdoorKitchen data model (HANDOFF.md section 3).
-// Ingest jobs fill these tables; pages render only rows that are approved/verified.
+// Ingest jobs fill these tables and publish rows automatically by rule (see scripts/lib/status.mjs and
+// scripts/lib/photo-approval.mjs). Admins can hide a builder, city or photo; hidden rows never come back.
 
 generator client {
   provider = "prisma-client-js"
@@ -53,14 +54,16 @@ model City {
   regionSource     String?
   censusGeoid String? // US Census place GEOID of the city point
   radiusKm    Float            @default(40) // discovery radius around lat/lng
-  // City-specific text written by an editor (paragraphs separated by blank lines). Counted by the
-  // eligibility gate (>= 600 words). Never generated from a template.
+  // Optional admin-written city text (paragraphs separated by blank lines). When empty, the page shows
+  // the automatic write-up generated from real data (src/lib/city-writeup.ts).
   cityText    String?
-  // Cited local facts: [{ text, sourceName, sourceUrl, checkedAt }]. Only facts with a source count.
+  // Optional cited local facts: [{ text, sourceName, sourceUrl, checkedAt }]. Only facts with a source show.
   localFactsJson Json?
-  maxOverlap  Float? // highest 5-word-shingle overlap of cityText with any other city (0..1), set by the ingest job
-  liveAt      DateTime? // set when a person approves the city's list
-  approvedBy  String?
+  maxOverlap  Float? // legacy: no longer computed or used by the gate
+  liveAt      DateTime? // legacy: manual approval is gone; kept so existing rows stay valid
+  approvedBy  String? // legacy
+  hiddenAt    DateTime? // an admin hid this city (scripts/admin/city.mjs hide); it returns a 404 until unhidden
+  hiddenNote  String?
   gateReasons String[]         @default([]) // why the page is not indexable, refreshed by the ingest jobs
   gateCheckedAt DateTime?
   createdAt   DateTime         @default(now())
@@ -165,8 +168,8 @@ model Photo {
   height          Int
   alt             String?
   tags            String[]
-  approvedAt      DateTime? // only approved photos render
-  approvedBy      String?
+  approvedAt      DateTime? // only approved photos render; the photos job approves licensed, credited photos by rule
+  approvedBy      String? // "auto" for rule-approved photos, otherwise an admin's name
   createdAt       DateTime    @default(now())
   recipes         Recipe[]
 

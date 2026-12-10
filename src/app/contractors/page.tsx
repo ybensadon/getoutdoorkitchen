@@ -21,10 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContractorsPage() {
   const statuses = await cityStatuses();
-  // Only indexable cities are linked. Cities with 3-4 checked builders render as noindex pages
-  // and are not linked from hubs until they pass the full gate.
+  // Only indexable cities are linked. Cities with 3-4 qualifying builders render as noindex pages
+  // and are not linked from hubs until they reach 5.
   const live = statuses.filter((c) => c.disposition === "index");
-  const inReview = statuses.filter((c) => c.disposition === "noindex").length;
+  const shortLists = statuses.filter((c) => c.disposition === "noindex").length;
   return (
     <ComingSoon
       crumbs={[{ href: "/", label: "Home" }, { label: "Contractors" }]}
@@ -33,13 +33,13 @@ export default async function ContractorsPage() {
       lede="A short, explained list of outdoor kitchen builders for each city. No lead forms: you call or visit a builder directly, and we never pass on your details."
       status={
         live.length
-          ? `${live.length} city lists are live.${inReview ? ` ${inReview} more are being reviewed by a person.` : ""} Each list is built from open business data, checked against the builders' own sites and state license boards where they exist.`
-          : `City pages for main US cities open once each list is built from open business data, checked against the builders' own sites and state license boards, and reviewed by a person.${inReview ? ` ${inReview} city lists are in review now.` : " Nothing here is a listing yet."}`
+          ? `${live.length} city lists are live.${shortLists ? ` ${shortLists} more have a short list so far and are added here once they reach five builders.` : ""} Each list is built automatically from open business data and the builders' own sites, with state license records shown where we can match them.`
+          : `City pages for main US cities open automatically once a list is built from open business data and the builders' own sites, with state license records shown where we can match them.${shortLists ? ` ${shortLists} cities have a short list so far.` : " Nothing here is a listing yet."}`
       }
       cta={{ href: "/contractors/how-we-choose", label: "How we'll choose builders" }}
       planned={[
         { icon: "pin", title: "A page per city", body: "Builders who design and build outdoor kitchens in your area, with address, phone and website." },
-        { icon: "shield", title: "License checks", body: "Where a state publishes contractor licenses, we show the status and the date we checked it." },
+        { icon: "shield", title: "License records", body: "Where a state publishes contractor licenses, we show an active license and the date we checked it, as an extra." },
         { icon: "phone", title: "Direct contact only", body: "Call and website buttons. No forms that hand your details to anyone." },
       ]}
     >

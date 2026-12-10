@@ -104,7 +104,7 @@ test("photos job with no keys makes no requests and finishes", async () => {
   assert.equal(prisma.photos.length, 0);
 });
 
-test("photos job with mocked providers stores candidates, caches searches, and handles approvals", async () => {
+test("photos job: stores candidates, caches searches, auto-approves one licensed photo per slot and meets provider terms in the same run", async () => {
   const prisma = fakePrisma();
   const urls = [];
   const fetchImpl = async (url) => {
@@ -119,13 +119,19 @@ test("photos job with mocked providers stores candidates, caches searches, and h
   // Fixtures return the same photo for every query, so one row per provider (re-pointed by upsert).
   assert.equal(prisma.photos.length, 2);
   assert.equal(prisma.searches.length, 4); // 2 searches per provider, the per-run cap
-  const before = urls.length;
-  // Approve both, then run again: tracking + asset download happen; searches don't repeat.
-  for (const p of prisma.photos) p.approvedAt = new Date();
+  // Both candidates sit in one slot: exactly one is approved by rule (Unsplash first), with no human step.
+  const [unsplash, pixabay] = ["unsplash", "pixabay"].map((s) => prisma.photos.find((p) => p.source === s));
+  assert.ok(unsplash.approvedAt && unsplash.approvedBy === "auto");
+  assert.equal(pixabay.approvedAt, null);
+  assert.equal(unsplash.alt, "pizza in a wood fired oven");
+  // ...and the Unsplash download endpoint is fired in the same run, so the photo is live right away.
+  assert.ok(unsplash.downloadTrackedAt);
+  assert.ok(urls.some((u) => u.includes("/photos/abc123/download")));
+  // An admin hides it: it is never approved again, and the next candidate takes the slot.
+  Object.assign(unsplash, { approvedAt: null, rejectedAt: new Date(), approvedBy: "admin" });
   await runPhotos({ prisma, env, fetchImpl, log: () => {} });
-  const after = urls.slice(before);
-  assert.ok(after.some((u) => u.includes("/photos/abc123/download")));
+  assert.equal(unsplash.approvedAt, null);
+  assert.ok(pixabay.approvedAt && pixabay.approvedBy === "auto");
   assert.equal(prisma.assets.length, 1);
-  assert.ok(prisma.photos.find((p) => p.source === "unsplash").downloadTrackedAt);
   assert.ok(photoSlots().length >= 16 + 7);
 });

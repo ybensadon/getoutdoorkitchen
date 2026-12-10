@@ -20,7 +20,9 @@ services:
     branch: main
     healthCheckPath: /api/health
     buildCommand: npm ci && npm run build
-    preDeployCommand: npx prisma migrate deploy
+    # Migrations, then the idempotent appliance seed (so the calculator catalog needs no manual step). A seed
+    # failure is logged but never blocks a deploy.
+    preDeployCommand: npx prisma migrate deploy && (node scripts/seed-appliances.mjs || echo "appliance seed failed; continuing")
     startCommand: npm run start
     envVars:
       - key: NODE_VERSION
@@ -34,8 +36,13 @@ services:
     domains:
       - www.getoutdoorkitchen.com
 
+  # Everything publishes automatically (no manual approval). Run the jobs in this order the first time:
+  # 1) gok-ingest-contractors, 2) gok-ingest-licenses, 3) gok-ingest-photos. The licenses job only adds a
+  # trust extra, and photos are independent of both, so a later job failing never hides pages.
+  #
   # Contractors: Overture Maps places (open data, read from the public S3 release with DuckDB) +
-  # each builder's own website (robots.txt respected). Optional envs: INGEST_CITIES, INGEST_MAX_SITES,
+  # each builder's own website (robots.txt respected). Builders with outdoor-kitchen evidence on their site
+  # are published; a city page renders at 3+ and is indexable at 5+. Also seeds the appliances. Optional envs: INGEST_CITIES, INGEST_MAX_SITES,
   # INGEST_CONCURRENCY, INGEST_RECHECK_DAYS, OVERTURE_RELEASE, DUCKDB_MEMORY_LIMIT (default 384MB).
   - type: cron
     name: gok-ingest-contractors
@@ -84,8 +91,9 @@ services:
     schedule: "0 11 * * *" # daily 11:00 UTC
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/photos.mjs
-    # Unsplash + Pixabay candidates per recipe/method slot; nothing renders until approved with
-    # scripts/admin/photo.mjs. Works with any key unset (Pexels new keys are paused).
+    # Unsplash + Pixabay candidates per recipe/method slot. Licensed photos with complete credit are approved
+    # automatically (one per slot), anything missing a license or credit is rejected. Hide one with
+    # scripts/admin/photo.mjs hide <id>. Works with any key unset (Pexels new keys are paused).
     envVars:
       - key: NODE_VERSION
         value: "22"

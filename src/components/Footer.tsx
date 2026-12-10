@@ -1,25 +1,28 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 import { unsplashUrl } from "@/lib/photos";
-import { cityPath, indexableCities } from "@/lib/cities";
+import { cityPath } from "@/lib/cities";
+import { indexableCityStatuses } from "@/lib/contractors";
 
 type Col = { title: string; links: [string, string][] };
 
 const COLS: Col[] = [
-  {
-    title: "Contractors",
-    links: [
-      ...indexableCities().slice(0, 4).map((c): [string, string] => [`Outdoor kitchen builders in ${c.name}, ${c.state}`, cityPath(c)]),
-      ["All cities", "/contractors"],
-    ],
-  },
   { title: "Cost", links: [["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"], ["Utilities & permits", "/guides#utilities"]] },
   { title: "Ideas", links: [["Modern", "/ideas?style=modern"], ["Rustic", "/ideas?style=rustic"], ["Mediterranean", "/ideas?style=mediterranean"], ["Small spaces", "/ideas?size=small"]] },
   { title: "Recipes", links: [["Wood-fire oven", "/recipes/method/wood-fire-oven"], ["Smoker", "/recipes/method/smoker"], ["Asado", "/recipes/method/asado-parrilla"], ["Shawarma", "/recipes/method/shawarma-spit"], ["All methods", "/recipes"]] },
   { title: "Guides", links: [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"], ["About us", "/about"], ["Privacy", "/privacy"]] },
 ];
 
-export function Footer() {
+export async function Footer() {
+  // Top live cities come from the shared eligibility gate (cached; none at build time).
+  const live = (await indexableCityStatuses()).slice(0, 4);
+  const cols: Col[] = [
+    {
+      title: "Contractors",
+      links: [...live.map((c): [string, string] => [`Outdoor kitchen builders in ${c.name}, ${c.state}`, cityPath(c)]), ["All cities", "/contractors"]],
+    },
+    ...COLS,
+  ];
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -34,7 +37,7 @@ export function Footer() {
             </p>
           </div>
           <div className="cols">
-            {COLS.map((c) => (
+            {cols.map((c) => (
               <div key={c.title}>
                 <h5>{c.title}</h5>
                 <ul>

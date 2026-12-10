@@ -13,9 +13,11 @@
     "ingest:contractors": "node scripts/ingest/contractors.mjs",
     "ingest:licenses": "node scripts/ingest/licenses.mjs",
     "ingest:photos": "node scripts/ingest/photos.mjs",
-    "ingest:recipes-support": "node scripts/ingest/recipes-support.mjs"
+    "ingest:recipes-support": "node scripts/ingest/recipes-support.mjs",
+    "test": "node --test --experimental-strip-types --no-warnings \"tests/*.test.mjs\""
   },
   "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.1",
     "@prisma/client": "^6.19.3",
     "next": "16.5.1",
     "react": "19.3.1",

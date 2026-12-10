@@ -4,7 +4,8 @@ import { Photo } from "@/components/Photo";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
 import { MAP_PLACEHOLDER_CITIES, RECIPE_METHODS } from "@/lib/site";
-import { cityPath, indexableCities } from "@/lib/cities";
+import { cityPath } from "@/lib/cities";
+import { indexableCityStatuses } from "@/lib/contractors";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 import "./home.css";
@@ -53,7 +54,8 @@ const CITY_PINS = [
   { left: "74%", top: "78%" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const liveCities = await indexableCityStatuses();
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -286,10 +288,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-        {indexableCities().length > 0 && (
+        {liveCities.length > 0 && (
           <div className="wrap">
             <div className="cityrow">
-              {indexableCities().slice(0, 8).map((c) => (
+              {liveCities.slice(0, 8).map((c) => (
                 <Link key={c.slug} href={cityPath(c)}>
                   Outdoor kitchen builders in {c.name}, {c.state} <Arrow />
                 </Link>

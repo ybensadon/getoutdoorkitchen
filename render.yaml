@@ -34,7 +34,9 @@ services:
     domains:
       - www.getoutdoorkitchen.com
 
-  # Ingest job stubs. Each one logs and exits; real ingest lands in later phases.
+  # Contractors: Overture Maps places (open data, read from the public S3 release with DuckDB) +
+  # each builder's own website (robots.txt respected). Optional envs: INGEST_CITIES, INGEST_MAX_SITES,
+  # INGEST_CONCURRENCY, INGEST_RECHECK_DAYS, OVERTURE_RELEASE, DUCKDB_MEMORY_LIMIT (default 384MB).
   - type: cron
     name: gok-ingest-contractors
     runtime: node
@@ -61,6 +63,8 @@ services:
     schedule: "0 10 * * 1" # Mondays 10:00 UTC
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/licenses.mjs
+    # State boards: WA L&I and OR CCB open data, NC NCLBGC search; Texas needs no license.
+    # California reads a CSLB License Master file if CSLB_MASTER_CSV points at one (optional).
     envVars:
       - key: NODE_VERSION
         value: "22"

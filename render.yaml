@@ -11,22 +11,6 @@ databases:
     region: oregon
     postgresMajorVersion: "16"
 
-envVarGroups:
-  - name: getoutdoorkitchen-ingest
-    envVars:
-      - key: GOOGLE_PLACES_API_KEY
-        sync: false
-      - key: YELP_API_KEY
-        sync: false
-      - key: FOURSQUARE_API_KEY
-        sync: false
-      - key: UNSPLASH_ACCESS_KEY
-        sync: false
-      - key: PEXELS_API_KEY
-        sync: false
-      - key: PIXABAY_API_KEY
-        sync: false
-
 services:
   - type: web
     name: getoutdoorkitchen
@@ -67,7 +51,6 @@ services:
         fromDatabase:
           name: getoutdoorkitchen-db
           property: connectionString
-      - fromGroup: getoutdoorkitchen-ingest
 
   - type: cron
     name: gok-ingest-licenses
@@ -102,7 +85,12 @@ services:
         fromDatabase:
           name: getoutdoorkitchen-db
           property: connectionString
-      - fromGroup: getoutdoorkitchen-ingest
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      - key: PEXELS_API_KEY
+        sync: false
+      - key: PIXABAY_API_KEY
+        sync: false
 
   - type: cron
     name: gok-ingest-recipes-support

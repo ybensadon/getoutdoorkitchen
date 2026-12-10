@@ -3,16 +3,17 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import "@/components/coming-soon.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contractors/how-we-choose",
   title: "How we choose outdoor kitchen builders",
-  description: "The criteria behind our city lists of outdoor kitchen builders: relevance, ratings with their source, license checks and distance.",
-  alternates: { canonical: "/contractors/how-we-choose" },
-};
+  description: "The criteria behind our city lists of outdoor kitchen builders: outdoor-kitchen evidence, license status from state boards, and whether the listing is paid.",
+});
 
 const CRITERIA: { n: string; icon: IconName; title: string; body: string }[] = [
   { n: "01", icon: "idea", title: "Outdoor kitchens, not just patios", body: "We look for real evidence of outdoor kitchen and BBQ island work on a builder's own website and in their listed categories." },
-  { n: "02", icon: "check", title: "Ratings, weighted fairly", body: "Ratings are shown with their source and the date we fetched them. A 5.0 from two reviews does not beat a 4.7 from two hundred." },
+  { n: "02", icon: "check", title: "Checked against open data", body: "We start from open business datasets, such as Foursquare OS Places and Overture Maps, then confirm each builder is real and still operating before it is listed. We don't show ratings from other sites." },
   { n: "03", icon: "shield", title: "License status", body: "Where a state publishes a contractor license search, we check it and show the date of the check." },
   { n: "04", icon: "users", title: "Not paid placements", body: "Rankings are currently not paid placements. If we ever offer paid features, they will be clearly labeled as paid." },
 ];

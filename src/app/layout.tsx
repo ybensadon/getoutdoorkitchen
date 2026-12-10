@@ -18,8 +18,10 @@ export const metadata: Metadata = {
   description:
     "Design an outdoor kitchen, see what it could cost, find builders near you, then cook under the open sky with recipes for every kind of fire.",
   applicationName: SITE_NAME,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "/" },
+  // No canonical and no og:url here: Next.js merges root metadata into every page,
+  // including the 404 page, so a root default would canonicalize other pages to home.
+  // Each page sets its own through pageMetadata() in src/lib/seo.ts.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 

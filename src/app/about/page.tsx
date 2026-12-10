@@ -1,16 +1,21 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import "@/components/coming-soon.css";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: "About",
   description: "What GetOutdoorKitchen is for and how we work: honest cost ranges, explained builder picks and recipes that start with the fire.",
-  alternates: { canonical: "/about" },
-};
+});
 
 export default function About() {
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "About", path: "/about" }]))} />
+
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

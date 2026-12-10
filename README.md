@@ -10,7 +10,7 @@ Design source: the GetOutdoorKitchen mocks and HANDOFF.md (kept outside this rep
   The mock component classes (`.btn`, `.chip`, `.tag`, `.ph`, `.credit`, `.hdr`, `.ftr`, ...) live in the components layer.
 - **Shared header and footer** (`src/components`), icon set ported from the mocks (`src/lib/icons.ts`), logo, licensed photo + credit component.
 - **Pages:** home, guides index, the layout guide, a branded 404, and honest "coming soon" scaffolds for
-  contractors (incl. pilot city URLs), cost calculator, ideas, recipes and recipe methods. Plus about, privacy, photo credits.
+  contractors (city URLs for all main US cities, gated by src/lib/indexing.ts), cost calculator, ideas, recipes and recipe methods. Plus about, privacy, photo credits.
 - **SEO:** metadata and canonicals, `robots.txt`, `sitemap.xml` (real-content pages only; scaffolds are noindex),
   Article JSON-LD on guides, real 404 status for unknown slugs (`src/proxy.ts`).
 - **Data model:** `prisma/schema.prisma` with an initial migration.

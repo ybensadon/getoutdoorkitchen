@@ -9,8 +9,11 @@ export const PILLARS = [
   { href: "/guides", label: "Guides", icon: "book" },
 ] as const;
 
-/** Pilot cities shown in the mocks. Their pages are scaffolds until contractor ingest runs. */
-export const PILOT_CITIES = [
+/**
+ * Decorative city labels on the home page's map placeholder (not links).
+ * City pages themselves come from src/lib/cities.ts and the eligibility gate in src/lib/indexing.ts.
+ */
+export const MAP_PLACEHOLDER_CITIES = [
   { slug: "austin-tx", name: "Austin", state: "TX" },
   { slug: "phoenix-az", name: "Phoenix", state: "AZ" },
   { slug: "tampa-fl", name: "Tampa", state: "FL" },

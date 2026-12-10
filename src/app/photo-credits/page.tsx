@@ -2,12 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PHOTOS, photographerUrl, unsplashUrl, UTM } from "@/lib/photos";
 import "@/components/coming-soon.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/photo-credits",
   title: "Photo credits",
   description: "Credits and licenses for every photo on GetOutdoorKitchen.",
-  alternates: { canonical: "/photo-credits" },
-};
+});
 
 export default function PhotoCredits() {
   const list = Object.values(PHOTOS);

@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
 import { unsplashUrl } from "@/lib/photos";
+import { cityPath, indexableCities } from "@/lib/cities";
 
 type Col = { title: string; links: [string, string][] };
 
 const COLS: Col[] = [
-  { title: "Contractors", links: [["Austin, TX", "/contractors/austin-tx"], ["Phoenix, AZ", "/contractors/phoenix-az"], ["Tampa, FL", "/contractors/tampa-fl"], ["San Diego, CA", "/contractors/san-diego-ca"], ["All cities", "/contractors"]] },
+  {
+    title: "Contractors",
+    links: [
+      ...indexableCities().slice(0, 4).map((c): [string, string] => [`Outdoor kitchen builders in ${c.name}, ${c.state}`, cityPath(c)]),
+      ["All cities", "/contractors"],
+    ],
+  },
   { title: "Cost", links: [["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"], ["Utilities & permits", "/guides#utilities"]] },
   { title: "Ideas", links: [["Modern", "/ideas?style=modern"], ["Rustic", "/ideas?style=rustic"], ["Mediterranean", "/ideas?style=mediterranean"], ["Small spaces", "/ideas?size=small"]] },
   { title: "Recipes", links: [["Wood-fire oven", "/recipes/method/wood-fire-oven"], ["Smoker", "/recipes/method/smoker"], ["Asado", "/recipes/method/asado-parrilla"], ["Shawarma", "/recipes/method/shawarma-spit"], ["All methods", "/recipes"]] },

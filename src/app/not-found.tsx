@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
 import { PILLARS } from "@/lib/site";
 import "./not-found.css";
+
+// No canonical and no og:url on the 404 page. Next.js adds robots noindex itself for 404s.
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page isn't here. It may have moved, or it may not be built yet.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

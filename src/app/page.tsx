@@ -3,15 +3,21 @@ import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
-import { PILOT_CITIES, RECIPE_METHODS } from "@/lib/site";
+import { MAP_PLACEHOLDER_CITIES, RECIPE_METHODS } from "@/lib/site";
+import { cityPath, indexableCities } from "@/lib/cities";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 import "./home.css";
+import { jsonLdScript, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: "GetOutdoorKitchen: build an outdoor kitchen, price it, cook outside" },
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "GetOutdoorKitchen: build an outdoor kitchen, price it, cook outside",
+  description:
+    "Design an outdoor kitchen, see what it could cost, find builders near you, then cook under the open sky with recipes for every kind of fire.",
+  absoluteTitle: true,
+});
 
 const PILLAR_CARDS: { href: string; k: PhotoKey; alt: string; icon: IconName; num: string; title: string; body: string; cta: string }[] = [
   { href: "/ideas", k: "ok_pool", alt: "Modern outdoor kitchen beside a pool", icon: "idea", num: "01", title: "Design ideas", body: "Real kitchens by style, budget, size and climate.", cta: "Get inspired" },
@@ -48,8 +54,24 @@ const CITY_PINS = [
 ];
 
 export default function Home() {
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/icon.svg`,
+  };
+  const siteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+  };
+
   return (
     <div className="pg-home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(orgLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteLd)} />
       <section className="hero">
         <Photo k="hero" alt="Outdoor kitchen bar and stools beneath old trees" pos="50% 55%" priority sizes="100vw" />
         <div style={{ position: "absolute", inset: 0, zIndex: 2 }}>
@@ -161,9 +183,9 @@ export default function Home() {
               Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low, likely and high range, split into structure, counters, appliances, utilities, labor and permits.
             </p>
             <ul>
-              <li><Icon name="check" />79 appliances and extras, from wood ovens and tandoors to kegerators</li>
-              <li><Icon name="check" />Gas, electric and plumbing priced separately</li>
-              <li><Icon name="check" />Every range shows where its numbers come from</li>
+              <li><Icon name="check" />Planned: appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
+              <li><Icon name="check" />Planned: gas, electric and plumbing priced separately</li>
+              <li><Icon name="check" />Each range will show where its numbers come from</li>
             </ul>
             <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>
           </div>
@@ -237,13 +259,13 @@ export default function Home() {
               </label>
             </form>
             <div className="how">
-              <div><b>Licensed &amp; insured</b><span>Checked against public records where they exist.</span></div>
-              <div><b>Built portfolio</b><span>Outdoor kitchens shown, not just patios.</span></div>
+              <div><b>License checks</b><span>Planned: checked against state license boards where they publish licenses, with the date of the check.</span></div>
+              <div><b>Built portfolio</b><span>Planned: outdoor kitchen work on the builder&apos;s own site, not just patios.</span></div>
               <div><b>No paid ranking today</b><span>Rankings are not paid placements. Any paid feature would be clearly labeled.</span></div>
             </div>
           </div>
           <div className="r">
-            <div className="mapcard" role="img" aria-label="Map placeholder showing pilot cities">
+            <div className="mapcard" role="img" aria-label="Map placeholder with example city labels">
               <svg className="m" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <defs>
                   <pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#D8CDB9" strokeWidth="1" /></pattern>
@@ -254,7 +276,7 @@ export default function Home() {
                 <path d="M-10 140H620M330 -10V460" stroke="#FBF6EE" strokeWidth="7" />
                 <circle cx="420" cy="120" r="70" fill="#DCE4D2" opacity=".7" />
               </svg>
-              {PILOT_CITIES.map((c, i) => (
+              {MAP_PLACEHOLDER_CITIES.map((c, i) => (
                 <span key={c.slug} className="pinx" style={CITY_PINS[i]}>
                   <i>{String.fromCharCode(65 + i)}</i>
                   {c.name}, {c.state}
@@ -264,15 +286,17 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="wrap">
-          <div className="cityrow">
-            {PILOT_CITIES.map((c) => (
-              <Link key={c.slug} href={`/contractors/${c.slug}`}>
-                {c.name}, {c.state} <Arrow />
-              </Link>
-            ))}
+        {indexableCities().length > 0 && (
+          <div className="wrap">
+            <div className="cityrow">
+              {indexableCities().slice(0, 8).map((c) => (
+                <Link key={c.slug} href={cityPath(c)}>
+                  Outdoor kitchen builders in {c.name}, {c.state} <Arrow />
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>

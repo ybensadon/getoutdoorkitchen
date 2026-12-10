@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
 import { APPLIANCE_ROWS } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/cost-calculator",
   title: "Outdoor kitchen cost calculator",
   description: "Price an outdoor kitchen by layout, size, countertop, appliances and utilities. Coming soon, with a cited source for every line.",
-  alternates: { canonical: "/cost-calculator" },
-  robots: { index: false, follow: true },
-};
+  index: false,
+});
 
 export default function CalculatorPage() {
   return (

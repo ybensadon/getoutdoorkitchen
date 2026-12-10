@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import "@/components/coming-soon.css";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { AI_NOTE_LONG, SITE_URL } from "@/lib/site";
+import { SHARE_IMAGES } from "@/lib/photos";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "About",
   description: "What GetOutdoorKitchen is for and how we work: honest cost ranges, explained builder picks and recipes that start with the fire.",
+  image: SHARE_IMAGES.about,
 });
 
 export default function About() {
@@ -33,10 +35,11 @@ export default function About() {
       </section>
       <section className="sec tight">
         <div className="wrap">
-          <div className="g g3">
+          <div className="g g4">
             <div className="soon-card"><h3>Honest numbers</h3><p>Cost ranges show only when every line has a dated, cited source. Anything illustrative is labeled.</p></div>
             <div className="soon-card"><h3>Explained picks</h3><p>Builder lists show why each pick is there. No lead forms: you contact builders directly.</p></div>
             <div className="soon-card"><h3>Credited photos</h3><p>Every photo is licensed and carries its photographer&apos;s credit. See <Link href="/photo-credits" className="link">photo credits</Link>.</p></div>
+            <div className="soon-card"><h3>How we use AI</h3><p>{AI_NOTE_LONG}</p></div>
           </div>
         </div>
       </section>

@@ -29,7 +29,7 @@ const LICENSE = {
 } as const;
 
 export const PHOTOS: Record<PhotoKey, LicensedPhoto> = {
-  hero: { ...LICENSE, src: "/photos/hero.avif", width: 1600, height: 2000, title: "Brown wooden table with chairs and trees", photographer: "Rawness Grow", handle: "rawness_grow_biza", sourceUrl: "https://unsplash.com/photos/brown-wooden-table-with-chairs-and-trees-_okIzHheWus" },
+  hero: { ...LICENSE, src: "/photos/hero.avif", width: 1049, height: 1311, title: "Brown wooden table with chairs and trees", photographer: "Rawness Grow", handle: "rawness_grow_biza", sourceUrl: "https://unsplash.com/photos/brown-wooden-table-with-chairs-and-trees-_okIzHheWus" },
   ok_pool: { ...LICENSE, src: "/photos/ok-pool.jpg", width: 1100, height: 619, title: "Modern outdoor kitchen and pool area", photographer: "Alef Morais", handle: "alef_visuals", sourceUrl: "https://unsplash.com/photos/modern-outdoor-kitchen-and-pool-area-YTnLXCH0jWw" },
   ok_island: { ...LICENSE, src: "/photos/ok-island.avif", width: 1600, height: 2000, title: "Modern outdoor kitchen with island and bar stools", photographer: "Alef Morais", handle: "alef_visuals", sourceUrl: "https://unsplash.com/photos/modern-outdoor-kitchen-with-island-and-bar-stools-aUsRyb_gPTI" },
   ok_pergola: { ...LICENSE, src: "/photos/ok-pergola.jpg", width: 1100, height: 733, title: "A wooden bench sitting under a wooden pergoline", photographer: "Rafael Hoyos Weht", handle: "rhweht", sourceUrl: "https://unsplash.com/photos/a-wooden-bench-sitting-under-a-wooden-pergoline-mNgxr1qMDxI" },
@@ -52,3 +52,17 @@ export const PHOTOS: Record<PhotoKey, LicensedPhoto> = {
 export const UTM = "utm_source=getoutdoorkitchen&utm_medium=referral";
 export const photographerUrl = (p: LicensedPhoto) => `https://unsplash.com/@${p.handle}?${UTM}`;
 export const unsplashUrl = `https://unsplash.com/?${UTM}`;
+
+/**
+ * 1200x630 share crops (og:image / twitter:image), made by scripts/build-photo-variants.mjs from photos that are
+ * already shown with a credit on the page they represent. JPEG, because link-preview crawlers do not read AVIF.
+ */
+export const SHARE_IMAGES = {
+  home: { url: "/photos/og-home.jpg", width: 1200, height: 630, alt: "Covered outdoor kitchen with a gas cooktop in the counter, beside a pool" },
+  guides: { url: "/photos/og-guides.jpg", width: 1200, height: 630, alt: "Covered patio with a built-in grill island under a timber pavilion roof" },
+  guideLayout: { url: "/photos/og-guide-layout.jpg", width: 1200, height: 630, alt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof" },
+  about: { url: "/photos/og-about.jpg", width: 1200, height: 630, alt: "Stainless steel built-in grill with cabinets in a backyard outdoor kitchen" },
+  guideCountertops: { url: "/photos/og-guide-countertops.jpg", width: 1200, height: 630, alt: "Stainless steel built-in grill with cabinets in a backyard outdoor kitchen" },
+  guideDeck: { url: "/photos/og-guide-deck.jpg", width: 1200, height: 630, alt: "Modern outdoor kitchen and pool area" },
+  guideDimensions: { url: "/photos/og-guide-dimensions.jpg", width: 1200, height: 630, alt: "An outdoor kitchen with a bar and stools" },
+} as const;

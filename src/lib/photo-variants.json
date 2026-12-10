@@ -1,0 +1,155 @@
+{
+  "/photos/asado-fire.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/brisket.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/grill-garden.avif": {
+    "width": 1600,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/grill-veg.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/hero-ok-bar.avif": {
+    "width": 1800,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/hero-ok-pool.avif": {
+    "width": 1800,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/hero-ok-steel.avif": {
+    "width": 1800,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/hero.avif": {
+    "width": 1049,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-bar.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-covered.avif": {
+    "width": 1800,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/ok-dining.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-fireplace.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-glass.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-island.avif": {
+    "width": 1600,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/photos/ok-pergola.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-plants.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-pool.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/ok-steel.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/pizza-oven.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/pizza-paddle.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  },
+  "/photos/shawarma-wrap.jpg": {
+    "width": 1100,
+    "variants": [
+      480,
+      800
+    ]
+  }
+}

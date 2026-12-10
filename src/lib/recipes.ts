@@ -1,5 +1,6 @@
 import data from "@/content/recipes.json";
 import { RECIPE_METHODS, SITE_NAME, SITE_URL } from "@/lib/site";
+import { publisherJsonLd } from "@/lib/seo";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 
@@ -88,7 +89,7 @@ export function recipeJsonLd(r: Recipe, imageUrl: string | null) {
     description: r.description,
     ...(imageUrl ? { image: [imageUrl.startsWith("http") ? imageUrl : SITE_URL + imageUrl] } : {}),
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: publisherJsonLd(SITE_URL),
     datePublished: r.publishedAt,
     ...(r.reviewedAt ? { dateModified: r.reviewedAt } : {}),
     prepTime: isoDuration(r.prepMinutes),

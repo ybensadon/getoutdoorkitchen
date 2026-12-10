@@ -9,7 +9,9 @@ import { SlotPhoto } from "@/components/SlotPhoto";
 import { photoForSlot, sizedSrc } from "@/lib/db-photos";
 import { PHOTOS } from "@/lib/photos";
 import { RECIPES, getMethod, getRecipe, humanMinutes, isRecipeIndexable, isReviewed, methodPath, recipeJsonLd, recipePath, recipesFor, type Recipe } from "@/lib/recipes";
-import { SITE_URL } from "@/lib/site";
+import { AI_NOTE_SHORT, SITE_URL } from "@/lib/site";
+import { recipeTitle } from "@/lib/title";
+import { getLinkGate } from "@/lib/link-gate.server";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "../recipes.css";
 
@@ -28,9 +30,11 @@ export async function generateMetadata({ params }: PageProps<"/recipes/[slug]">)
   const r = getRecipe(slug);
   if (!r) return { robots: { index: false, follow: false } };
   const m = getMethod(r.method)!;
+  const t = recipeTitle(r.title, m.short);
   return pageMetadata({
     path: recipePath(r),
-    title: r.title + " (" + m.name.toLowerCase() + " recipe)",
+    title: t.title,
+    absoluteTitle: t.absolute,
     description: r.description,
     index: isRecipeIndexable(r),
     image: (await imageFor(r)) ?? undefined,
@@ -42,6 +46,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
   const r = getRecipe(slug);
   if (!r) notFound();
   const m = getMethod(r.method)!;
+  const gate = await getLinkGate();
   const more = recipesFor(r.method).filter((x) => x.slug !== r.slug).slice(0, 3);
   const crumbs = [
     { name: "Home", path: "/" },
@@ -141,7 +146,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
             {r.tip ? <div className="tipbox"><Icon name="leaf" /><span><b>{r.tip[0]}.</b> {r.tip[1]}</span></div> : null}
             <p className="rnote">
               Prep {humanMinutes(r.prepMinutes)} · cook {humanMinutes(r.cookMinutes)}.{" "}
-              {isReviewed(r) ? <>Cooked and edited by {r.reviewedBy}.</> : null} Safe minimum temperatures follow the{" "}
+              {isReviewed(r) ? <>Cooked and edited by {r.reviewedBy}.</> : null} {AI_NOTE_SHORT} Safe minimum temperatures follow the{" "}
               <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" rel="noopener">USDA chart</a>.
             </p>
           </div>
@@ -152,7 +157,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         <div className="wrap">
           <div className="sec-head">
             <div className="l"><p className="eyebrow">What you need in your outdoor kitchen</p><h2 className="h2">{r.needsTitle[0]} <i>{r.needsTitle[1]}</i></h2></div>
-            <div className="r"><Link className="link" href="/ideas">See outdoor kitchen ideas <Arrow /></Link></div>
+            <div className="r">{gate.ideas && <Link className="link" href="/ideas">See outdoor kitchen ideas <Arrow /></Link>}</div>
           </div>
           <div className="g g4 needg">
             {r.needs.map((n) => (
@@ -164,10 +169,12 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
               </div>
             ))}
           </div>
-          <div className="needcta">
-            <div className="t"><h3>Add these <i>to your plan.</i></h3><p>Open the calculator with the essentials for this recipe already selected.</p></div>
-            <div className="a"><Link className="btn btn-clay" href={calcHref}>Open calculator <Arrow /></Link></div>
-          </div>
+          {gate.calculator && (
+            <div className="needcta">
+              <div className="t"><h3>Add these <i>to your plan.</i></h3><p>Open the calculator with the essentials for this recipe already selected.</p></div>
+              <div className="a"><Link className="btn btn-clay" href={calcHref}>Open calculator <Arrow /></Link></div>
+            </div>
+          )}
         </div>
       </section>
 

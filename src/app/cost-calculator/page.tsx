@@ -4,6 +4,7 @@ import { Calculator } from "@/components/Calculator";
 import { Arrow, Icon } from "@/components/Icon";
 import { CATALOG, citedApplianceCosts } from "@/lib/calculator";
 import { SITE_URL } from "@/lib/site";
+import { CALCULATOR_INDEXABLE } from "@/lib/link-gate";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "./calculator.css";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/cost-calculator",
   title: "Outdoor kitchen cost calculator",
   description: "Plan an outdoor kitchen by layout, size, countertop, base, 79 appliances and extras, and utilities. Prices appear only where we have a dated, cited source.",
-  index: false,
+  index: CALCULATOR_INDEXABLE,
 });
 
 export default async function CalculatorPage() {

@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "./site";
 
+export type OgImage = { url: string; width?: number; height?: number; alt?: string };
+
 /**
  * Per-page metadata. The root layout sets no canonical and no og:url, so every page
  * must pass its own path here. Pages that forget get no canonical rather than the
  * homepage canonical.
+ *
+ * `image` becomes og:image and twitter:image (relative paths resolve against metadataBase).
  */
 export function pageMetadata({
   path,
@@ -20,10 +24,11 @@ export function pageMetadata({
   description?: string;
   index?: boolean;
   ogType?: "website" | "article";
-  image?: string;
+  image?: string | OgImage;
   absoluteTitle?: boolean;
 }): Metadata {
   const ogTitle = absoluteTitle ? title : `${title} · ${SITE_NAME}`;
+  const img: OgImage | undefined = typeof image === "string" ? { url: image } : image;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     ...(description ? { description } : {}),
@@ -33,8 +38,9 @@ export function pageMetadata({
       url: path,
       title: ogTitle,
       ...(description ? { description } : {}),
-      ...(image ? { images: [{ url: image }] } : {}),
+      ...(img ? { images: [img] } : {}),
     },
+    ...(img ? { twitter: { card: "summary_large_image" as const, title: ogTitle, ...(description ? { description } : {}), images: [img.url] } } : {}),
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }
@@ -52,6 +58,19 @@ export function breadcrumbJsonLd(siteUrl: string, crumbs: Crumb[]) {
       name: c.name,
       ...(c.path ? { item: `${siteUrl}${c.path === "/" ? "/" : c.path}` } : {}),
     })),
+  };
+}
+
+/** Brand logo for structured data: 512x512 PNG of the site mark (public/logo-512.png, made from src/app/icon.svg). */
+export const LOGO_PATH = "/logo-512.png";
+
+/** schema.org Organization used as publisher (and author) with its logo, for Article and Recipe markup. */
+export function publisherJsonLd(siteUrl: string) {
+  return {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: siteUrl,
+    logo: { "@type": "ImageObject", url: siteUrl + LOGO_PATH, width: 512, height: 512 },
   };
 }
 

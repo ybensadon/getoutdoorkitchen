@@ -2,23 +2,27 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
 import { Icon, Arrow } from "@/components/Icon";
-import { GUIDES, GUIDE_CATEGORIES } from "@/content/guides";
+import { GUIDES, GUIDE_CATEGORIES, renderableGuides } from "@/content/guides";
+import { GUIDE_BODIES } from "@/content/guideBodies";
 import type { IconName } from "@/lib/icons";
 import "./guide.css";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { SHARE_IMAGES } from "@/lib/photos";
 
 export const metadata: Metadata = pageMetadata({
   path: "/guides",
   title: "Outdoor kitchen guides",
   description: "Plain-spoken guides to planning an outdoor kitchen: layout, utilities, materials, permits and hiring a builder.",
+  image: SHARE_IMAGES.guides,
 });
 
 const CAT_ICON: Record<string, IconName> = { planning: "ruler", utilities: "bolt", materials: "layers", permits: "shield", hiring: "users" };
 
 export default function GuidesIndex() {
-  const published = GUIDES.filter((g) => g.published);
+  // Only guides that render (published and have a body) are listed as links.
+  const published = renderableGuides();
   const planned = GUIDES.filter((g) => !g.published);
   return (
     <div className="pg-guide">
@@ -53,14 +57,14 @@ export default function GuidesIndex() {
           <div className="g g3">
             {published.map((g) => (
               <Link key={g.slug} id={g.category} className="gcard-x zoom" href={`/guides/${g.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
-                <Photo k="ok_island" alt="Outdoor kitchen island" sizes="(max-width: 760px) 100vw, 33vw" className="gi-ph" />
+                <Photo k={GUIDE_BODIES[g.slug]?.photo ?? "ok_island"} alt={GUIDE_BODIES[g.slug]?.photoAlt ?? "Outdoor kitchen island"} sizes="(max-width: 760px) 100vw, 33vw" className="gi-ph" />
                 <h3 className="gi-t">{g.title}</h3>
                 <p className="gi-p">{g.summary}</p>
                 <span className="link">Read the guide <Arrow /></span>
               </Link>
             ))}
             {planned.map((g) => (
-              <div key={g.slug} id={g.category} className="ncard">
+              <div key={g.slug} className="ncard">
                 <Icon name={CAT_ICON[g.category]} />
                 <h3>{g.title}</h3>
                 <p>{g.summary}</p>

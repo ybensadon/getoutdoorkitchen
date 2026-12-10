@@ -82,6 +82,8 @@ services:
     schedule: "0 11 * * *" # daily 11:00 UTC
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/photos.mjs
+    # Unsplash + Pixabay candidates per recipe/method slot; nothing renders until approved with
+    # scripts/admin/photo.mjs. Works with any key unset (Pexels new keys are paused).
     envVars:
       - key: NODE_VERSION
         value: "22"

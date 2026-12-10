@@ -1,0 +1,3790 @@
+{
+ "$comment": "Original recipes written for GetOutdoorKitchen (Dec 2026). Food-safety temperatures follow USDA FSIS minimums (https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart). reviewedBy/reviewedAt are set only after a person cooks and edits a recipe; until then the page renders with noindex. appliance ids match the calculator catalog.",
+ "methods": {
+  "wood-fire-oven": {
+   "blurb": "Blistering dome heat for pizza and flatbreads in minutes, then falling heat for roasts and bread.",
+   "heat": "700–900°F",
+   "fuel": "Seasoned hardwood"
+  },
+  "charcoal-grill": {
+   "blurb": "A two-zone fire covers almost everything: hard sears over the coals, gentle cooking on the empty side.",
+   "heat": "Direct + indirect",
+   "fuel": "Charcoal or lump"
+  },
+  "smoker": {
+   "blurb": "Low, steady heat and clean smoke for big cuts that turn tender over many hours.",
+   "heat": "225–275°F",
+   "fuel": "Wood splits or chunks"
+  },
+  "asado-parrilla": {
+   "blurb": "Slow cooking over a bed of embers raked from a side fire, with a grate you can raise and lower.",
+   "heat": "Embers, not flames",
+   "fuel": "Hardwood or lump"
+  },
+  "shawarma-spit": {
+   "blurb": "A tight stack of marinated meat turning in front of radiant heat, shaved as the outside browns.",
+   "heat": "Radiant, medium-high",
+   "fuel": "Gas or charcoal"
+  },
+  "kamado": {
+   "blurb": "A ceramic cooker that holds low heat for hours or climbs to pizza temperatures on little fuel.",
+   "heat": "225–700°F",
+   "fuel": "Lump charcoal"
+  },
+  "griddle-plancha": {
+   "blurb": "A hot steel surface for smash burgers, seafood and vegetables, with zones from searing to warming.",
+   "heat": "350–500°F surface",
+   "fuel": "Gas"
+  }
+ },
+ "recipes": [
+  {
+   "slug": "wood-fired-margherita",
+   "method": "wood-fire-oven",
+   "title": "Wood-fired Margherita",
+   "titleLead": "Wood-fired",
+   "titleEm": "Margherita.",
+   "style": "Neapolitan style",
+   "cuisine": "Italian",
+   "category": "Main course",
+   "keywords": [
+    "pizza",
+    "wood-fired oven",
+    "Neapolitan"
+   ],
+   "description": "Tomato, fior di latte, basil and olive oil on a slow-proofed dough, blistered in about ninety seconds. The recipe that makes an oven worth building.",
+   "yield": "4 pizzas",
+   "servings": 4,
+   "prepMinutes": 60,
+   "cookMinutes": 6,
+   "totalMinutes": 1500,
+   "stats": [
+    [
+     "thermo",
+     "Oven floor",
+     "750–850°F"
+    ],
+    [
+     "clock",
+     "Bake",
+     "60–90 sec"
+    ],
+    [
+     "wood",
+     "Dough rest",
+     "24–72 hr"
+    ],
+    [
+     "users",
+     "Makes",
+     "4 pizzas"
+    ]
+   ],
+   "fire": {
+    "lead": "Build the fire",
+    "em": "before the dough.",
+    "start": "Start about 90 minutes before you bake",
+    "temps": [
+     [
+      "Dome",
+      "~900°F"
+     ],
+     [
+      "Floor",
+      "750–850°F"
+     ],
+     [
+      "Bake",
+      "60–90 s"
+     ]
+    ],
+    "steps": [
+     [
+      "Light a hot, clean fire",
+      "Use dry, seasoned hardwood such as oak. Build it in the center and feed it for 60–90 minutes until the dome turns from black to white."
+     ],
+     [
+      "Push it to the side",
+      "Rake the fire to one side, add a small split to keep a live flame curling over the dome, and brush the floor clean."
+     ],
+     [
+      "Read the floor, not the dial",
+      "An infrared thermometer is your friend. Too hot and the base burns before the top cooks; let it settle back into range."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "Day before",
+     "Mix the dough",
+     "Cold-proof 24–72 hr"
+    ],
+    [
+     "−4 hr",
+     "Ball the dough",
+     "Rest covered at room temp"
+    ],
+    [
+     "−90 min",
+     "Light the oven",
+     "Feed until the dome clears"
+    ],
+    [
+     "Go time",
+     "Bake and turn",
+     "60–90 seconds each"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Dough",
+     "items": [
+      [
+       "600 g",
+       "“00” pizza flour"
+      ],
+      [
+       "390 g",
+       "cool water (65%)"
+      ],
+      [
+       "18 g",
+       "fine sea salt"
+      ],
+      [
+       "1.5 g",
+       "instant dry yeast"
+      ]
+     ]
+    },
+    {
+     "group": "Topping",
+     "items": [
+      [
+       "400 g",
+       "can whole peeled tomatoes"
+      ],
+      [
+       "1 tsp",
+       "salt, for the sauce"
+      ],
+      [
+       "320 g",
+       "fresh mozzarella (fior di latte)"
+      ],
+      [
+       "1 bunch",
+       "basil"
+      ],
+      [
+       "to finish",
+       "extra-virgin olive oil"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "launching peel + turning peel"
+      ],
+      [
+       "1",
+       "infrared thermometer"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Mix the dough",
+     "15 min + 20 min rest",
+     "Stir the yeast into the water, add the flour and mix until shaggy. Rest 20 minutes, add the salt, then knead 8–10 minutes until smooth and springy."
+    ],
+    [
+     "Proof it cold",
+     "24–72 hr",
+     "Cover and leave 2 hours at room temperature, then refrigerate. A long, cold proof gives flavor and a crust that blisters."
+    ],
+    [
+     "Ball the dough",
+     "4 hr before",
+     "Divide into four 250 g pieces and shape tight balls. Cover and let them come up to room temperature until soft and airy."
+    ],
+    [
+     "Make the sauce",
+     "5 min",
+     "Crush the tomatoes by hand with the salt. No cooking: the oven does that. Tear the mozzarella and let it drain on paper."
+    ],
+    [
+     "Shape by hand",
+     "1 min each",
+     "On a floured surface, press from the center out, leaving a 1-inch rim, then stretch to about 11 inches. Skip the rolling pin; it flattens the rim."
+    ],
+    [
+     "Top quickly",
+     "1 min",
+     "On a lightly floured peel: three spoons of sauce, the mozzarella, a few basil leaves and a thread of oil. Work fast so the dough doesn't stick."
+    ],
+    [
+     "Bake and turn",
+     "60–90 sec",
+     "Slide it in near the fire. Every 20–30 seconds, lift and turn with the turning peel so the crust browns evenly. Pull it when the rim is leopard-spotted."
+    ],
+    [
+     "Finish",
+     "1 min",
+     "Fresh basil, a drizzle of oil, slice and serve straight away. Add a split of wood between pizzas to keep the flame alive."
+    ]
+   ],
+   "tip": [
+    "No wood oven yet?",
+    "A kamado or covered charcoal grill with a pizza stone, run as hot as it will go, gets you close. Expect 4–6 minutes per pizza."
+   ],
+   "needsTitle": [
+    "Built for",
+    "pizza night."
+   ],
+   "needs": [
+    {
+     "icon": "oven",
+     "title": "Wood-fired oven",
+     "body": "Dome or barrel, built-in or freestanding on a stand.",
+     "essential": true,
+     "appliance": "wood-fired-pizza-oven"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Landing counter",
+     "body": "A heat-proof prep surface right beside the oven mouth for topping and resting pies.",
+     "essential": true,
+     "appliance": "prep-station"
+    },
+    {
+     "icon": "logs",
+     "title": "Dry wood storage",
+     "body": "A covered log nook within reach keeps fuel dry and the cook in one place.",
+     "essential": false,
+     "appliance": "log-and-pellet-storage"
+    },
+    {
+     "icon": "lights",
+     "title": "Task lighting",
+     "body": "A light over the prep counter for evening bakes.",
+     "essential": false,
+     "appliance": "lighting"
+    }
+   ],
+   "photoQuery": "margherita pizza wood fired oven",
+   "fallbackPhoto": "pizza_oven",
+   "card": [
+    "850°F",
+    "90 sec bake"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "pizza-marinara",
+   "method": "wood-fire-oven",
+   "title": "Pizza marinara, oil and oregano",
+   "titleLead": "Pizza",
+   "titleEm": "marinara.",
+   "style": "No cheese, all crust",
+   "cuisine": "Italian",
+   "category": "Main course",
+   "keywords": [
+    "pizza marinara",
+    "wood-fired oven",
+    "vegan pizza"
+   ],
+   "description": "Tomato, garlic, oregano and good olive oil. With nothing to hide behind, the crust and the fire do the talking.",
+   "yield": "4 pizzas",
+   "servings": 4,
+   "prepMinutes": 45,
+   "cookMinutes": 6,
+   "totalMinutes": 1500,
+   "stats": [
+    [
+     "thermo",
+     "Oven floor",
+     "750–850°F"
+    ],
+    [
+     "clock",
+     "Bake",
+     "60–90 sec"
+    ],
+    [
+     "wood",
+     "Dough rest",
+     "24–72 hr"
+    ],
+    [
+     "users",
+     "Makes",
+     "4 pizzas"
+    ]
+   ],
+   "fire": {
+    "lead": "A live flame",
+    "em": "over the dome.",
+    "start": "Start about 90 minutes before you bake",
+    "temps": [
+     [
+      "Dome",
+      "~900°F"
+     ],
+     [
+      "Floor",
+      "750–850°F"
+     ],
+     [
+      "Bake",
+      "60–90 s"
+     ]
+    ],
+    "steps": [
+     [
+      "Heat the mass",
+      "Burn seasoned hardwood in the center for 60–90 minutes so the floor and dome soak up heat, not just the air inside."
+     ],
+     [
+      "Keep a flame rolling",
+      "Move the fire to the side and keep one small split burning so a flame licks across the dome. That top heat sets the tomato and puffs the rim."
+     ],
+     [
+      "Watch the floor",
+      "Without cheese there's nothing to slow the bake: if the base chars before the rim colors, give the floor a few minutes to cool."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "Day before",
+     "Mix the dough",
+     "Cold-proof 24–72 hr"
+    ],
+    [
+     "−4 hr",
+     "Ball the dough",
+     "Rest covered"
+    ],
+    [
+     "−90 min",
+     "Light the oven",
+     "Feed until the dome clears"
+    ],
+    [
+     "Go time",
+     "Bake and turn",
+     "60–90 seconds each"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Dough",
+     "items": [
+      [
+       "600 g",
+       "“00” pizza flour"
+      ],
+      [
+       "390 g",
+       "cool water"
+      ],
+      [
+       "18 g",
+       "fine sea salt"
+      ],
+      [
+       "1.5 g",
+       "instant dry yeast"
+      ]
+     ]
+    },
+    {
+     "group": "Topping",
+     "items": [
+      [
+       "400 g",
+       "can whole peeled tomatoes"
+      ],
+      [
+       "1 tsp",
+       "salt"
+      ],
+      [
+       "4 cloves",
+       "garlic, thinly sliced"
+      ],
+      [
+       "2 tsp",
+       "dried oregano"
+      ],
+      [
+       "4 tbsp",
+       "extra-virgin olive oil"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Make and proof the dough",
+     "24–72 hr",
+     "Mix and proof the dough exactly as for the Margherita: a short rest, salt, a good knead, then a long cold proof."
+    ],
+    [
+     "Ball and rest",
+     "4 hr before",
+     "Shape four 250 g balls and let them warm up, covered, until soft."
+    ],
+    [
+     "Season the tomatoes",
+     "5 min",
+     "Crush the tomatoes by hand with the salt. Keep the sauce loose but not watery; drain off a little liquid if needed."
+    ],
+    [
+     "Stretch",
+     "1 min each",
+     "Press from the center out, keep a 1-inch rim and stretch to about 11 inches."
+    ],
+    [
+     "Top lightly",
+     "1 min",
+     "Spread a thin layer of sauce, scatter the garlic and oregano, and finish with a spoonful of oil. Too much sauce makes a soggy center."
+    ],
+    [
+     "Bake and turn",
+     "60–90 sec",
+     "Launch near the fire and turn every 20–30 seconds. Pull it when the rim is puffed and spotted and the garlic is just golden."
+    ],
+    [
+     "Finish",
+     "1 min",
+     "Another thread of oil and serve at once."
+    ]
+   ],
+   "tip": [
+    "Garlic burning?",
+    "Slice it a little thicker, or tuck it under the sauce so the flame doesn't scorch it."
+   ],
+   "needsTitle": [
+    "Built for",
+    "pizza night."
+   ],
+   "needs": [
+    {
+     "icon": "oven",
+     "title": "Wood-fired oven",
+     "body": "Dome or barrel, built-in or on a stand.",
+     "essential": true,
+     "appliance": "wood-fired-pizza-oven"
+    },
+    {
+     "icon": "peel",
+     "title": "Pizza tools",
+     "body": "A launching peel, a small turning peel and a floor brush.",
+     "essential": true,
+     "appliance": "pizza-tools"
+    },
+    {
+     "icon": "logs",
+     "title": "Dry wood storage",
+     "body": "Seasoned splits kept dry and close to the oven.",
+     "essential": false,
+     "appliance": "log-and-pellet-storage"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Landing counter",
+     "body": "Space to stretch and top beside the oven.",
+     "essential": false,
+     "appliance": "prep-station"
+    }
+   ],
+   "photoQuery": "pizza marinara",
+   "fallbackPhoto": "pizza_paddle",
+   "card": [
+    "850°F",
+    "90 sec bake"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "wood-oven-roast-chicken",
+   "method": "wood-fire-oven",
+   "title": "Wood-oven roast chicken",
+   "titleLead": "Wood-oven",
+   "titleEm": "roast chicken.",
+   "style": "Falling-heat roast",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "roast chicken",
+    "wood-fired oven",
+    "falling heat"
+   ],
+   "description": "A whole bird roasted in the steady heat an oven holds after the pizza fire dies down, with lemon, garlic and a pan of potatoes underneath.",
+   "yield": "4 servings",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 60,
+   "totalMinutes": 95,
+   "stats": [
+    [
+     "thermo",
+     "Oven air",
+     "425–475°F"
+    ],
+    [
+     "clock",
+     "Roast",
+     "45–60 min"
+    ],
+    [
+     "check",
+     "Done at",
+     "165°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "4"
+    ]
+   ],
+   "fire": {
+    "lead": "Cook on",
+    "em": "falling heat.",
+    "start": "Light about 90 minutes ahead, or use the oven after pizzas",
+    "temps": [
+     [
+      "Oven air",
+      "425–475°F"
+     ],
+     [
+      "Breast",
+      "165°F"
+     ],
+     [
+      "Thigh",
+      "175°F+"
+     ]
+    ],
+    "steps": [
+     [
+      "Heat, then let it fall",
+      "Fire the oven hot, then let the flames die back to embers pushed to one side. You want an even 425–475°F, not pizza heat."
+     ],
+     [
+      "Use a pan",
+      "Roast in a cast-iron pan or heavy tray so the floor heat doesn't scorch the skin and the drippings land on the potatoes."
+     ],
+     [
+      "Turn the pan",
+      "The side facing the embers browns faster. Turn the pan every 15 minutes."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−2 hr",
+     "Salt the bird",
+     "Uncovered in the fridge"
+    ],
+    [
+     "−90 min",
+     "Light the oven",
+     "Fire hot, then settle"
+    ],
+    [
+     "−60 min",
+     "Roast",
+     "Turn every 15 min"
+    ],
+    [
+     "Serve",
+     "Rest and carve",
+     "10–15 min rest"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Chicken",
+     "items": [
+      [
+       "1",
+       "whole chicken, about 4 lb (1.8 kg)"
+      ],
+      [
+       "1 tbsp",
+       "kosher salt"
+      ],
+      [
+       "1",
+       "lemon, halved"
+      ],
+      [
+       "1 head",
+       "garlic, halved across"
+      ],
+      [
+       "4 sprigs",
+       "thyme"
+      ],
+      [
+       "2 tbsp",
+       "olive oil"
+      ]
+     ]
+    },
+    {
+     "group": "Pan",
+     "items": [
+      [
+       "1.5 lb",
+       "small potatoes, halved"
+      ],
+      [
+       "1",
+       "onion, cut in wedges"
+      ],
+      [
+       "1 tbsp",
+       "olive oil"
+      ],
+      [
+       "to taste",
+       "salt and pepper"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "cast-iron pan or roasting tray"
+      ],
+      [
+       "1",
+       "instant-read thermometer"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Salt ahead",
+     "2 hr",
+     "Pat the chicken dry, salt it all over and leave it uncovered in the fridge. Dry skin browns better."
+    ],
+    [
+     "Prepare the pan",
+     "10 min",
+     "Toss the potatoes and onion with oil, salt and pepper and spread them in the pan."
+    ],
+    [
+     "Stuff and oil",
+     "5 min",
+     "Put the lemon, garlic and thyme in the cavity, tie the legs, rub with oil and set the bird on the potatoes."
+    ],
+    [
+     "Roast",
+     "45–60 min",
+     "Roast in the oven at 425–475°F, turning the pan every 15 minutes. Tent loosely with foil if the skin darkens too fast."
+    ],
+    [
+     "Check the temperature",
+     "2 min",
+     "It's done when the thickest part of the breast reads at least 165°F and the thigh 175°F or more, with clear juices."
+    ],
+    [
+     "Rest and carve",
+     "10–15 min",
+     "Rest before carving. Squeeze the roasted lemon over the potatoes."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "Use a thermometer rather than cooking time: oven heat varies a lot as a wood fire burns down. USDA's minimum for poultry is 165°F."
+   ],
+   "needsTitle": [
+    "One fire,",
+    "two meals."
+   ],
+   "needs": [
+    {
+     "icon": "oven",
+     "title": "Wood-fired oven",
+     "body": "Holds roasting heat for hours after the flames die back.",
+     "essential": true,
+     "appliance": "wood-fired-pizza-oven"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "An instant-read or wireless probe for doneness.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "A counter to rest and carve beside the oven.",
+     "essential": false,
+     "appliance": "prep-station"
+    },
+    {
+     "icon": "logs",
+     "title": "Dry wood storage",
+     "body": "Keep splits dry and handy.",
+     "essential": false,
+     "appliance": "log-and-pellet-storage"
+    }
+   ],
+   "photoQuery": "roast chicken wood fired oven",
+   "fallbackPhoto": null,
+   "card": [
+    "450°F",
+    "45–60 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "reverse-seared-ribeye",
+   "method": "charcoal-grill",
+   "title": "Reverse-seared ribeye",
+   "titleLead": "Reverse-seared",
+   "titleEm": "ribeye.",
+   "style": "Two-zone fire",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "ribeye",
+    "reverse sear",
+    "two-zone charcoal"
+   ],
+   "description": "A thick ribeye brought up gently on the cool side of a two-zone fire, then seared hard over the coals for an even inside and a dark crust.",
+   "yield": "2–4 servings",
+   "servings": 3,
+   "prepMinutes": 15,
+   "cookMinutes": 50,
+   "totalMinutes": 75,
+   "stats": [
+    [
+     "thermo",
+     "Cool side",
+     "225–275°F"
+    ],
+    [
+     "flame",
+     "Sear",
+     "Over hot coals"
+    ],
+    [
+     "check",
+     "Pull at",
+     "140°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "2–4"
+    ]
+   ],
+   "fire": {
+    "lead": "Two zones:",
+    "em": "gentle, then fierce.",
+    "start": "Light the coals about 30 minutes ahead",
+    "temps": [
+     [
+      "Cool side",
+      "225–275°F"
+     ],
+     [
+      "Hot side",
+      "Very hot"
+     ],
+     [
+      "Finished",
+      "145°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Bank the coals",
+      "Light a full chimney and pour the coals onto one half of the grate. Leave the other half empty: that's your indirect zone."
+     ],
+     [
+      "Set the lid vents",
+      "With the lid on, vents over the cool side, aim for 225–275°F at grate level. Open vents for more heat, close them for less."
+     ],
+     [
+      "Wake the coals for the sear",
+      "When the steak is close, open the vents fully or add a few fresh coals so the hot side is roaring."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−1 day",
+     "Salt the steak",
+     "Uncovered in the fridge"
+    ],
+    [
+     "−75 min",
+     "Light the coals",
+     "Two-zone setup"
+    ],
+    [
+     "−45 min",
+     "Slow-cook",
+     "Cool side, lid on"
+    ],
+    [
+     "Go time",
+     "Sear and rest",
+     "1–2 min a side"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Steak",
+     "items": [
+      [
+       "1",
+       "bone-in ribeye, 2 in (5 cm) thick, about 2 lb"
+      ],
+      [
+       "2 tsp",
+       "kosher salt"
+      ],
+      [
+       "1 tsp",
+       "coarse black pepper"
+      ]
+     ]
+    },
+    {
+     "group": "To finish",
+     "items": [
+      [
+       "1 tbsp",
+       "butter (optional)"
+      ],
+      [
+       "to taste",
+       "flaky salt"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "chimney starter"
+      ],
+      [
+       "1",
+       "instant-read or leave-in probe thermometer"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Dry-brine",
+     "12–24 hr",
+     "Salt the steak on all sides and leave it uncovered on a rack in the fridge."
+    ],
+    [
+     "Build the fire",
+     "30 min",
+     "Set up two zones and settle the cool side at 225–275°F."
+    ],
+    [
+     "Cook indirect",
+     "35–50 min",
+     "Pepper the steak, put it on the cool side with the bone toward the coals and close the lid. Cook until the center reads about 115–120°F."
+    ],
+    [
+     "Sear",
+     "3–5 min",
+     "Move it over the hottest coals. Sear 1–2 minutes a side, turning often and holding the fat edge to the heat, until crusted."
+    ],
+    [
+     "Check the temperature",
+     "1 min",
+     "Pull at 140°F in the center; carryover during the rest takes it to the USDA minimum of 145°F for whole cuts of beef."
+    ],
+    [
+     "Rest and slice",
+     "5–10 min",
+     "Rest on a board, top with butter if you like, slice off the bone and finish with flaky salt."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "USDA recommends 145°F with a 3-minute rest for whole cuts of beef. Many cooks prefer steak less done; that's a choice about risk, so use a thermometer and decide knowingly."
+   ],
+   "needsTitle": [
+    "Built for",
+    "steak night."
+   ],
+   "needs": [
+    {
+     "icon": "charcoal",
+     "title": "Charcoal grill",
+     "body": "A kettle or built-in grill with a lid and adjustable vents.",
+     "essential": true,
+     "appliance": "charcoal-grill"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "Doneness is a temperature, not a time.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "shelf",
+     "title": "Side shelf",
+     "body": "A landing spot for the chimney, tongs and resting board.",
+     "essential": false,
+     "appliance": "side-shelf"
+    },
+    {
+     "icon": "tongs",
+     "title": "Utensil & tool set",
+     "body": "Long tongs and a grill brush.",
+     "essential": false,
+     "appliance": "utensil-and-tool-set"
+    }
+   ],
+   "photoQuery": "steak charcoal grill",
+   "fallbackPhoto": null,
+   "card": [
+    "250°F + sear",
+    "50 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "grilled-chicken-thighs",
+   "method": "charcoal-grill",
+   "title": "Charcoal-grilled chicken thighs",
+   "titleLead": "Charcoal-grilled",
+   "titleEm": "chicken thighs.",
+   "style": "Garlic, lemon and paprika",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "chicken thighs",
+    "charcoal grill",
+    "two-zone"
+   ],
+   "description": "Bone-in thighs started over indirect heat so the fat renders, then crisped over the coals. Forgiving, cheap and hard to dry out.",
+   "yield": "4 servings",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 40,
+   "totalMinutes": 175,
+   "stats": [
+    [
+     "thermo",
+     "Cool side",
+     "350–400°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "35–45 min"
+    ],
+    [
+     "check",
+     "Done at",
+     "165°F+"
+    ],
+    [
+     "users",
+     "Serves",
+     "4"
+    ]
+   ],
+   "fire": {
+    "lead": "Render first,",
+    "em": "crisp last.",
+    "start": "Light the coals about 30 minutes ahead",
+    "temps": [
+     [
+      "Cool side",
+      "350–400°F"
+     ],
+     [
+      "Minimum",
+      "165°F"
+     ],
+     [
+      "Best texture",
+      "175–185°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Two-zone fire",
+      "Pour a lit chimney onto one side of the grate. Thighs drip a lot of fat, so the indirect side keeps flare-ups away while they cook."
+     ],
+     [
+      "Hotter than for steak",
+      "Run the cool side at 350–400°F with the lid on so the skin renders rather than turning rubbery."
+     ],
+     [
+      "Finish over coals",
+      "Crisp the skin directly over the coals for the last few minutes, moving pieces if the fat flares."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−2 hr",
+     "Marinate",
+     "In the fridge"
+    ],
+    [
+     "−45 min",
+     "Light the coals",
+     "Two-zone setup"
+    ],
+    [
+     "−40 min",
+     "Cook indirect",
+     "Skin side up, lid on"
+    ],
+    [
+     "Go time",
+     "Crisp and serve",
+     "3–5 min over coals"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Chicken",
+     "items": [
+      [
+       "8",
+       "bone-in, skin-on chicken thighs (about 3 lb)"
+      ],
+      [
+       "2 tsp",
+       "kosher salt"
+      ]
+     ]
+    },
+    {
+     "group": "Marinade",
+     "items": [
+      [
+       "3 tbsp",
+       "olive oil"
+      ],
+      [
+       "1",
+       "lemon, zest and juice"
+      ],
+      [
+       "4 cloves",
+       "garlic, grated"
+      ],
+      [
+       "2 tsp",
+       "smoked paprika"
+      ],
+      [
+       "1 tsp",
+       "dried oregano"
+      ],
+      [
+       "½ tsp",
+       "black pepper"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Marinate",
+     "1–4 hr",
+     "Mix the marinade, coat the thighs, salt them and refrigerate. Don't marinate much longer than 4 hours; the lemon softens the surface."
+    ],
+    [
+     "Build the fire",
+     "30 min",
+     "Set up two zones and bring the cool side to 350–400°F."
+    ],
+    [
+     "Cook indirect",
+     "30–35 min",
+     "Shake off excess marinade (discard it) and lay the thighs skin side up on the cool side. Close the lid."
+    ],
+    [
+     "Crisp",
+     "3–5 min",
+     "Move the thighs skin side down over the coals until browned and crisp. Keep tongs handy for flare-ups."
+    ],
+    [
+     "Check the temperature",
+     "1 min",
+     "Check the thickest piece away from the bone: at least 165°F; thighs are most tender at 175–185°F."
+    ],
+    [
+     "Rest",
+     "5 min",
+     "Rest briefly and serve with lemon wedges."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "Raw-chicken marinade can carry bacteria: discard it, or boil it before using it as a sauce. Use a clean plate for the cooked chicken."
+   ],
+   "needsTitle": [
+    "Built for",
+    "weeknight grilling."
+   ],
+   "needs": [
+    {
+     "icon": "charcoal",
+     "title": "Charcoal grill",
+     "body": "Lidded, with vents you can set for two zones.",
+     "essential": true,
+     "appliance": "charcoal-grill"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "Check each thick piece.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "sink",
+     "title": "Sink & faucet",
+     "body": "Wash hands and tools after handling raw chicken.",
+     "essential": false,
+     "appliance": "sink-and-faucet"
+    },
+    {
+     "icon": "fridge",
+     "title": "Outdoor refrigerator",
+     "body": "Keeps marinating meat cold next to the grill.",
+     "essential": false,
+     "appliance": "outdoor-refrigerator"
+    }
+   ],
+   "photoQuery": "grilled chicken thighs charcoal",
+   "fallbackPhoto": "grill_garden",
+   "card": [
+    "375°F",
+    "40 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "grilled-corn-lime-butter",
+   "method": "charcoal-grill",
+   "title": "Grilled corn with chile-lime butter",
+   "titleLead": "Grilled corn,",
+   "titleEm": "chile-lime butter.",
+   "style": "Direct heat side",
+   "cuisine": "American",
+   "category": "Side dish",
+   "keywords": [
+    "grilled corn",
+    "charcoal grill",
+    "side dish",
+    "vegetarian"
+   ],
+   "description": "Husked corn charred straight over the coals and brushed with butter mashed with lime zest, chile and salt.",
+   "yield": "6 ears",
+   "servings": 6,
+   "prepMinutes": 10,
+   "cookMinutes": 12,
+   "totalMinutes": 25,
+   "stats": [
+    [
+     "flame",
+     "Heat",
+     "Direct, medium-high"
+    ],
+    [
+     "clock",
+     "Grill",
+     "10–12 min"
+    ],
+    [
+     "leaf",
+     "Diet",
+     "Vegetarian"
+    ],
+    [
+     "users",
+     "Makes",
+     "6 ears"
+    ]
+   ],
+   "fire": {
+    "lead": "Straight over",
+    "em": "the coals.",
+    "start": "Light the coals about 25 minutes ahead",
+    "temps": [
+     [
+      "Grate",
+      "Medium-high"
+     ],
+     [
+      "Hand test",
+      "3–4 seconds"
+     ],
+     [
+      "Grill",
+      "10–12 min"
+     ]
+    ],
+    "steps": [
+     [
+      "Spread the coals",
+      "Spread a lit chimney in an even layer for steady direct heat. You should manage to hold a hand above the grate for only 3–4 seconds."
+     ],
+     [
+      "Lid off",
+      "Corn cooks fast. Leave the lid off so you can turn it every couple of minutes."
+     ],
+     [
+      "Keep a cooler edge",
+      "Leave a small area without coals to park ears that are charring too fast."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−30 min",
+     "Light the coals",
+     "Direct heat"
+    ],
+    [
+     "−20 min",
+     "Make the butter",
+     "Soften and mix"
+    ],
+    [
+     "−12 min",
+     "Grill the corn",
+     "Turn often"
+    ],
+    [
+     "Serve",
+     "Butter and lime",
+     "Straight away"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Corn",
+     "items": [
+      [
+       "6",
+       "ears sweet corn, husked"
+      ],
+      [
+       "1 tbsp",
+       "neutral oil"
+      ]
+     ]
+    },
+    {
+     "group": "Chile-lime butter",
+     "items": [
+      [
+       "6 tbsp",
+       "unsalted butter, softened"
+      ],
+      [
+       "1",
+       "lime, zest and juice"
+      ],
+      [
+       "1 tsp",
+       "chile powder or chile flakes"
+      ],
+      [
+       "½ tsp",
+       "kosher salt"
+      ],
+      [
+       "2 tbsp",
+       "chopped cilantro (optional)"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Mix the butter",
+     "5 min",
+     "Mash the butter with the lime zest, a squeeze of juice, chile and salt."
+    ],
+    [
+     "Oil the corn",
+     "2 min",
+     "Rub the ears lightly with oil so they don't stick."
+    ],
+    [
+     "Grill",
+     "10–12 min",
+     "Grill over direct heat, turning every 2 minutes, until the kernels are tender and charred in spots."
+    ],
+    [
+     "Butter",
+     "2 min",
+     "Brush the hot corn with the chile-lime butter and scatter cilantro."
+    ],
+    [
+     "Serve",
+     "1 min",
+     "Serve with lime wedges and extra butter on the side."
+    ]
+   ],
+   "tip": [
+    "Gas grill?",
+    "Same method: medium-high, lid open, turning often."
+   ],
+   "needsTitle": [
+    "Easy",
+    "on the side."
+   ],
+   "needs": [
+    {
+     "icon": "charcoal",
+     "title": "Charcoal grill",
+     "body": "Any grill with room for a direct zone.",
+     "essential": true,
+     "appliance": "charcoal-grill"
+    },
+    {
+     "icon": "shelf",
+     "title": "Side shelf",
+     "body": "Somewhere to keep the butter and brush.",
+     "essential": false,
+     "appliance": "side-shelf"
+    },
+    {
+     "icon": "tongs",
+     "title": "Utensil & tool set",
+     "body": "Long tongs for turning.",
+     "essential": false,
+     "appliance": "utensil-and-tool-set"
+    },
+    {
+     "icon": "lights",
+     "title": "Lighting",
+     "body": "Task light over the grill for evening cooks.",
+     "essential": false,
+     "appliance": "lighting"
+    }
+   ],
+   "photoQuery": "grilled corn on the cob",
+   "fallbackPhoto": "grill_veg",
+   "card": [
+    "Direct heat",
+    "12 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "salt-and-pepper-brisket",
+   "method": "smoker",
+   "title": "Salt-and-pepper brisket",
+   "titleLead": "Salt-and-pepper",
+   "titleEm": "brisket.",
+   "style": "Central Texas style",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "brisket",
+    "offset smoker",
+    "low and slow"
+   ],
+   "description": "A whole packer brisket seasoned with only salt and coarse pepper and smoked low and slow over clean wood smoke until it probes tender.",
+   "yield": "12–16 servings",
+   "servings": 14,
+   "prepMinutes": 45,
+   "cookMinutes": 720,
+   "totalMinutes": 900,
+   "stats": [
+    [
+     "thermo",
+     "Pit",
+     "225–275°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "10–14 hr"
+    ],
+    [
+     "check",
+     "Probe tender",
+     "~200–205°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "12–16"
+    ]
+   ],
+   "fire": {
+    "lead": "Clean smoke,",
+    "em": "steady heat.",
+    "start": "Light the pit about an hour before the meat goes on",
+    "temps": [
+     [
+      "Pit",
+      "225–275°F"
+     ],
+     [
+      "Wrap at",
+      "~165–170°F"
+     ],
+     [
+      "Tender",
+      "~200–205°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Burn a clean fire",
+      "Build a bed of coals in the firebox and add seasoned splits (oak or hickory) one at a time. You want thin, almost invisible blue smoke, not thick white smoke."
+     ],
+     [
+      "Hold the pit steady",
+      "Keep the cook chamber at 225–275°F by feeding small splits every 30–60 minutes and adjusting the intake, not by choking the exhaust."
+     ],
+     [
+      "Wrap through the stall",
+      "Around 165–170°F the internal temperature can stall for hours. Wrapping in butcher paper pushes through while keeping the bark."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−1 night",
+     "Trim and season",
+     "Fridge, uncovered"
+    ],
+    [
+     "−14 hr",
+     "Light the pit",
+     "Clean, steady fire"
+    ],
+    [
+     "Mid-cook",
+     "Wrap in paper",
+     "Around 165–170°F"
+    ],
+    [
+     "End",
+     "Rest",
+     "At least 1 hr"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Brisket",
+     "items": [
+      [
+       "1",
+       "whole packer brisket, 12–16 lb (5.5–7 kg)"
+      ],
+      [
+       "¼ cup",
+       "kosher salt"
+      ],
+      [
+       "¼ cup",
+       "coarse black pepper (16-mesh)"
+      ]
+     ]
+    },
+    {
+     "group": "For the cook",
+     "items": [
+      [
+       "as needed",
+       "seasoned oak or hickory splits"
+      ],
+      [
+       "1 roll",
+       "pink butcher paper"
+      ],
+      [
+       "1 spray bottle",
+       "water or apple cider vinegar (optional)"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "leave-in probe thermometer"
+      ],
+      [
+       "1",
+       "insulated cooler for resting"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Trim",
+     "30 min",
+     "Trim the hard fat and leave about ¼ inch on the fat cap. Round off thin edges that would burn."
+    ],
+    [
+     "Season",
+     "5 min",
+     "Mix equal parts salt and pepper and coat every surface evenly. Refrigerate uncovered overnight, or season an hour before cooking."
+    ],
+    [
+     "Smoke",
+     "6–8 hr",
+     "Set the brisket fat side up (or toward the heat source, depending on your pit) and close the lid. Spritz the dry edges every hour or two after the first 3 hours if you like."
+    ],
+    [
+     "Wrap",
+     "5 min",
+     "When the bark is set and dark and the internal temperature is around 165–170°F, wrap tightly in butcher paper and return it to the pit."
+    ],
+    [
+     "Cook to tender",
+     "3–6 hr",
+     "Keep going until a probe slides into the thickest part of the flat with almost no resistance, usually around 200–205°F."
+    ],
+    [
+     "Rest",
+     "1–4 hr",
+     "Rest wrapped in a dry cooler (or a low oven, 150–170°F). Keep it above 140°F while it waits."
+    ],
+    [
+     "Slice",
+     "10 min",
+     "Separate the point from the flat. Slice the flat across the grain about pencil-thick; cube or slice the point."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "Keep the brisket cold until it goes on the pit and above 140°F until it's served. Refrigerate leftovers within 2 hours."
+   ],
+   "needsTitle": [
+    "Built for",
+    "the long cook."
+   ],
+   "needs": [
+    {
+     "icon": "smoker",
+     "title": "Offset smoker",
+     "body": "A stick-burner with a firebox and cook chamber.",
+     "essential": true,
+     "appliance": "offset-smoker"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "A leave-in probe and a pit thermometer.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "logs",
+     "title": "Log & pellet storage",
+     "body": "A covered rack of seasoned splits.",
+     "essential": true,
+     "appliance": "log-and-pellet-storage"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "A big board and counter for trimming and slicing.",
+     "essential": false,
+     "appliance": "prep-station"
+    }
+   ],
+   "photoQuery": "smoked brisket sliced",
+   "fallbackPhoto": "brisket",
+   "card": [
+    "250°F",
+    "10–14 hr"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "smoked-pork-shoulder",
+   "method": "smoker",
+   "title": "Smoked pulled pork shoulder",
+   "titleLead": "Smoked",
+   "titleEm": "pulled pork.",
+   "style": "Low and slow",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "pulled pork",
+    "pork shoulder",
+    "smoker"
+   ],
+   "description": "A bone-in pork butt with a simple sweet-and-savory rub, smoked until the bone pulls clean and the meat shreds with a fork.",
+   "yield": "10–12 servings",
+   "servings": 11,
+   "prepMinutes": 20,
+   "cookMinutes": 660,
+   "totalMinutes": 780,
+   "stats": [
+    [
+     "thermo",
+     "Pit",
+     "225–275°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "9–12 hr"
+    ],
+    [
+     "check",
+     "Pull at",
+     "~195–205°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "10–12"
+    ]
+   ],
+   "fire": {
+    "lead": "Low heat,",
+    "em": "patient smoke.",
+    "start": "Light the smoker about an hour ahead",
+    "temps": [
+     [
+      "Pit",
+      "225–275°F"
+     ],
+     [
+      "Stall",
+      "~150–170°F"
+     ],
+     [
+      "Shreds at",
+      "~195–205°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Any smoker works",
+      "Offset, cabinet, kamado or pellet: the job is the same. Settle the pit at 225–275°F before the pork goes on."
+     ],
+     [
+      "Fruit or hardwood",
+      "Hickory, oak, apple or cherry all suit pork. Add wood steadily for the first half of the cook; the meat takes most smoke early."
+     ],
+     [
+      "Ride out the stall",
+      "The temperature may sit around 150–170°F for hours. Wait it out, or wrap in foil or paper to speed things up."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−1 night",
+     "Rub the pork",
+     "Fridge"
+    ],
+    [
+     "−12 hr",
+     "Light the smoker",
+     "225–275°F"
+    ],
+    [
+     "Mid-cook",
+     "Optional wrap",
+     "Through the stall"
+    ],
+    [
+     "End",
+     "Rest and pull",
+     "30–60 min rest"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Pork",
+     "items": [
+      [
+       "1",
+       "bone-in pork shoulder (Boston butt), 8–9 lb"
+      ],
+      [
+       "2 tbsp",
+       "yellow mustard (as a binder, optional)"
+      ]
+     ]
+    },
+    {
+     "group": "Rub",
+     "items": [
+      [
+       "3 tbsp",
+       "brown sugar"
+      ],
+      [
+       "2 tbsp",
+       "kosher salt"
+      ],
+      [
+       "2 tbsp",
+       "paprika"
+      ],
+      [
+       "1 tbsp",
+       "black pepper"
+      ],
+      [
+       "2 tsp",
+       "garlic powder"
+      ],
+      [
+       "2 tsp",
+       "onion powder"
+      ],
+      [
+       "1 tsp",
+       "cayenne (optional)"
+      ]
+     ]
+    },
+    {
+     "group": "To serve",
+     "items": [
+      [
+       "12",
+       "soft buns"
+      ],
+      [
+       "as you like",
+       "vinegar sauce and slaw"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Rub",
+     "15 min",
+     "Pat dry, smear thinly with mustard if using, and coat all over with the rub. Refrigerate overnight or up to a day."
+    ],
+    [
+     "Smoke",
+     "6–8 hr",
+     "Put the pork on fat side up and close the smoker. Keep the pit steady and add wood for the first several hours."
+    ],
+    [
+     "Wrap (optional)",
+     "5 min",
+     "If it stalls and you're short on time, wrap tightly in foil or butcher paper once the bark is firm."
+    ],
+    [
+     "Cook to tender",
+     "2–4 hr",
+     "Cook until it reaches about 195–205°F and the bone wiggles loose."
+    ],
+    [
+     "Rest",
+     "30–60 min",
+     "Rest wrapped. It stays above 140°F for a long time in a dry cooler."
+    ],
+    [
+     "Pull",
+     "10 min",
+     "Pull out the bone, shred with forks or gloved hands, discard large pieces of fat and mix in some of the juices."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "USDA's minimum for pork is 145°F with a 3-minute rest; shoulder is cooked far beyond that for texture. Refrigerate leftovers within 2 hours."
+   ],
+   "needsTitle": [
+    "Built for",
+    "feeding a crowd."
+   ],
+   "needs": [
+    {
+     "icon": "smoker",
+     "title": "Offset smoker",
+     "body": "Or a cabinet or pellet smoker that holds a steady low heat.",
+     "essential": true,
+     "appliance": "offset-smoker"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "A leave-in probe saves opening the lid.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "fridge",
+     "title": "Outdoor refrigerator",
+     "body": "Room for a big shoulder overnight.",
+     "essential": false,
+     "appliance": "outdoor-refrigerator"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "Space to pull and serve.",
+     "essential": false,
+     "appliance": "prep-station"
+    }
+   ],
+   "photoQuery": "pulled pork smoked",
+   "fallbackPhoto": null,
+   "card": [
+    "250°F",
+    "9–12 hr"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "tira-de-asado-chimichurri",
+   "method": "asado-parrilla",
+   "title": "Tira de asado with chimichurri",
+   "titleLead": "Tira de asado,",
+   "titleEm": "chimichurri.",
+   "style": "Argentine parrilla",
+   "cuisine": "Argentine",
+   "category": "Main course",
+   "keywords": [
+    "asado",
+    "short ribs",
+    "parrilla",
+    "chimichurri"
+   ],
+   "description": "Cross-cut beef short ribs cooked slowly over a bed of embers, bone side down first, then finished on the meat side and served with a sharp, herby chimichurri.",
+   "yield": "4–6 servings",
+   "servings": 5,
+   "prepMinutes": 25,
+   "cookMinutes": 75,
+   "totalMinutes": 160,
+   "stats": [
+    [
+     "flame",
+     "Heat",
+     "Embers, medium-low"
+    ],
+    [
+     "clock",
+     "Cook",
+     "60–90 min"
+    ],
+    [
+     "check",
+     "Done at",
+     "145°F+"
+    ],
+    [
+     "users",
+     "Serves",
+     "4–6"
+    ]
+   ],
+   "fire": {
+    "lead": "Embers,",
+    "em": "not flames.",
+    "start": "Start the fire about 1 hour before cooking",
+    "temps": [
+     [
+      "Hand test",
+      "8–10 seconds"
+     ],
+     [
+      "Ember bed",
+      "1–2 in deep"
+     ],
+     [
+      "Finished",
+      "145°F+"
+     ]
+    ],
+    "steps": [
+     [
+      "Burn wood down in the brasero",
+      "Light hardwood (or lump charcoal) in the fire basket or one corner of the grill and let it burn down to glowing embers."
+     ],
+     [
+      "Shovel embers under the meat",
+      "Rake embers under the grate in an even layer. At grate height you should hold your hand there for 8–10 seconds."
+     ],
+     [
+      "Feed from the side",
+      "Keep the fire burning off to the side and move fresh embers under the meat every 20–30 minutes instead of adding wood beneath it."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−2 hr",
+     "Make chimichurri",
+     "Let it sit"
+    ],
+    [
+     "−1 hr",
+     "Light the fire",
+     "Burn to embers"
+    ],
+    [
+     "Cook",
+     "Bone side down",
+     "45–60 min"
+    ],
+    [
+     "Finish",
+     "Meat side, then rest",
+     "15–20 min + 5"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Meat",
+     "items": [
+      [
+       "3 lb",
+       "flanken-cut (cross-cut) beef short ribs, 1–1.5 in thick"
+      ],
+      [
+       "2 tsp",
+       "coarse salt (sal parrillera or kosher)"
+      ]
+     ]
+    },
+    {
+     "group": "Chimichurri",
+     "items": [
+      [
+       "1 cup",
+       "flat-leaf parsley, finely chopped"
+      ],
+      [
+       "2 tbsp",
+       "fresh oregano, chopped (or 2 tsp dried)"
+      ],
+      [
+       "3 cloves",
+       "garlic, minced"
+      ],
+      [
+       "1 tsp",
+       "red pepper flakes"
+      ],
+      [
+       "¼ cup",
+       "red wine vinegar"
+      ],
+      [
+       "½ cup",
+       "olive oil"
+      ],
+      [
+       "½ tsp",
+       "salt"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Make the chimichurri",
+     "10 min",
+     "Mix the herbs, garlic, flakes, salt and vinegar, then stir in the oil. Let it stand at least an hour."
+    ],
+    [
+     "Build the ember bed",
+     "45–60 min",
+     "Burn wood down and spread embers under the grate for medium-low heat."
+    ],
+    [
+     "Salt and grill bone side down",
+     "45–60 min",
+     "Salt the ribs just before cooking and lay them bone side down. Don't move them: the bone shields the meat while fat renders."
+    ],
+    [
+     "Turn once",
+     "15–20 min",
+     "Turn when the top looks juicy and the bones are browned. Cook the meat side until crusted."
+    ],
+    [
+     "Check doneness",
+     "1 min",
+     "Short ribs are best well rendered; make sure the thickest part reads at least 145°F."
+    ],
+    [
+     "Rest and serve",
+     "5 min",
+     "Rest briefly, cut between the bones and serve with chimichurri."
+    ]
+   ],
+   "tip": [
+    "Too smoky or flaring?",
+    "Flames mean the heat is too high or fat is dripping onto live fire. Move the meat or pull embers away; asado is cooked by radiant heat."
+   ],
+   "needsTitle": [
+    "Built for",
+    "a long lunch."
+   ],
+   "needs": [
+    {
+     "icon": "asado",
+     "title": "Asado / parrilla",
+     "body": "A grill with an adjustable grate and a fire basket.",
+     "essential": true,
+     "appliance": "asado-parrilla"
+    },
+    {
+     "icon": "logs",
+     "title": "Log & pellet storage",
+     "body": "Dry hardwood for the fire.",
+     "essential": true,
+     "appliance": "log-and-pellet-storage"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "A board for cutting and serving.",
+     "essential": false,
+     "appliance": "prep-station"
+    },
+    {
+     "icon": "seating",
+     "title": "Dining set & bar stools",
+     "body": "Asado is a sit-down affair.",
+     "essential": false,
+     "appliance": "dining-set-and-bar-stools"
+    }
+   ],
+   "photoQuery": "asado parrilla short ribs",
+   "fallbackPhoto": "asado_fire",
+   "card": [
+    "Embers",
+    "60–90 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "grilled-provoleta",
+   "method": "asado-parrilla",
+   "title": "Provoleta on the parrilla",
+   "titleLead": "Provoleta",
+   "titleEm": "on the parrilla.",
+   "style": "Grilled cheese starter",
+   "cuisine": "Argentine",
+   "category": "Appetizer",
+   "keywords": [
+    "provoleta",
+    "grilled provolone",
+    "asado starter",
+    "vegetarian"
+   ],
+   "description": "A thick round of provolone grilled over embers until crusted and molten, with oregano, chile and a drizzle of oil. The classic opener while the meat cooks.",
+   "yield": "4 servings as a starter",
+   "servings": 4,
+   "prepMinutes": 5,
+   "cookMinutes": 8,
+   "totalMinutes": 15,
+   "stats": [
+    [
+     "flame",
+     "Heat",
+     "Medium embers"
+    ],
+    [
+     "clock",
+     "Cook",
+     "6–8 min"
+    ],
+    [
+     "leaf",
+     "Diet",
+     "Vegetarian"
+    ],
+    [
+     "users",
+     "Serves",
+     "4"
+    ]
+   ],
+   "fire": {
+    "lead": "Medium heat,",
+    "em": "patient flip.",
+    "start": "Use the asado fire, or light embers 40 minutes ahead",
+    "temps": [
+     [
+      "Hand test",
+      "5–6 seconds"
+     ],
+     [
+      "Side one",
+      "3–4 min"
+     ],
+     [
+      "Side two",
+      "2–3 min"
+     ]
+    ],
+    "steps": [
+     [
+      "Medium embers",
+      "Hotter than for the ribs: at grate height you should manage 5–6 seconds with your hand."
+     ],
+     [
+      "Clean, oiled grate",
+      "Scrape the grate clean and wipe it with oil, or use a small cast-iron pan or provoletera."
+     ],
+     [
+      "Cold cheese",
+      "Keep the cheese in the fridge until it goes on. Cold cheese crusts before it slumps."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−40 min",
+     "Embers ready",
+     "Medium heat"
+    ],
+    [
+     "−10 min",
+     "Season",
+     "Oregano, chile"
+    ],
+    [
+     "Cook",
+     "First side",
+     "3–4 min"
+    ],
+    [
+     "Serve",
+     "Flip and finish",
+     "2–3 min"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Provoleta",
+     "items": [
+      [
+       "1",
+       "round of provolone, ¾–1 in (2–2.5 cm) thick, about 8 oz"
+      ],
+      [
+       "1 tsp",
+       "dried oregano"
+      ],
+      [
+       "½ tsp",
+       "red pepper flakes"
+      ],
+      [
+       "1 tbsp",
+       "olive oil"
+      ]
+     ]
+    },
+    {
+     "group": "To serve",
+     "items": [
+      [
+       "1",
+       "baguette, sliced"
+      ],
+      [
+       "as you like",
+       "chimichurri"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Season",
+     "2 min",
+     "Dust both sides of the cold cheese with oregano and chile."
+    ],
+    [
+     "Grill the first side",
+     "3–4 min",
+     "Lay it on the oiled grate (or in the pan) and leave it alone until the underside is browned and releases."
+    ],
+    [
+     "Flip",
+     "1 min",
+     "Slide a thin spatula fully underneath and turn it in one move."
+    ],
+    [
+     "Finish",
+     "2–3 min",
+     "Cook until the center is soft and the second side is crusted."
+    ],
+    [
+     "Serve",
+     "1 min",
+     "Drizzle with oil and serve at once with bread and chimichurri."
+    ]
+   ],
+   "tip": [
+    "Sticking?",
+    "A small cast-iron skillet set on the grate is the safe route the first time."
+   ],
+   "needsTitle": [
+    "While the",
+    "meat cooks."
+   ],
+   "needs": [
+    {
+     "icon": "asado",
+     "title": "Asado / parrilla",
+     "body": "Any grill with an ember zone works.",
+     "essential": true,
+     "appliance": "asado-parrilla"
+    },
+    {
+     "icon": "tongs",
+     "title": "Utensil & tool set",
+     "body": "A wide, thin spatula.",
+     "essential": true,
+     "appliance": "utensil-and-tool-set"
+    },
+    {
+     "icon": "shelf",
+     "title": "Side shelf",
+     "body": "A spot for bread and boards.",
+     "essential": false,
+     "appliance": "side-shelf"
+    },
+    {
+     "icon": "fridge",
+     "title": "Outdoor refrigerator",
+     "body": "Keeps the cheese cold until it goes on.",
+     "essential": false,
+     "appliance": "outdoor-refrigerator"
+    }
+   ],
+   "photoQuery": "provoleta grilled cheese",
+   "fallbackPhoto": null,
+   "card": [
+    "Embers",
+    "8 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "chicken-shawarma-spit",
+   "method": "shawarma-spit",
+   "title": "Spit-roasted chicken shawarma",
+   "titleLead": "Spit-roasted",
+   "titleEm": "chicken shawarma.",
+   "style": "Vertical rotisserie",
+   "cuisine": "Middle Eastern",
+   "category": "Main course",
+   "keywords": [
+    "chicken shawarma",
+    "vertical spit",
+    "rotisserie"
+   ],
+   "description": "Marinated chicken thighs stacked on a vertical spit, roasted until the outside caramelizes, then shaved thin and crisped for wraps with garlic sauce and pickles.",
+   "yield": "6–8 wraps",
+   "servings": 7,
+   "prepMinutes": 40,
+   "cookMinutes": 100,
+   "totalMinutes": 860,
+   "stats": [
+    [
+     "thermo",
+     "Heat",
+     "Medium-high, radiant"
+    ],
+    [
+     "clock",
+     "Roast",
+     "1.5–2 hr"
+    ],
+    [
+     "check",
+     "Done at",
+     "165°F"
+    ],
+    [
+     "users",
+     "Makes",
+     "6–8 wraps"
+    ]
+   ],
+   "fire": {
+    "lead": "Heat from",
+    "em": "the side.",
+    "start": "Preheat the burner or coals about 15 minutes ahead",
+    "temps": [
+     [
+      "Outer layer",
+      "Deep brown"
+     ],
+     [
+      "Every slice",
+      "165°F+"
+     ],
+     [
+      "Center",
+      "165°F+"
+     ]
+    ],
+    "steps": [
+     [
+      "Even radiant heat",
+      "Gas or charcoal, the heat source sits beside the stack. Set it so the surface sizzles and browns in 20–30 minutes without blackening."
+     ],
+     [
+      "Keep it turning",
+      "The spit must rotate steadily so every side gets the same heat. Use the motor, or turn a quarter-turn every few minutes."
+     ],
+     [
+      "Shave only what's cooked",
+      "Slice only the browned outer layer, and check it with a thermometer: every slice you serve must reach 165°F."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−12 hr",
+     "Marinate",
+     "In the fridge"
+    ],
+    [
+     "−2 hr",
+     "Stack the spit",
+     "Tight and even"
+    ],
+    [
+     "Roast",
+     "Turn and brown",
+     "1.5–2 hr"
+    ],
+    [
+     "Serve",
+     "Shave, crisp, wrap",
+     "In batches"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Chicken",
+     "items": [
+      [
+       "4 lb",
+       "boneless, skinless chicken thighs"
+      ],
+      [
+       "1 cup",
+       "plain yogurt"
+      ],
+      [
+       "¼ cup",
+       "lemon juice"
+      ],
+      [
+       "¼ cup",
+       "olive oil"
+      ],
+      [
+       "6 cloves",
+       "garlic, grated"
+      ],
+      [
+       "1 tbsp",
+       "kosher salt"
+      ],
+      [
+       "1 tbsp",
+       "ground cumin"
+      ],
+      [
+       "1 tbsp",
+       "paprika"
+      ],
+      [
+       "2 tsp",
+       "ground coriander"
+      ],
+      [
+       "1 tsp",
+       "turmeric"
+      ],
+      [
+       "1 tsp",
+       "ground cinnamon"
+      ],
+      [
+       "½ tsp",
+       "ground cardamom"
+      ],
+      [
+       "½ tsp",
+       "black pepper"
+      ]
+     ]
+    },
+    {
+     "group": "Garlic sauce",
+     "items": [
+      [
+       "1 cup",
+       "Greek yogurt"
+      ],
+      [
+       "2 cloves",
+       "garlic, grated"
+      ],
+      [
+       "1 tbsp",
+       "lemon juice"
+      ],
+      [
+       "½ tsp",
+       "salt"
+      ]
+     ]
+    },
+    {
+     "group": "To serve",
+     "items": [
+      [
+       "8",
+       "pita or lavash"
+      ],
+      [
+       "as you like",
+       "pickles, tomato, onion, parsley"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Marinate",
+     "8–24 hr",
+     "Whisk everything for the chicken except the meat, coat the thighs and refrigerate overnight."
+    ],
+    [
+     "Stack",
+     "20 min",
+     "Thread the thighs onto the spit, pressing each layer down hard so the stack is tight and roughly even. Cap with an onion half or a tomato."
+    ],
+    [
+     "Roast",
+     "60–90 min",
+     "Start rotating in front of the heat. Let the outside brown deeply before the first shave."
+    ],
+    [
+     "Shave and check",
+     "ongoing",
+     "Shave the browned outer layer thinly with a long knife. Check the slices: at least 165°F. Return anything that's short to a hot pan."
+    ],
+    [
+     "Crisp",
+     "2–3 min",
+     "Toss the shavings in a hot pan or on a griddle with a little of the drippings so the edges crisp."
+    ],
+    [
+     "Wrap",
+     "1 min each",
+     "Spread garlic sauce on warm bread, add chicken, pickles and vegetables, and roll tightly."
+    ],
+    [
+     "Finish the center",
+     "15–30 min",
+     "Keep roasting and shaving until the stack is gone, checking each batch, or slice the rest and finish it in a hot pan to 165°F."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "On a spit, the outside is cooked long before the middle. Never serve shavings that haven't reached 165°F, and keep the uncooked part of the stack in front of the heat, not sitting at room temperature."
+   ],
+   "needsTitle": [
+    "Built for",
+    "shawarma night."
+   ],
+   "needs": [
+    {
+     "icon": "shawarma",
+     "title": "Shawarma / vertical spit",
+     "body": "Gas or charcoal, with a motor.",
+     "essential": true,
+     "appliance": "shawarma-vertical-spit"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "Check every batch of shavings.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "griddle",
+     "title": "Flat-top / plancha",
+     "body": "Crisps the shavings and warms the bread.",
+     "essential": false,
+     "appliance": "flat-top-plancha"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "Room to wrap and serve.",
+     "essential": false,
+     "appliance": "prep-station"
+    }
+   ],
+   "photoQuery": "chicken shawarma wrap",
+   "fallbackPhoto": "shawarma_wrap",
+   "card": [
+    "Radiant heat",
+    "1.5–2 hr"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "beef-lamb-shawarma",
+   "method": "shawarma-spit",
+   "title": "Beef and lamb shawarma",
+   "titleLead": "Beef and lamb",
+   "titleEm": "shawarma.",
+   "style": "Vertical rotisserie",
+   "cuisine": "Middle Eastern",
+   "category": "Main course",
+   "keywords": [
+    "beef shawarma",
+    "lamb shawarma",
+    "vertical spit"
+   ],
+   "description": "Thin slices of marinated beef and lamb stacked with lamb fat, spit-roasted and shaved into crisp, spiced ribbons for plates or pita with tahini.",
+   "yield": "8 servings",
+   "servings": 8,
+   "prepMinutes": 50,
+   "cookMinutes": 120,
+   "totalMinutes": 900,
+   "stats": [
+    [
+     "thermo",
+     "Heat",
+     "Medium-high, radiant"
+    ],
+    [
+     "clock",
+     "Roast",
+     "1.5–2.5 hr"
+    ],
+    [
+     "check",
+     "Each slice",
+     "145°F+"
+    ],
+    [
+     "users",
+     "Serves",
+     "8"
+    ]
+   ],
+   "fire": {
+    "lead": "Brown the outside,",
+    "em": "shave, repeat.",
+    "start": "Preheat about 15 minutes ahead",
+    "temps": [
+     [
+      "Outer layer",
+      "Deep brown"
+     ],
+     [
+      "Every slice",
+      "145°F+"
+     ],
+     [
+      "Center",
+      "145°F+"
+     ]
+    ],
+    "steps": [
+     [
+      "Even radiant heat",
+      "Set the burner or coals so the stack sizzles steadily. Fat dripping from the top bastes the layers below."
+     ],
+     [
+      "Steady rotation",
+      "Keep it turning so it browns evenly; uneven heat leaves raw patches."
+     ],
+     [
+      "Shave the cooked layer",
+      "Slice only the browned outside. Whole-muscle slices need at least 145°F; check each batch."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−12 hr",
+     "Slice and marinate",
+     "Fridge"
+    ],
+    [
+     "−2.5 hr",
+     "Stack",
+     "Meat and fat, tight"
+    ],
+    [
+     "Roast",
+     "Brown and turn",
+     "1.5–2.5 hr"
+    ],
+    [
+     "Serve",
+     "Shave and crisp",
+     "In batches"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Meat",
+     "items": [
+      [
+       "2 lb",
+       "beef sirloin or chuck, sliced ¼ in thick"
+      ],
+      [
+       "2 lb",
+       "boneless lamb leg or shoulder, sliced ¼ in thick"
+      ],
+      [
+       "4 oz",
+       "lamb fat or beef fat, thinly sliced (optional)"
+      ]
+     ]
+    },
+    {
+     "group": "Marinade",
+     "items": [
+      [
+       "½ cup",
+       "plain yogurt"
+      ],
+      [
+       "¼ cup",
+       "olive oil"
+      ],
+      [
+       "¼ cup",
+       "lemon juice"
+      ],
+      [
+       "2 tbsp",
+       "white vinegar"
+      ],
+      [
+       "6 cloves",
+       "garlic, grated"
+      ],
+      [
+       "1 tbsp",
+       "kosher salt"
+      ],
+      [
+       "1 tbsp",
+       "seven-spice blend (baharat)"
+      ],
+      [
+       "2 tsp",
+       "ground cumin"
+      ],
+      [
+       "1 tsp",
+       "black pepper"
+      ]
+     ]
+    },
+    {
+     "group": "Tahini sauce",
+     "items": [
+      [
+       "½ cup",
+       "tahini"
+      ],
+      [
+       "⅓ cup",
+       "cold water"
+      ],
+      [
+       "3 tbsp",
+       "lemon juice"
+      ],
+      [
+       "1 clove",
+       "garlic"
+      ],
+      [
+       "½ tsp",
+       "salt"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Marinate",
+     "8–24 hr",
+     "Mix the marinade, toss with the sliced meat and refrigerate overnight."
+    ],
+    [
+     "Stack",
+     "25 min",
+     "Alternate beef, lamb and a little fat on the spit, pressing each layer down. Keep the stack compact and even."
+    ],
+    [
+     "Roast",
+     "60–90 min",
+     "Rotate in front of the heat until the outside is deeply browned."
+    ],
+    [
+     "Shave and check",
+     "ongoing",
+     "Shave thin slices from the outside. Check each batch reaches at least 145°F; finish any that don't in a hot pan."
+    ],
+    [
+     "Whisk the tahini",
+     "5 min",
+     "Whisk tahini, water, lemon, garlic and salt until smooth and pourable."
+    ],
+    [
+     "Serve",
+     "1 min each",
+     "Serve in pita or on plates with tahini, pickled turnips, onion and parsley."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "Stacked slices behave like whole muscle only if every slice is cooked through; check each batch you shave."
+   ],
+   "needsTitle": [
+    "Built for",
+    "a crowd."
+   ],
+   "needs": [
+    {
+     "icon": "shawarma",
+     "title": "Shawarma / vertical spit",
+     "body": "Gas or charcoal with a motor.",
+     "essential": true,
+     "appliance": "shawarma-vertical-spit"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "An instant-read for each batch.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "fridge",
+     "title": "Outdoor refrigerator",
+     "body": "Keeps the marinated meat cold.",
+     "essential": false,
+     "appliance": "outdoor-refrigerator"
+    },
+    {
+     "icon": "griddle",
+     "title": "Flat-top / plancha",
+     "body": "Crisps the shaved meat.",
+     "essential": false,
+     "appliance": "flat-top-plancha"
+    }
+   ],
+   "photoQuery": "beef shawarma spit",
+   "fallbackPhoto": null,
+   "card": [
+    "Radiant heat",
+    "1.5–2.5 hr"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "kamado-baby-back-ribs",
+   "method": "kamado",
+   "title": "Kamado baby back ribs",
+   "titleLead": "Kamado",
+   "titleEm": "baby back ribs.",
+   "style": "Indirect, heat deflector in",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "baby back ribs",
+    "kamado",
+    "indirect"
+   ],
+   "description": "Pork ribs cooked indirect on a ceramic kamado, which holds a low, steady heat with little fuel, then glazed in the last half hour.",
+   "yield": "4–6 servings",
+   "servings": 5,
+   "prepMinutes": 20,
+   "cookMinutes": 300,
+   "totalMinutes": 340,
+   "stats": [
+    [
+     "thermo",
+     "Dome",
+     "250–275°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "4.5–5.5 hr"
+    ],
+    [
+     "check",
+     "Done",
+     "Bend test, ~195–203°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "4–6"
+    ]
+   ],
+   "fire": {
+    "lead": "Light small,",
+    "em": "creep up slowly.",
+    "start": "Light the kamado about 45 minutes ahead",
+    "temps": [
+     [
+      "Dome",
+      "250–275°F"
+     ],
+     [
+      "Deflector",
+      "In"
+     ],
+     [
+      "Ribs",
+      "~195–203°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Fill and light a small spot",
+      "Fill the firebox with lump charcoal, mix in 2–3 wood chunks, and light one or two spots."
+     ],
+     [
+      "Close down early",
+      "Put in the heat deflector and grate, close the lid and set the vents nearly closed before you reach 250°F. Kamados are easy to overshoot and slow to cool."
+     ],
+     [
+      "Leave the lid shut",
+      "Every opening lets in a rush of air and spikes the heat. Use a probe and trust it."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−1 hr",
+     "Rub the ribs",
+     "Room temp"
+    ],
+    [
+     "−5.5 hr",
+     "Light the kamado",
+     "Settle at 250–275°F"
+    ],
+    [
+     "Cook",
+     "Indirect",
+     "4–5 hr"
+    ],
+    [
+     "Last 30 min",
+     "Glaze",
+     "Then rest 10 min"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Ribs",
+     "items": [
+      [
+       "2 racks",
+       "baby back ribs (about 5 lb total)"
+      ],
+      [
+       "2 tbsp",
+       "yellow mustard (optional)"
+      ]
+     ]
+    },
+    {
+     "group": "Rub",
+     "items": [
+      [
+       "2 tbsp",
+       "brown sugar"
+      ],
+      [
+       "1 tbsp",
+       "kosher salt"
+      ],
+      [
+       "1 tbsp",
+       "paprika"
+      ],
+      [
+       "2 tsp",
+       "black pepper"
+      ],
+      [
+       "1 tsp",
+       "garlic powder"
+      ],
+      [
+       "1 tsp",
+       "onion powder"
+      ],
+      [
+       "½ tsp",
+       "chile powder"
+      ]
+     ]
+    },
+    {
+     "group": "Glaze",
+     "items": [
+      [
+       "¾ cup",
+       "barbecue sauce"
+      ],
+      [
+       "2 tbsp",
+       "apple cider vinegar"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Prep",
+     "15 min",
+     "Pull the membrane off the bone side with a paper towel. Smear thinly with mustard and coat with the rub."
+    ],
+    [
+     "Set up the kamado",
+     "45 min",
+     "Light, add the deflector and settle the dome at 250–275°F."
+    ],
+    [
+     "Cook indirect",
+     "4–5 hr",
+     "Lay the racks bone side down (a rib rack helps fit two) and close the lid."
+    ],
+    [
+     "Glaze",
+     "30 min",
+     "Thin the sauce with the vinegar, brush it on and cook 20–30 minutes more until tacky."
+    ],
+    [
+     "Check doneness",
+     "1 min",
+     "Lift a rack in the middle with tongs: it should bend and the surface crack. A probe between bones slides in easily, about 195–203°F."
+    ],
+    [
+     "Rest and slice",
+     "10 min",
+     "Rest, then slice between the bones."
+    ]
+   ],
+   "tip": [
+    "Overshot the temperature?",
+    "Close both vents almost fully and wait. Don't open the lid to cool it; that adds air and makes it hotter."
+   ],
+   "needsTitle": [
+    "Built for",
+    "low and slow."
+   ],
+   "needs": [
+    {
+     "icon": "kamado",
+     "title": "Kamado",
+     "body": "Ceramic cooker with a heat deflector.",
+     "essential": true,
+     "appliance": "kamado"
+    },
+    {
+     "icon": "kamadotable",
+     "title": "Kamado table",
+     "body": "A heat-safe table or built-in nest.",
+     "essential": false,
+     "appliance": "kamado-table"
+    },
+    {
+     "icon": "thermo",
+     "title": "Thermometers & probes",
+     "body": "A wireless probe saves lifting the lid.",
+     "essential": true,
+     "appliance": "thermometers-and-probes"
+    },
+    {
+     "icon": "logs",
+     "title": "Log & pellet storage",
+     "body": "Dry lump charcoal and wood chunks.",
+     "essential": false,
+     "appliance": "log-and-pellet-storage"
+    }
+   ],
+   "photoQuery": "barbecue ribs kamado",
+   "fallbackPhoto": null,
+   "card": [
+    "275°F",
+    "5 hr"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "kamado-pizza-stone",
+   "method": "kamado",
+   "title": "Kamado pizza on a stone",
+   "titleLead": "Kamado pizza",
+   "titleEm": "on a stone.",
+   "style": "High heat, indirect",
+   "cuisine": "Italian-American",
+   "category": "Main course",
+   "keywords": [
+    "kamado pizza",
+    "pizza stone",
+    "high heat"
+   ],
+   "description": "A thin-crust pizza baked on a stone in a kamado run hot, with the deflector underneath so the base cooks as fast as the top.",
+   "yield": "4 pizzas",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 30,
+   "totalMinutes": 1500,
+   "stats": [
+    [
+     "thermo",
+     "Dome",
+     "550–650°F"
+    ],
+    [
+     "clock",
+     "Bake",
+     "5–7 min each"
+    ],
+    [
+     "wood",
+     "Dough rest",
+     "24–72 hr"
+    ],
+    [
+     "users",
+     "Makes",
+     "4 pizzas"
+    ]
+   ],
+   "fire": {
+    "lead": "Heat the stone,",
+    "em": "not just the air.",
+    "start": "Light the kamado about 60 minutes ahead",
+    "temps": [
+     [
+      "Dome",
+      "550–650°F"
+     ],
+     [
+      "Stone",
+      "~600°F"
+     ],
+     [
+      "Bake",
+      "5–7 min"
+     ]
+    ],
+    "steps": [
+     [
+      "Fill it up",
+      "Fill the firebox with lump charcoal and light several spots so the whole bed catches."
+     ],
+     [
+      "Deflector, gap, stone",
+      "Put in the deflector, then the grate, then the stone, with a small air gap under the stone so the base doesn't scorch."
+     ],
+     [
+      "Preheat long",
+      "Let it run 30–45 minutes at temperature so the stone soaks up heat. Burp the lid (open it a crack first) every time to avoid a flare."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "Day before",
+     "Mix the dough",
+     "Cold-proof"
+    ],
+    [
+     "−4 hr",
+     "Ball the dough",
+     "Rest covered"
+    ],
+    [
+     "−60 min",
+     "Light the kamado",
+     "Stone in"
+    ],
+    [
+     "Go time",
+     "Bake",
+     "5–7 min each"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Dough",
+     "items": [
+      [
+       "500 g",
+       "bread flour or “00” flour"
+      ],
+      [
+       "325 g",
+       "water"
+      ],
+      [
+       "10 g",
+       "salt"
+      ],
+      [
+       "2 g",
+       "instant dry yeast"
+      ],
+      [
+       "1 tbsp",
+       "olive oil"
+      ]
+     ]
+    },
+    {
+     "group": "Topping",
+     "items": [
+      [
+       "1 cup",
+       "crushed tomatoes, seasoned with salt"
+      ],
+      [
+       "8 oz",
+       "low-moisture mozzarella, shredded"
+      ],
+      [
+       "as you like",
+       "toppings, not too wet"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "pizza stone that fits your kamado"
+      ],
+      [
+       "1",
+       "pizza peel"
+      ],
+      [
+       "as needed",
+       "semolina for the peel"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Make the dough",
+     "15 min + proof",
+     "Mix, rest 20 minutes, add the salt and oil, knead until smooth. Cold-proof overnight or up to 3 days."
+    ],
+    [
+     "Ball and rest",
+     "4 hr before",
+     "Divide into four and shape balls; rest covered at room temperature."
+    ],
+    [
+     "Heat up",
+     "60 min",
+     "Light the kamado, set up the deflector and stone and preheat."
+    ],
+    [
+     "Shape and top",
+     "3 min",
+     "Stretch to about 11 inches, lay on a semolina-dusted peel and top lightly."
+    ],
+    [
+     "Bake",
+     "5–7 min",
+     "Slide onto the stone, close the lid and bake until the base is crisp and the cheese bubbles. Turn halfway if one side browns faster."
+    ],
+    [
+     "Rest a minute",
+     "1 min",
+     "Let it set for a minute before slicing."
+    ]
+   ],
+   "tip": [
+    "Base burning, top pale?",
+    "Raise the stone higher in the dome or add a gap under it, and let the dome get hotter so the top cooks faster."
+   ],
+   "needsTitle": [
+    "One cooker,",
+    "many jobs."
+   ],
+   "needs": [
+    {
+     "icon": "kamado",
+     "title": "Kamado",
+     "body": "Ceramic cooker that holds high heat.",
+     "essential": true,
+     "appliance": "kamado"
+    },
+    {
+     "icon": "peel",
+     "title": "Pizza tools",
+     "body": "A peel and a stone that fits.",
+     "essential": true,
+     "appliance": "pizza-tools"
+    },
+    {
+     "icon": "kamadotable",
+     "title": "Kamado table",
+     "body": "Landing space beside the dome.",
+     "essential": false,
+     "appliance": "kamado-table"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "Space to stretch and top.",
+     "essential": false,
+     "appliance": "prep-station"
+    }
+   ],
+   "photoQuery": "pizza kamado grill",
+   "fallbackPhoto": null,
+   "card": [
+    "600°F",
+    "6 min bake"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "griddle-smash-burgers",
+   "method": "griddle-plancha",
+   "title": "Griddle smash burgers",
+   "titleLead": "Griddle",
+   "titleEm": "smash burgers.",
+   "style": "Flat-top sear",
+   "cuisine": "American",
+   "category": "Main course",
+   "keywords": [
+    "smash burgers",
+    "griddle",
+    "flat top"
+   ],
+   "description": "Balls of ground beef smashed thin on a ripping-hot griddle for a lacy, deeply browned crust, stacked double with American cheese.",
+   "yield": "4 double burgers",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 10,
+   "totalMinutes": 30,
+   "stats": [
+    [
+     "thermo",
+     "Griddle",
+     "450–500°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "3–4 min"
+    ],
+    [
+     "check",
+     "Done at",
+     "160°F"
+    ],
+    [
+     "users",
+     "Makes",
+     "4 doubles"
+    ]
+   ],
+   "fire": {
+    "lead": "Get it",
+    "em": "ripping hot.",
+    "start": "Preheat the griddle 10–15 minutes",
+    "temps": [
+     [
+      "Surface",
+      "450–500°F"
+     ],
+     [
+      "First side",
+      "~2 min"
+     ],
+     [
+      "Done",
+      "160°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Preheat fully",
+      "Run the burgers' zone on high for 10–15 minutes. An infrared thermometer should read 450–500°F."
+     ],
+     [
+      "Keep a cooler zone",
+      "Leave one burner on medium-low to toast buns and hold finished patties."
+     ],
+     [
+      "Scrape between batches",
+      "Scrape off the browned bits and wipe with a little oil so the next batch sears clean."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−20 min",
+     "Prep",
+     "Ball the beef, slice onions"
+    ],
+    [
+     "−15 min",
+     "Preheat",
+     "High heat"
+    ],
+    [
+     "Cook",
+     "Smash and sear",
+     "~2 min"
+    ],
+    [
+     "Finish",
+     "Flip, cheese, stack",
+     "1 min"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Burgers",
+     "items": [
+      [
+       "1.5 lb",
+       "ground beef, 80/20"
+      ],
+      [
+       "1 tsp",
+       "kosher salt"
+      ],
+      [
+       "½ tsp",
+       "black pepper"
+      ],
+      [
+       "8 slices",
+       "American cheese"
+      ],
+      [
+       "4",
+       "potato buns"
+      ],
+      [
+       "1 tbsp",
+       "butter, for the buns"
+      ]
+     ]
+    },
+    {
+     "group": "To serve",
+     "items": [
+      [
+       "1",
+       "onion, very thinly sliced (optional)"
+      ],
+      [
+       "as you like",
+       "pickles, mustard, ketchup, shredded lettuce"
+      ]
+     ]
+    },
+    {
+     "group": "Tools",
+     "items": [
+      [
+       "1",
+       "stiff, wide burger press or spatula"
+      ],
+      [
+       "1",
+       "scraper"
+      ],
+      [
+       "1",
+       "parchment squares"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Ball the beef",
+     "5 min",
+     "Divide into eight loose 3 oz balls. Keep them cold until they hit the griddle."
+    ],
+    [
+     "Toast the buns",
+     "1–2 min",
+     "Butter the buns and toast them on the cooler zone. Set aside."
+    ],
+    [
+     "Smash",
+     "10 sec",
+     "Put 2–4 balls on the hottest zone, add onion on top if using, cover with parchment and smash hard and thin in one firm press."
+    ],
+    [
+     "Season and sear",
+     "~2 min",
+     "Salt and pepper the tops. Leave them until the edges are deeply browned and lacy."
+    ],
+    [
+     "Scrape and flip",
+     "30 sec",
+     "Scrape under each patty with the edge of the spatula to keep the crust, flip, and add cheese."
+    ],
+    [
+     "Check and stack",
+     "30–60 sec",
+     "Ground beef needs 160°F: thin patties get there fast, but check one. Stack two per bun and dress."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "USDA's minimum for ground beef is 160°F. Use a clean plate and spatula for cooked patties, not the ones that touched raw beef."
+   ],
+   "needsTitle": [
+    "Built for",
+    "a quick crowd."
+   ],
+   "needs": [
+    {
+     "icon": "griddle",
+     "title": "Flat-top / plancha",
+     "body": "A gas griddle with independent zones.",
+     "essential": true,
+     "appliance": "flat-top-plancha"
+    },
+    {
+     "icon": "griddle",
+     "title": "Griddle accessories",
+     "body": "A press, scrapers and a hood.",
+     "essential": true,
+     "appliance": "griddle-accessories"
+    },
+    {
+     "icon": "fridge",
+     "title": "Outdoor refrigerator",
+     "body": "Keeps the beef cold until it hits the steel.",
+     "essential": false,
+     "appliance": "outdoor-refrigerator"
+    },
+    {
+     "icon": "hood",
+     "title": "Vent hood",
+     "body": "For griddles under a covered roof.",
+     "essential": false,
+     "appliance": "vent-hood"
+    }
+   ],
+   "photoQuery": "smash burger griddle",
+   "fallbackPhoto": null,
+   "card": [
+    "475°F",
+    "4 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  },
+  {
+   "slug": "plancha-garlic-shrimp",
+   "method": "griddle-plancha",
+   "title": "Plancha garlic shrimp",
+   "titleLead": "Plancha",
+   "titleEm": "garlic shrimp.",
+   "style": "Spanish-style flat-top",
+   "cuisine": "Spanish",
+   "category": "Main course",
+   "keywords": [
+    "garlic shrimp",
+    "plancha",
+    "griddle",
+    "gambas"
+   ],
+   "description": "Shell-on shrimp seared fast on a very hot plancha, then tossed with garlic, chile, parsley and lemon in oil from a cooler corner of the steel.",
+   "yield": "4 servings",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 6,
+   "totalMinutes": 25,
+   "stats": [
+    [
+     "thermo",
+     "Plancha",
+     "450–500°F"
+    ],
+    [
+     "clock",
+     "Cook",
+     "3–5 min"
+    ],
+    [
+     "check",
+     "Done",
+     "Opaque, 145°F"
+    ],
+    [
+     "users",
+     "Serves",
+     "4"
+    ]
+   ],
+   "fire": {
+    "lead": "Hot steel,",
+    "em": "short cook.",
+    "start": "Preheat the plancha 10–15 minutes",
+    "temps": [
+     [
+      "Hot zone",
+      "450–500°F"
+     ],
+     [
+      "Garlic zone",
+      "Medium-low"
+     ],
+     [
+      "Shrimp",
+      "145°F"
+     ]
+    ],
+    "steps": [
+     [
+      "Two heats",
+      "Run one zone on high for the shrimp and one on medium-low where the garlic can soften without burning."
+     ],
+     [
+      "Dry shrimp sear",
+      "Pat the shrimp dry. Wet shrimp steam instead of searing."
+     ],
+     [
+      "Move fast",
+      "Shrimp go from done to rubbery in a minute. Have everything ready beside the steel."
+     ]
+    ]
+   },
+   "timeline": [
+    [
+     "−20 min",
+     "Prep",
+     "Dry shrimp, slice garlic"
+    ],
+    [
+     "−15 min",
+     "Preheat",
+     "Two zones"
+    ],
+    [
+     "Cook",
+     "Sear the shrimp",
+     "1–2 min a side"
+    ],
+    [
+     "Finish",
+     "Toss with garlic oil",
+     "1 min"
+    ]
+   ],
+   "ingredients": [
+    {
+     "group": "Shrimp",
+     "items": [
+      [
+       "1.5 lb",
+       "large shell-on shrimp, deveined"
+      ],
+      [
+       "1 tsp",
+       "flaky or kosher salt"
+      ],
+      [
+       "1 tbsp",
+       "olive oil"
+      ]
+     ]
+    },
+    {
+     "group": "Garlic oil",
+     "items": [
+      [
+       "⅓ cup",
+       "olive oil"
+      ],
+      [
+       "6 cloves",
+       "garlic, thinly sliced"
+      ],
+      [
+       "½ tsp",
+       "red pepper flakes"
+      ],
+      [
+       "2 tbsp",
+       "parsley, chopped"
+      ],
+      [
+       "1",
+       "lemon, cut in wedges"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Prep",
+     "10 min",
+     "Devein the shrimp through the shell with scissors, pat dry and toss with oil and salt."
+    ],
+    [
+     "Start the garlic",
+     "3–4 min",
+     "Pour the oil onto the cooler zone (or into a small pan on it), add the garlic and chile and let it sizzle gently until pale gold."
+    ],
+    [
+     "Sear the shrimp",
+     "2–4 min",
+     "Lay the shrimp on the hot zone in a single layer. Turn once when the underside is pink and charred in spots."
+    ],
+    [
+     "Check doneness",
+     "30 sec",
+     "They're done when the flesh is opaque and pearly; 145°F if you check."
+    ],
+    [
+     "Toss and serve",
+     "1 min",
+     "Pile the shrimp into the garlic oil, add parsley and a squeeze of lemon, toss and serve with bread."
+    ]
+   ],
+   "tip": [
+    "Food safety",
+    "Keep raw shrimp on ice until cooking and serve right away. Cook to 145°F or until opaque throughout."
+   ],
+   "needsTitle": [
+    "Built for",
+    "fast cooking."
+   ],
+   "needs": [
+    {
+     "icon": "griddle",
+     "title": "Flat-top / plancha",
+     "body": "A plancha or griddle with two heat zones.",
+     "essential": true,
+     "appliance": "flat-top-plancha"
+    },
+    {
+     "icon": "ice",
+     "title": "Ice maker",
+     "body": "Ice to keep seafood cold.",
+     "essential": false,
+     "appliance": "ice-maker"
+    },
+    {
+     "icon": "cutboard",
+     "title": "Prep station",
+     "body": "Room to prep right beside the steel.",
+     "essential": false,
+     "appliance": "prep-station"
+    },
+    {
+     "icon": "sink",
+     "title": "Sink & faucet",
+     "body": "Wash up after raw seafood.",
+     "essential": false,
+     "appliance": "sink-and-faucet"
+    }
+   ],
+   "photoQuery": "garlic shrimp plancha",
+   "fallbackPhoto": null,
+   "card": [
+    "475°F",
+    "5 min"
+   ],
+   "publishedAt": "2026-12-09",
+   "reviewedBy": null,
+   "reviewedAt": null
+  }
+ ]
+}

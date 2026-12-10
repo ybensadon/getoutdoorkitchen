@@ -140,7 +140,21 @@ model Photo {
   id              String      @id @default(cuid())
   source          PhotoSource
   sourceId        String
-  url             String // provider URL (hotlink only where the provider sanctions it)
+  // Where the photo is meant to appear, e.g. "recipe:wood-fired-margherita" or "method:smoker".
+  // At most one approved photo per slot (scripts/admin/photo.mjs enforces it).
+  slot            String?
+  query           String? // the search that found it
+  // Unsplash: images.unsplash.com raw URL (hotlinked, as Unsplash requires). Pexels: original URL
+  // (hotlink allowed). Pixabay: temporary search URL, never rendered (Pixabay forbids hotlinking;
+  // approved Pixabay photos are downloaded into PhotoAsset and served from our domain).
+  url             String
+  previewUrl      String? // small preview for the editor, from the search result
+  downloadLocation String? // Unsplash links.download_location, fired once when the photo is approved
+  licenseUrl      String?
+  rejectedAt      DateTime?
+  reviewNote      String?
+  fetchedAt       DateTime    @default(now())
+  asset           PhotoAsset?
   localPath       String? // our cached copy, if the license allows
   photographer    String
   photographerUrl String
@@ -158,6 +172,30 @@ model Photo {
 
   @@unique([source, sourceId])
   @@index([approvedAt])
+  @@index([slot, approvedAt])
+}
+
+// Our stored copy of an approved photo whose license requires self-hosting (Pixabay).
+model PhotoAsset {
+  photoId   String   @id
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  mime      String
+  bytes     Bytes
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+}
+
+// Search log, so the photos job never repeats a provider query within its cache window
+// (Pixabay asks for 24-hour caching; we wait at least 7 days per query and provider).
+model PhotoSearch {
+  id          String      @id @default(cuid())
+  source      PhotoSource
+  query       String
+  searchedAt  DateTime    @default(now())
+  resultCount Int         @default(0)
+
+  @@unique([source, query])
 }
 
 model Recipe {

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { renderableGuides } from "@/content/guides";
 import { RECIPE_METHODS } from "@/lib/site";
+import recipes from "@/content/recipes.json";
 import { isCityRendered } from "@/lib/city-gate";
 
 /**
@@ -17,6 +18,7 @@ import { isCityRendered } from "@/lib/city-gate";
 async function isKnown(prefix: string, slug: string): Promise<boolean> {
   if (prefix === "/guides/") return renderableGuides().some((g) => g.slug === slug);
   if (prefix === "/recipes/method/") return RECIPE_METHODS.some((m) => m.slug === slug);
+  if (prefix === "/recipes/") return recipes.recipes.some((r) => r.slug === slug);
   if (prefix === "/contractors/") {
     if (slug === "how-we-choose") return true;
     return isCityRendered(slug);
@@ -24,7 +26,8 @@ async function isKnown(prefix: string, slug: string): Promise<boolean> {
   return true;
 }
 
-const PREFIXES = ["/guides/", "/contractors/", "/recipes/method/"];
+// Longest first: "/recipes/method/x" must not be read as recipe "method".
+const PREFIXES = ["/guides/", "/contractors/", "/recipes/method/", "/recipes/"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -34,10 +37,11 @@ export async function proxy(request: NextRequest) {
     if (slug && !(await isKnown(prefix, slug))) {
       return NextResponse.rewrite(new URL("/_not-found-page", request.url));
     }
+    break;
   }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/guides/:slug", "/contractors/:slug", "/recipes/method/:method"],
+  matcher: ["/guides/:slug", "/contractors/:slug", "/recipes/method/:method", "/recipes/:slug"],
 };

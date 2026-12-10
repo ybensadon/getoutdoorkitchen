@@ -46,6 +46,22 @@ third-party ratings or reviews are stored or shown. No Google Places, Yelp or Fo
   `node scripts/admin/contractor.mjs show|hide|unhide|recheck`.
 - Every run writes an `IngestRun` row (counts and errors). Both jobs are idempotent.
 
+## Photos and recipes (phase 2)
+
+- `scripts/ingest/photos.mjs` (cron `gok-ingest-photos`): searches Unsplash and Pixabay (Pexels only if
+  `PEXELS_API_KEY` is set) for each photo slot (one per recipe, one per cooking method) and stores candidates
+  with license and attribution. Each query is searched at most once a week per provider.
+- Nothing renders until an editor approves it: `node scripts/admin/photo.mjs slots|list|approve|reject`.
+  Then the job meets each provider's terms: Unsplash photos are hotlinked and render only after the
+  download endpoint has been fired; Pixabay forbids hotlinking, so approved images are copied into
+  `PhotoAsset` and served from `/photo-assets/{id}`. Credits ("Name / Provider") are on every image and on
+  /photo-credits. Without an approved photo, pages fall back to the self-hosted set in `src/lib/photos.ts`,
+  then to a labeled placeholder.
+- Recipes live in `src/content/recipes.json` (original, 2–3 per method, USDA safe temperatures) and render
+  at `/recipes`, `/recipes/method/{method}` and `/recipes/{slug}` with Recipe + BreadcrumbList JSON-LD.
+  A recipe is indexable only after a person cooks and edits it (`reviewedBy` + `reviewedAt`); method pages
+  need 3 indexable recipes. Until then they render with noindex.
+
 ## Develop
 
 ```bash

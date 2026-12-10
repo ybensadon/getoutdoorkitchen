@@ -9,17 +9,6 @@ export const PILLARS = [
   { href: "/guides", label: "Guides", icon: "book" },
 ] as const;
 
-/**
- * Decorative city labels on the home page's map placeholder (not links).
- * City pages themselves come from src/lib/cities.ts and the eligibility gate in src/lib/indexing.ts.
- */
-export const MAP_PLACEHOLDER_CITIES = [
-  { slug: "austin-tx", name: "Austin", state: "TX" },
-  { slug: "phoenix-az", name: "Phoenix", state: "AZ" },
-  { slug: "tampa-fl", name: "Tampa", state: "FL" },
-  { slug: "san-diego-ca", name: "San Diego", state: "CA" },
-] as const;
-
 /** The 7 cooking methods from the recipes hub mock (URL scheme /recipes/method/{method}). */
 export const RECIPE_METHODS = [
   { slug: "wood-fire-oven", name: "Wood-fire oven", short: "Wood-fire oven", note: "700–900°F", icon: "oven" },

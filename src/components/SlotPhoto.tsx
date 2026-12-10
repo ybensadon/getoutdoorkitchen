@@ -43,7 +43,7 @@ export function DbPhotoBlock({ p, alt, className = "", sizes, priority = false, 
 
 /**
  * Photo for a slot: an approved database photo if one is live, else a self-hosted licensed photo
- * (src/lib/photos.ts), else a labeled illustration placeholder. Never an unlicensed image.
+ * (src/lib/photos.ts), else a "Photo coming soon" icon tile. Never an unlicensed image.
  */
 export async function SlotPhoto({
   slot,

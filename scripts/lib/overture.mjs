@@ -2,7 +2,6 @@
 // sub-sources; https://docs.overturemaps.org/guides/places/). We read the public GeoParquet release
 // on S3 with DuckDB, filtered to a bounding box per city, so no API key is needed.
 // No ratings or reviews exist in this dataset, and none are stored.
-import { DuckDBInstance } from "@duckdb/node-api";
 import { normalizePhone, normalizeWebsite, domainOf, haversineKm } from "./normalize.mjs";
 
 const BUCKET_HTTP = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com";
@@ -63,10 +62,19 @@ export function bboxAround(lat, lng, radiusKm) {
   return { xmin: lng - dLng, xmax: lng + dLng, ymin: lat - dLat, ymax: lat + dLat };
 }
 
+/**
+ * In-memory DuckDB sized for a 512 MB Render cron: the buffer pool is capped well under the plan, one
+ * thread (less per-thread buffering and fewer parallel S3 range reads), and anything bigger spills to
+ * /tmp. Override with DUCKDB_MEMORY_LIMIT / DUCKDB_THREADS / DUCKDB_TEMP_DIR.
+ */
 export async function openDuck() {
+  // Loaded on demand: the native DuckDB library is ~80 MB, and the parent job only needs the pure helpers.
+  const { DuckDBInstance } = await import("@duckdb/node-api");
   const inst = await DuckDBInstance.create(":memory:", {
-    memory_limit: process.env.DUCKDB_MEMORY_LIMIT || "384MB",
-    threads: process.env.DUCKDB_THREADS || "2",
+    memory_limit: process.env.DUCKDB_MEMORY_LIMIT || "160MB",
+    threads: process.env.DUCKDB_THREADS || "1",
+    temp_directory: process.env.DUCKDB_TEMP_DIR || "/tmp/gok-duckdb",
+    preserve_insertion_order: "false",
   });
   const con = await inst.connect();
   const run = async (sql) => (await con.runAndReadAll(sql)).getRowObjectsJson();
@@ -77,6 +85,9 @@ export async function openDuck() {
     await run("LOAD httpfs");
   }
   await run("SET s3_region='us-west-2'");
+  // Footers and column chunks are read once per city; caching them would only hold memory.
+  await run("SET enable_external_file_cache=false");
+  await run("SET enable_object_cache=false").catch(() => {});
   return {
     run,
     close: () => {
@@ -84,6 +95,46 @@ export async function openDuck() {
       inst.closeSync?.();
     },
   };
+}
+
+const PLACES_GLOB = (release) => BUCKET_S3 + "/release/" + release + "/theme=places/type=place/*";
+
+/**
+ * The places theme is split into ~16 spatially partitioned parquet files, each with a huge footer
+ * (thousands of row groups, ~50-100 MB of metadata once parsed). Reading "*" parses all 16 footers and
+ * takes more than 700 MB, so we first learn which file covers which area and then only ever touch the
+ * file(s) that overlap a city. Runs in its own short-lived DuckDB instance, one footer at a time.
+ * Returns [{ file, xmin, xmax, ymin, ymax }]; a file whose stats are missing gets null bounds (always tried).
+ */
+export async function fileExtents(release) {
+  const duck = await openDuck();
+  try {
+    const files = (await duck.run("SELECT file FROM glob('" + PLACES_GLOB(release) + "') ORDER BY file")).map((r) => r.file);
+    const out = [];
+    for (const file of files) {
+      const rows = await duck.run(
+        "SELECT min(CASE WHEN path_in_schema = 'bbox, xmin' THEN stats_min_value::DOUBLE END) AS xmin, " +
+          "max(CASE WHEN path_in_schema = 'bbox, xmax' THEN stats_max_value::DOUBLE END) AS xmax, " +
+          "min(CASE WHEN path_in_schema = 'bbox, ymin' THEN stats_min_value::DOUBLE END) AS ymin, " +
+          "max(CASE WHEN path_in_schema = 'bbox, ymax' THEN stats_max_value::DOUBLE END) AS ymax " +
+          "FROM parquet_metadata('" + file + "')",
+      );
+      const e = rows[0] || {};
+      const ok = [e.xmin, e.xmax, e.ymin, e.ymax].every((v) => v != null && Number.isFinite(Number(v)));
+      out.push(ok ? { file, xmin: Number(e.xmin), xmax: Number(e.xmax), ymin: Number(e.ymin), ymax: Number(e.ymax) } : { file, xmin: null, xmax: null, ymin: null, ymax: null });
+    }
+    return out;
+  } finally {
+    duck.close();
+  }
+}
+
+/** The files whose extent overlaps a city's search box (all files if extents are unknown). */
+export function filesForCity(extents, city) {
+  const b = bboxAround(city.lat, city.lng, city.radiusKm || 40);
+  const pad = 0.01; // stats are float32
+  const hit = extents.filter((e) => e.xmin == null || (e.xmin <= b.xmax + pad && e.xmax >= b.xmin - pad && e.ymin <= b.ymax + pad && e.ymax >= b.ymin - pad));
+  return hit.map((e) => e.file);
 }
 
 const num = (v) => (v == null ? null : Number(v));
@@ -94,7 +145,9 @@ const sqlNum = (n) => Number(n).toFixed(6);
  * { id, name, categories, website, domain, phone, address, locality, region, postcode, lat, lng,
  *   confidence, operatingStatus, licenses, distanceKm }
  */
-export async function placesNear(duck, release, city) {
+export async function placesNear(duck, release, city, files = null) {
+  // An empty file list means no Overture file covers the city; never fall back to reading every file.
+  if (files && !files.length) return [];
   const radius = city.radiusKm || 40;
   const b = bboxAround(city.lat, city.lng, radius);
   const rows = await duck.run(
@@ -102,7 +155,7 @@ export async function placesNear(duck, release, city) {
       "websites, phones, addresses, operating_status, confidence, " +
       "list_distinct(list_transform(sources, lambda s: s.license)) AS licenses, " +
       "(bbox.xmin + bbox.xmax) / 2 AS lng, (bbox.ymin + bbox.ymax) / 2 AS lat " +
-      "FROM read_parquet('" + BUCKET_S3 + "/release/" + release + "/theme=places/type=place/*') " +
+      "FROM read_parquet(" + (files ? "[" + files.map((f) => "'" + f + "'").join(", ") + "]" : "'" + PLACES_GLOB(release) + "'") + ") " +
       "WHERE bbox.xmin BETWEEN " + sqlNum(b.xmin) + " AND " + sqlNum(b.xmax) +
       " AND bbox.ymin BETWEEN " + sqlNum(b.ymin) + " AND " + sqlNum(b.ymax) +
       // Cheap prefilter in DuckDB so only plausible rows reach JS (isCandidate below stays authoritative).

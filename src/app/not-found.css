@@ -1,0 +1,13 @@
+.pg-404 {
+  .nf{position:relative;overflow:hidden;background:var(--night);color:#FBF6EE;padding:120px 0 104px}
+  .nf .wrap{position:relative;z-index:2}
+  .nf .c{grid-column:1/span 8}
+  .nf .display i{color:var(--saffron)}
+  .nf .lede{color:#CFC6B8;margin-top:22px;max-width:560px}
+  .nf .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .nf-card{display:flex;flex-direction:column;gap:14px;padding:22px 20px;min-height:132px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .25s,transform .2s}
+  .nf-card svg{width:32px;height:32px;color:var(--clay)}
+  .nf-card b{font:400 24px/1.1 var(--serif)}
+  .nf-card:hover{border-color:var(--ember);box-shadow:var(--glow);transform:translateY(-2px)}
+  @media (max-width:760px){.nf{padding:80px 0 64px}.nf .c{grid-column:1}.nf-card{min-height:0;flex-direction:row;align-items:center}}
+}

@@ -1,0 +1,317 @@
+{
+ "$comment": "Cost calculator catalog from the calculator mock: 9 appliance rows, 79 items. Item ids are stable (recipes link to them). No prices live here: dollar ranges come only from Appliance/CostRule rows with a dated, cited source.",
+ "layouts": [
+  {
+   "id": "straight",
+   "name": "Straight",
+   "note": "One run along a wall",
+   "path": "M12 18h56"
+  },
+  {
+   "id": "l-shape",
+   "name": "L-shape",
+   "note": "Corner, splits zones",
+   "path": "M14 14v28h50"
+  },
+  {
+   "id": "u-shape",
+   "name": "U-shape",
+   "note": "Most counter space",
+   "path": "M14 12v30h52V12"
+  },
+  {
+   "id": "island",
+   "name": "Island",
+   "note": "Cook facing guests",
+   "rect": true
+  },
+  {
+   "id": "galley",
+   "name": "Galley",
+   "note": "Two parallel runs",
+   "path": "M12 14h56M12 42h56"
+  }
+ ],
+ "covers": [
+  {
+   "id": "open",
+   "name": "Open sky",
+   "note": "No structure"
+  },
+  {
+   "id": "pergola",
+   "name": "Pergola",
+   "note": "Partial shade"
+  },
+  {
+   "id": "roof",
+   "name": "Solid roof",
+   "note": "Rain & sun cover"
+  }
+ ],
+ "countertops": [
+  {
+   "id": "granite",
+   "name": "Granite",
+   "note": "Classic, tough",
+   "swatch": "radial-gradient(circle at 30% 30%,#d9d2c7 0 8%,transparent 9%),radial-gradient(circle at 70% 60%,#6b625a 0 6%,transparent 7%),#a79d92"
+  },
+  {
+   "id": "porcelain",
+   "name": "Porcelain slab",
+   "note": "UV & stain resistant",
+   "swatch": "linear-gradient(135deg,#efe9e0,#d8cfc2)"
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "note": "Custom shapes",
+   "swatch": "linear-gradient(135deg,#b9b3aa,#9c968d)"
+  },
+  {
+   "id": "tile",
+   "name": "Tile",
+   "note": "Budget-friendly",
+   "swatch": "repeating-linear-gradient(0deg,#c9a27a 0 14px,#efe6d8 14px 16px),#c9a27a"
+  },
+  {
+   "id": "soapstone",
+   "name": "Soapstone",
+   "note": "Heat-proof, matte",
+   "swatch": "linear-gradient(135deg,#5f6660,#3e4440)"
+  },
+  {
+   "id": "stainless",
+   "name": "Stainless",
+   "note": "Pro-kitchen look",
+   "swatch": "linear-gradient(135deg,#e3e5e6,#a9adb0)"
+  },
+  {
+   "id": "quartzite",
+   "name": "Quartzite",
+   "note": "Natural, hard",
+   "swatch": "linear-gradient(135deg,#d9d4cc,#b8b0a4 55%,#e5e0d8)"
+  },
+  {
+   "id": "butcher-block",
+   "name": "Butcher block / teak",
+   "note": "Warm, needs sealing",
+   "swatch": "repeating-linear-gradient(90deg,#b98a57 0 10px,#a67a49 10px 12px)"
+  },
+  {
+   "id": "terrazzo",
+   "name": "Terrazzo",
+   "note": "Chips in cement",
+   "swatch": "radial-gradient(circle at 25% 30%,#f2ede4 0 6%,transparent 7%),radial-gradient(circle at 70% 65%,#9b8f80 0 5%,transparent 6%),#cfc6b8"
+  }
+ ],
+ "bases": [
+  {
+   "id": "stone-veneer",
+   "name": "Stone veneer",
+   "note": "Natural, warm",
+   "swatch": "repeating-linear-gradient(90deg,#b7a48b 0 18px,#9d8a72 18px 20px)"
+  },
+  {
+   "id": "stucco",
+   "name": "Stucco on block",
+   "note": "Smooth, paintable",
+   "swatch": "linear-gradient(135deg,#efe3d0,#dccbb0)"
+  },
+  {
+   "id": "brick",
+   "name": "Brick",
+   "note": "Timeless",
+   "swatch": "repeating-linear-gradient(0deg,#a5523a 0 9px,#e8dccb 9px 11px)"
+  },
+  {
+   "id": "stainless-cabinets",
+   "name": "Stainless cabinets",
+   "note": "Storage built in",
+   "swatch": "linear-gradient(135deg,#e3e5e6,#a9adb0)"
+  },
+  {
+   "id": "modular",
+   "name": "Modular / prefab",
+   "note": "Fastest install",
+   "swatch": "linear-gradient(135deg,#3b3f3c,#262a28)"
+  },
+  {
+   "id": "wood-look-porcelain",
+   "name": "Wood-look porcelain",
+   "note": "Warm, low upkeep",
+   "swatch": "repeating-linear-gradient(90deg,#9a6e4b 0 22px,#8a6142 22px 24px)"
+  },
+  {
+   "id": "block-rendered",
+   "name": "Concrete block, rendered",
+   "note": "Smooth stucco look",
+   "swatch": "repeating-linear-gradient(0deg,#8d8579 0 22px,#7a7266 22px 24px)"
+  },
+  {
+   "id": "stainless-cladding",
+   "name": "Stainless cladding",
+   "note": "Sleek, durable",
+   "swatch": "linear-gradient(135deg,#a9adb0,#8a8f93 50%,#b9bdc0)"
+  },
+  {
+   "id": "reclaimed-wood",
+   "name": "Reclaimed wood",
+   "note": "Rustic, sealed",
+   "swatch": "repeating-linear-gradient(90deg,#8a5a3a 0 8px,#764a2e 8px 10px)"
+  }
+ ],
+ "distances": [
+  {
+   "id": "close",
+   "name": "Close",
+   "note": "Under 15 ft"
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "note": "15–40 ft"
+  },
+  {
+   "id": "far",
+   "name": "Far",
+   "note": "Over 40 ft"
+  }
+ ],
+ "fuels": [
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "note": "Line from house"
+  },
+  {
+   "id": "propane",
+   "name": "Propane",
+   "note": "Tank, no line"
+  },
+  {
+   "id": "wood-charcoal",
+   "name": "Wood & charcoal",
+   "note": "No gas needed"
+  }
+ ],
+ "defaults": {
+  "layout": "l-shape",
+  "ft": 14,
+  "cover": "pergola",
+  "top": "porcelain",
+  "base": "stone-veneer",
+  "dist": "close",
+  "fuel": "natural-gas",
+  "items": [
+   "built-in-gas-grill",
+   "wood-fired-pizza-oven",
+   "side-burner",
+   "outdoor-refrigerator",
+   "sink-and-faucet",
+   "storage-drawers-and-doors",
+   "gas-line",
+   "electrical-gfci",
+   "plumbing-and-drain"
+  ]
+ },
+ "rows": [
+  {"name": "Grills & fire", "icon": "grill", "items": [
+   {"id":"built-in-gas-grill","name":"Built-in gas grill","subtitle":"30–42 in","icon":"grill"},
+   {"id":"freestanding-gas-grill","name":"Freestanding gas grill","subtitle":"On a cart, rolls in","icon":"cart"},
+   {"id":"charcoal-grill","name":"Charcoal grill","subtitle":"Built-in or cart","icon":"charcoal"},
+   {"id":"pellet-grill","name":"Pellet grill","subtitle":"Wood pellets, set and hold","icon":"pellet"},
+   {"id":"kamado","name":"Kamado","subtitle":"Ceramic, built-in","icon":"kamado"},
+   {"id":"asado-parrilla","name":"Asado / parrilla","subtitle":"Adjustable grate","icon":"asado"},
+   {"id":"santa-maria-grill","name":"Santa Maria grill","subtitle":"Oak-fired, crank","icon":"santamaria"},
+   {"id":"flat-top-plancha","name":"Flat-top / plancha","subtitle":"Gas, 28–36 in","icon":"griddle"},
+   {"id":"teppanyaki-hibachi","name":"Teppanyaki / hibachi","subtitle":"Show-style flat top","icon":"hibachi"},
+   {"id":"infrared-sear-burner","name":"Infrared sear burner","subtitle":"High-heat sear","icon":"infrared"},
+   {"id":"rotisserie","name":"Rotisserie","subtitle":"Spit + motor","icon":"rotisserie"},
+   {"id":"shawarma-vertical-spit","name":"Shawarma / vertical spit","subtitle":"Gas or charcoal","icon":"shawarma"},
+   {"id":"tandoor","name":"Tandoor","subtitle":"Clay, charcoal","icon":"tandoor"},
+   {"id":"fire-pit-cooking-table","name":"Fire pit cooking table","subtitle":"Grate over flame","icon":"firepit"}
+  ]},
+  {"name": "Ovens & smokers", "icon": "oven", "items": [
+   {"id":"wood-fired-pizza-oven","name":"Wood-fired pizza oven","subtitle":"Dome, 80–120 cm","icon":"oven"},
+   {"id":"gas-pizza-oven","name":"Gas pizza oven","subtitle":"Fast, no wood","icon":"gaspizza"},
+   {"id":"masonry-bread-oven","name":"Masonry bread oven","subtitle":"Brick, bakes at 250°C","icon":"oven"},
+   {"id":"offset-smoker","name":"Offset smoker","subtitle":"Stick-burner","icon":"smoker"},
+   {"id":"pellet-smoker","name":"Pellet smoker","subtitle":"Thermostat controlled","icon":"pellet"},
+   {"id":"cabinet-smoker","name":"Cabinet smoker","subtitle":"Insulated, built-in","icon":"cabsmoker"},
+   {"id":"smokehouse","name":"Smokehouse","subtitle":"Cold smoke, cure","icon":"smokehouse"}
+  ]},
+  {"name": "Burners & ranges", "icon": "burner", "items": [
+   {"id":"side-burner","name":"Side burner","subtitle":"Single or double","icon":"burner"},
+   {"id":"wok-burner","name":"Wok burner","subtitle":"High output","icon":"wok"},
+   {"id":"paella-burner","name":"Paella burner","subtitle":"Wide ring, low flame","icon":"paella"},
+   {"id":"stock-pot-boil-burner","name":"Stock-pot / boil burner","subtitle":"Crawfish, lobster","icon":"boilpot"},
+   {"id":"outdoor-range-top","name":"Outdoor range top","subtitle":"4–6 burners","icon":"range"}
+  ]},
+  {"name": "Islands, carts & stands", "icon": "island", "items": [
+   {"id":"modular-island-kit","name":"Modular island kit","subtitle":"Frame + panels","icon":"island"},
+   {"id":"masonry-island-frame","name":"Masonry island frame","subtitle":"Block, stucco, stone","icon":"layers"},
+   {"id":"grill-cart-base","name":"Grill cart / base","subtitle":"Stainless, casters","icon":"cart"},
+   {"id":"pizza-oven-stand","name":"Pizza oven stand","subtitle":"Rolling or fixed","icon":"ovenstand"},
+   {"id":"kamado-table","name":"Kamado table","subtitle":"Ceramic-ready, shelves","icon":"kamadotable"},
+   {"id":"griddle-stand","name":"Griddle stand","subtitle":"Gas or electric","icon":"griddle"},
+   {"id":"rolling-prep-cart","name":"Rolling prep cart","subtitle":"Work surface, shelf","icon":"cutboard"},
+   {"id":"side-shelf","name":"Side shelf","subtitle":"Counter extension","icon":"shelf"}
+  ]},
+  {"name": "Cold & bar", "icon": "fridge", "items": [
+   {"id":"outdoor-refrigerator","name":"Outdoor refrigerator","subtitle":"Under-counter, rated","icon":"fridge"},
+   {"id":"outdoor-freezer","name":"Outdoor freezer","subtitle":"Under-counter","icon":"freezer"},
+   {"id":"drop-in-cooler","name":"Drop-in cooler","subtitle":"Ice or ice-free","icon":"cooler"},
+   {"id":"kegerator","name":"Kegerator","subtitle":"Single or dual tap","icon":"keg"},
+   {"id":"ice-maker","name":"Ice maker","subtitle":"Clear or nugget","icon":"ice"},
+   {"id":"beverage-center","name":"Beverage center","subtitle":"Glass door","icon":"fridge"},
+   {"id":"wine-fridge","name":"Wine fridge","subtitle":"Dual zone","icon":"wine"},
+   {"id":"bar-sink","name":"Bar sink","subtitle":"Compact prep sink","icon":"barsink"},
+   {"id":"cocktail-station","name":"Cocktail station","subtitle":"Ice bin + speed rail","icon":"cocktail"}
+  ]},
+  {"name": "Prep, storage & clean", "icon": "sink", "items": [
+   {"id":"sink-and-faucet","name":"Sink & faucet","subtitle":"Hot and cold","icon":"sink"},
+   {"id":"dishwasher","name":"Dishwasher","subtitle":"Outdoor-rated","icon":"dishwasher"},
+   {"id":"pot-filler","name":"Pot filler","subtitle":"Wall-mount tap","icon":"potfiller"},
+   {"id":"trash-pull-out","name":"Trash pull-out","subtitle":"Concealed bin","icon":"trash"},
+   {"id":"warming-drawer","name":"Warming drawer","subtitle":"Keeps plates hot","icon":"warming"},
+   {"id":"storage-drawers-and-doors","name":"Storage drawers & doors","subtitle":"Stainless, sealed","icon":"drawers"},
+   {"id":"access-doors","name":"Access doors","subtitle":"Single or double","icon":"accessdoor"},
+   {"id":"propane-tank-drawer","name":"Propane tank drawer","subtitle":"Hidden tank","icon":"tankdrawer"},
+   {"id":"prep-station","name":"Prep station","subtitle":"Cutting board, rail","icon":"cutboard"}
+  ]},
+  {"name": "Tools & accessories", "icon": "tools", "items": [
+   {"id":"griddle-accessories","name":"Griddle accessories","subtitle":"Hood, press, scrapers","icon":"griddle"},
+   {"id":"rotisserie-skewer-kit","name":"Rotisserie / skewer kit","subtitle":"Baskets, forks","icon":"rotisserie"},
+   {"id":"pizza-tools","name":"Pizza tools","subtitle":"Peel, brush, turner","icon":"peel"},
+   {"id":"grill-and-cabinet-covers","name":"Grill & cabinet covers","subtitle":"Weatherproof","icon":"cover"},
+   {"id":"thermometers-and-probes","name":"Thermometers & probes","subtitle":"Wireless","icon":"thermo"},
+   {"id":"utensil-and-tool-set","name":"Utensil & tool set","subtitle":"Stainless","icon":"tongs"},
+   {"id":"log-and-pellet-storage","name":"Log & pellet storage","subtitle":"Rack or cabinet","icon":"logs"}
+  ]},
+  {"name": "Heat, shade & comfort", "icon": "heater", "items": [
+   {"id":"patio-heater","name":"Patio heater","subtitle":"Gas or electric","icon":"heater"},
+   {"id":"overhead-infrared-heater","name":"Overhead infrared heater","subtitle":"Ceiling mount","icon":"irheater"},
+   {"id":"outdoor-fireplace","name":"Outdoor fireplace","subtitle":"Masonry or prefab","icon":"fireplace"},
+   {"id":"pergola-roof-cover","name":"Pergola / roof cover","subtitle":"Shade or solid","icon":"pergola"},
+   {"id":"retractable-awning","name":"Retractable awning","subtitle":"Motorized","icon":"awning"},
+   {"id":"umbrella-shade-sail","name":"Umbrella / shade sail","subtitle":"Freestanding","icon":"shade"},
+   {"id":"ceiling-fans","name":"Ceiling fans","subtitle":"Damp-rated","icon":"fan"},
+   {"id":"misting-system","name":"Misting system","subtitle":"Cools 10–15°F","icon":"mist"},
+   {"id":"lighting","name":"Lighting","subtitle":"String, task, path","icon":"lights"},
+   {"id":"outdoor-tv","name":"Outdoor TV","subtitle":"Weather-rated","icon":"tv"},
+   {"id":"outdoor-audio","name":"Outdoor audio","subtitle":"In-wall or pods","icon":"speaker"},
+   {"id":"dining-set-and-bar-stools","name":"Dining set & bar stools","subtitle":"Weather-proof","icon":"seating"}
+  ]},
+  {"name": "Utilities & systems", "icon": "pipe", "items": [
+   {"id":"vent-hood","name":"Vent hood","subtitle":"Covered kitchens","icon":"hood"},
+   {"id":"gas-line","name":"Gas line","subtitle":"Natural gas run","icon":"pipe"},
+   {"id":"ng-propane-conversion-kit","name":"NG ↔ propane conversion kit","subtitle":"Per appliance","icon":"convert"},
+   {"id":"propane-tank-and-regulator","name":"Propane tank & regulator","subtitle":"Bulk or 20 lb","icon":"tank"},
+   {"id":"electrical-gfci","name":"Electrical / GFCI","subtitle":"Circuits, outlets","icon":"outlet"},
+   {"id":"plumbing-and-drain","name":"Plumbing & drain","subtitle":"Supply + drain","icon":"faucet"},
+   {"id":"water-line-hose-bib","name":"Water line / hose bib","subtitle":"Cold supply","icon":"faucet"},
+   {"id":"tankless-hot-water","name":"Tankless hot water","subtitle":"Electric or gas","icon":"hotwater"}
+  ]}
+ ]
+}

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PILLARS } from "@/lib/site";
+import type { PILLARS } from "@/lib/site";
 import { Icon } from "./Icon";
 import { LogoMark, Wordmark } from "./Logo";
 
-export function Header() {
+/** Only sections that are indexable are linked (src/lib/link-gate.ts); the layout passes the filtered list. */
+export function Header({ pillars, findBuilder }: { pillars: (typeof PILLARS)[number][]; findBuilder: boolean }) {
   const path = usePathname() || "/";
   const isOn = (href: string) => path === href || path.startsWith(href + "/");
   return (
@@ -17,7 +18,7 @@ export function Header() {
           <Wordmark />
         </Link>
         <nav className="nav" aria-label="Main">
-          {PILLARS.map((p) => (
+          {pillars.map((p) => (
             <Link key={p.href} href={p.href} className={isOn(p.href) ? "on" : undefined} aria-current={isOn(p.href) ? "page" : undefined}>
               {p.label}
             </Link>
@@ -27,14 +28,16 @@ export function Header() {
           <Link className="icon-btn" href="/guides" aria-label="Browse guides">
             <Icon name="search" />
           </Link>
-          <Link className="btn btn-clay btn-sm" href="/contractors">
-            <Icon name="pin" />
-            Find a builder
-          </Link>
+          {findBuilder && (
+            <Link className="btn btn-clay btn-sm" href="/contractors">
+              <Icon name="pin" />
+              Find a builder
+            </Link>
+          )}
         </div>
       </div>
       <nav className="mnav" aria-label="Sections">
-        {PILLARS.map((p) => (
+        {pillars.map((p) => (
           <Link key={p.href} href={p.href} className={isOn(p.href) ? "on" : undefined}>
             <Icon name={p.icon} />
             {p.label}

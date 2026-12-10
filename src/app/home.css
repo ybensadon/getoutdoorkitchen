@@ -67,7 +67,10 @@
 .closer .c{grid-column:1/span 6}
 .closer .h1 i{color:var(--saffron)}
 .closer .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+/* Fewer than five pillar cards (sections that are not indexable yet are not linked): keep cards the width of the 12-column grid's thirds/quarters. */
+.pillars-few{grid-template-columns:repeat(3,1fr)}.pillars-four{grid-template-columns:repeat(4,1fr)}
 @media (max-width:760px){
+ .pillars-few,.pillars-four{grid-template-columns:1fr}
  .hero{min-height:640px}.hero .wrap{grid-template-columns:1fr;padding-bottom:40px}.hero .copy{grid-column:1}
  .hero .search .input{flex-wrap:wrap;border-radius:20px;padding:10px 10px 10px 16px}.hero .search .input .btn{width:100%}
  .pillar{flex-direction:row}.pillar .ph{aspect-ratio:auto;width:118px;flex:none}.pillar .b{padding:16px}.pillar p{display:none}.pillar h3{font-size:23px}

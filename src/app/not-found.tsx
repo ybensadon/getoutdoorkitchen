@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
 import { PILLARS } from "@/lib/site";
+import { getLinkGate } from "@/lib/link-gate.server";
+import { isLinkable } from "@/lib/link-gate";
 import "./not-found.css";
 
 // No canonical and no og:url on the 404 page. Next.js adds robots noindex itself for 404s.
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const gate = await getLinkGate();
   return (
     <div className="pg-404">
       <section className="nf">
@@ -33,7 +36,7 @@ export default function NotFound() {
       </section>
       <section className="sec tight">
         <div className="wrap g g5">
-          {PILLARS.map((p) => (
+          {PILLARS.filter((p) => isLinkable(gate, p.href)).map((p) => (
             <Link key={p.href} href={p.href} className="nf-card">
               <Icon name={p.icon} />
               <b>{p.label}</b>

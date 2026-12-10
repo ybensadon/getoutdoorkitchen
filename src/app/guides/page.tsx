@@ -8,11 +8,13 @@ import "./guide.css";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { SHARE_IMAGES } from "@/lib/photos";
 
 export const metadata: Metadata = pageMetadata({
   path: "/guides",
   title: "Outdoor kitchen guides",
   description: "Plain-spoken guides to planning an outdoor kitchen: layout, utilities, materials, permits and hiring a builder.",
+  image: SHARE_IMAGES.guides,
 });
 
 const CAT_ICON: Record<string, IconName> = { planning: "ruler", utilities: "bolt", materials: "layers", permits: "shield", hiring: "users" };
@@ -60,7 +62,7 @@ export default function GuidesIndex() {
               </Link>
             ))}
             {planned.map((g) => (
-              <div key={g.slug} id={g.category} className="ncard">
+              <div key={g.slug} className="ncard">
                 <Icon name={CAT_ICON[g.category]} />
                 <h3>{g.title}</h3>
                 <p>{g.summary}</p>

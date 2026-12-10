@@ -16,12 +16,14 @@ export type GuideEntry = {
   /** Meta description for the guide page. Required for every published guide. */
   description?: string;
   published: boolean;
+  /** Real date the guide first went live (YYYY-MM-DD); Article datePublished. */
+  publishedAt?: string;
   updated?: string;
 };
 
 /** Only published guides get a route and a sitemap entry. The rest are listed as coming soon. */
 export const GUIDES: GuideEntry[] = [
-  { slug: "planning-your-outdoor-kitchen-layout", category: "planning", title: "Planning your outdoor kitchen layout", summary: "Zones, landing space, and the five layouts that work.", description: "Where the fire goes, where the food lands, and how guests move around it: zones, the five layouts that work, landing space, wind and utilities.", published: true, updated: "2026-12-09" },
+  { slug: "planning-your-outdoor-kitchen-layout", category: "planning", title: "Planning your outdoor kitchen layout", summary: "Zones, landing space, and the five layouts that work.", description: "Where the fire goes, where the food lands, and how guests move around it: zones, the five layouts that work, landing space, wind and utilities.", published: true, publishedAt: "2026-12-09", updated: "2026-12-09" },
   { slug: "gas-electric-and-water-outside", category: "utilities", title: "Gas, electric and water outside", summary: "What to run where, and who you need to hire for it.", published: false },
   { slug: "countertops-for-your-climate", category: "materials", title: "Countertops that survive your climate", summary: "Stone, porcelain, concrete and tile, by sun, frost and salt.", published: false },
   { slug: "outdoor-kitchen-permits", category: "permits", title: "Permits and inspections", summary: "What usually needs a permit, and who pulls it.", published: false },

@@ -5,18 +5,24 @@ import { HeroRotator } from "@/components/HeroRotator";
 import { HERO_SLIDES } from "@/lib/hero";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
+import { SlotPhoto } from "@/components/SlotPhoto";
+import { isLinkable } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
+import { getLinkGate } from "@/lib/link-gate.server";
+import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 import "./home.css";
-import { jsonLdScript, pageMetadata } from "@/lib/seo";
+import { LOGO_PATH, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SHARE_IMAGES } from "@/lib/photos";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "GetOutdoorKitchen: build an outdoor kitchen, price it, cook outside",
+  title: "GetOutdoorKitchen: build an outdoor kitchen, cook outside",
+  image: SHARE_IMAGES.home,
   description:
     "Design an outdoor kitchen, see what it could cost, find builders near you, then cook under the open sky with recipes for every kind of fire.",
   absoluteTitle: true,
@@ -30,11 +36,12 @@ const PILLAR_CARDS: { href: string; k: PhotoKey; alt: string; icon: IconName; nu
   { href: "/recipes", k: "pizza_oven", alt: "Pizza baking in a wood-fired oven", icon: "recipe", num: "05", title: "Fire recipes", body: "Wood oven, smoker, asado, shawarma and more.", cta: "Start cooking" },
 ];
 
-const RECIPE_CARDS: { method: string; k: PhotoKey; alt: string; icon: IconName; tag: string; title: string; meta: [IconName, string][] }[] = [
-  { method: "wood-fire-oven", k: "pizza_paddle", alt: "Margherita pizza on a wooden peel", icon: "oven", tag: "Wood-fire oven", title: "Wood-fired Margherita", meta: [["thermo", "850°F"], ["clock", "90 sec bake"]] },
-  { method: "smoker", k: "brisket", alt: "Sliced smoked brisket on butcher paper", icon: "smoker", tag: "Smoker", title: "Salt-and-pepper brisket", meta: [["thermo", "250°F"], ["clock", "10–14 hr"]] },
-  { method: "asado-parrilla", k: "asado_fire", alt: "An open wood fire burning down to embers", icon: "asado", tag: "Asado", title: "Asado al asador", meta: [["wood", "Hardwood fire"], ["clock", "3–4 hr"]] },
-  { method: "shawarma-spit", k: "shawarma_wrap", alt: "Shawarma wrap cut in half on a board", icon: "shawarma", tag: "Shawarma", title: "Chicken shawarma, spit-roasted", meta: [["thermo", "Med-high"], ["clock", "1.5–2 hr"]] },
+// One real recipe per method, read from src/content/recipes.json (title, temperature/time card, photo).
+const FEATURED_RECIPES: { slug: string; alt: string }[] = [
+  { slug: "wood-fired-margherita", alt: "Margherita pizza on a wooden peel" },
+  { slug: "salt-and-pepper-brisket", alt: "Sliced smoked brisket on butcher paper" },
+  { slug: "tira-de-asado-chimichurri", alt: "An open wood fire burning down to embers" },
+  { slug: "chicken-shawarma-spit", alt: "Shawarma wrap cut in half on a board" },
 ];
 
 const IDEA_CARDS: { k: PhotoKey; alt: string; title: string; tags: string[] }[] = [
@@ -51,12 +58,17 @@ const MINI_APPS: [IconName, string, boolean][] = [
 
 export default async function Home() {
   const liveCities = await indexableCityStatuses();
+  // Links go only to indexable sections (src/lib/link-gate.ts); the rest are plain, unlinked content.
+  const gate = await getLinkGate();
+  const pillarCards = PILLAR_CARDS.filter((c) => isLinkable(gate, c.href));
+  const pillarCols = pillarCards.length >= 5 ? "" : pillarCards.length === 4 ? " pillars-four" : " pillars-few";
+  const featured = FEATURED_RECIPES.map((f) => ({ ...f, r: getRecipe(f.slug) })).filter((f): f is { slug: string; alt: string; r: Recipe } => !!f.r);
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/icon.svg`,
+    logo: `${SITE_URL}${LOGO_PATH}`,
   };
   const siteLd = {
     "@context": "https://schema.org",
@@ -90,11 +102,13 @@ export default async function Home() {
                 <button className="btn btn-clay" type="submit">Find builders</button>
               </label>
             </form>
-            <div className="row">
-              <span>or</span>
-              <Link className="c" href="/cost-calculator">Price my kitchen →</Link>
-              <Link className="c" href="/ideas">Browse ideas</Link>
-            </div>
+            {(gate.calculator || gate.ideas) && (
+              <div className="row">
+                <span>or</span>
+                {gate.calculator && <Link className="c" href="/cost-calculator">Price my kitchen →</Link>}
+                {gate.ideas && <Link className="c" href="/ideas">Browse ideas</Link>}
+              </div>
+            )}
           </div>
         </div>
       </HeroRotator>
@@ -104,14 +118,14 @@ export default async function Home() {
           <div className="sec-head">
             <div className="l">
               <p className="eyebrow">Everything in one place</p>
-              <h2 className="h2">From first sketch to first fire.</h2>
+              <h2 className="h2">Plan an outdoor kitchen, from first sketch to first fire.</h2>
             </div>
             <div className="r">
-              <p className="muted small" style={{ maxWidth: 300 }}>Five ways in. Start wherever you are.</p>
+              <p className="muted small" style={{ maxWidth: 300 }}>{pillarCards.length >= 5 ? "Five ways in. Start wherever you are." : "Start wherever you are."}</p>
             </div>
           </div>
-          <div className="g g5">
-            {PILLAR_CARDS.map((c) => (
+          <div className={"g g5" + pillarCols}>
+            {pillarCards.map((c) => (
               <Link key={c.href} className="pillar zoom" href={c.href}>
                 <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 118px, 20vw" />
                 <div className="b">
@@ -135,37 +149,46 @@ export default async function Home() {
             <div className="l">
               <p className="eyebrow">Cook by fire</p>
               <h2 className="h2">
-                Pick your flame. <span className="it" style={{ color: "var(--clay)" }}>We&apos;ll bring the recipe.</span>
+                Pick your flame. <span className="it" style={{ color: "var(--clay)" }}>Fire-cooking recipes by method.</span>
               </h2>
             </div>
             <div className="r">
-              <Link className="link" href="/recipes">All recipes <Arrow /></Link>
+              {gate.recipes && <Link className="link" href="/recipes">All recipes <Arrow /></Link>}
             </div>
           </div>
           <div className="methods" style={{ marginBottom: 36 }}>
-            {RECIPE_METHODS.map((m, i) => (
-              <Link key={m.slug} className={`method${i === 0 ? " on" : ""}`} href={`/recipes/method/${m.slug}`}>
-                <Icon name={m.icon} />
-                <b>{m.name}</b>
-                <small>{m.note}</small>
-              </Link>
-            ))}
+            {RECIPE_METHODS.map((m, i) =>
+              isMethodIndexable(m.slug) ? (
+                <Link key={m.slug} className={"method" + (i === 0 ? " on" : "")} href={methodPath(m)}>
+                  <Icon name={m.icon} />
+                  <b>{m.name}</b>
+                  <small>{m.note}</small>
+                </Link>
+              ) : (
+                <div key={m.slug} className={"method" + (i === 0 ? " on" : "")}>
+                  <Icon name={m.icon} />
+                  <b>{m.name}</b>
+                  <small>{m.note}</small>
+                </div>
+              ),
+            )}
           </div>
           <div className="g g4 rec4">
-            {RECIPE_CARDS.map((r) => (
-              <Link key={r.title} className="rcard zoom" href={`/recipes/method/${r.method}`}>
-                <Photo k={r.k} alt={r.alt} sizes="(max-width: 760px) 50vw, 25vw">
-                  <span className="mtag"><Icon name={r.icon} />{r.tag}</span>
-                </Photo>
-                <h3>{r.title}</h3>
-                <div className="meta">
-                  {r.meta.map(([ic, t]) => (
-                    <span key={t}><Icon name={ic} />{t}</span>
-                  ))}
-                </div>
-                <div style={{ marginTop: 12 }}><span className="tag ex">Recipe coming soon</span></div>
-              </Link>
-            ))}
+            {featured.map(({ r, alt }) => {
+              const m = getMethod(r.method)!;
+              return (
+                <Link key={r.slug} className="rcard zoom" href={recipePath(r)}>
+                  <SlotPhoto slot={"recipe:" + r.slug} fallback={r.fallbackPhoto} alt={alt} sizes="(max-width: 760px) 50vw, 25vw">
+                    <span className="mtag"><Icon name={m.icon} />{m.short}</span>
+                  </SlotPhoto>
+                  <h3>{r.title}</h3>
+                  <div className="meta">
+                    <span><Icon name="thermo" />{r.card[0]}</span>
+                    <span><Icon name="clock" />{r.card[1]}</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -174,7 +197,7 @@ export default async function Home() {
         <div className="wrap g g12">
           <div className="l">
             <p className="eyebrow light">Cost calculator</p>
-            <h2 className="h2" style={{ marginTop: 14 }}>What would <i>yours</i> cost?</h2>
+            <h2 className="h2" style={{ marginTop: 14 }}>What would <i>your outdoor kitchen</i> cost?</h2>
             <p className="lede" style={{ color: "#CFC6B8", marginTop: 16 }}>
               Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low, likely and high range, split into structure, counters, appliances, utilities, labor and permits.
             </p>
@@ -183,7 +206,7 @@ export default async function Home() {
               <li><Icon name="check" />Planned: gas, electric and plumbing priced separately</li>
               <li><Icon name="check" />Each range will show where its numbers come from</li>
             </ul>
-            <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>
+            {gate.calculator && <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>}
           </div>
           <div className="r">
             <div className="mini">
@@ -218,22 +241,30 @@ export default async function Home() {
           <div className="sec-head">
             <div className="l">
               <p className="eyebrow">Design ideas</p>
-              <h2 className="h2">Kitchens worth stealing from.</h2>
+              <h2 className="h2">Outdoor kitchen ideas worth stealing.</h2>
             </div>
             <div className="r">
-              <Link className="link" href="/ideas">Open the gallery <Arrow /></Link>
+              {gate.ideas && <Link className="link" href="/ideas">Open the gallery <Arrow /></Link>}
             </div>
           </div>
           <div className="g g4 ideas4">
-            {IDEA_CARDS.map((c) => (
-              <Link key={c.title} className="idea zoom" href="/ideas" style={{ textDecoration: "none" }}>
-                <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 50vw, 25vw" />
-                <h4>{c.title}</h4>
-                <div className="tags">
-                  {c.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                </div>
-              </Link>
-            ))}
+            {IDEA_CARDS.map((c) => {
+              const inner = (
+                <>
+                  <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 50vw, 25vw" />
+                  <h4>{c.title}</h4>
+                  <div className="tags">
+                    {c.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                  </div>
+                </>
+              );
+              // The gallery is not indexable yet, so the cards are not linked to it.
+              return gate.ideas ? (
+                <Link key={c.title} className="idea zoom" href="/ideas" style={{ textDecoration: "none" }}>{inner}</Link>
+              ) : (
+                <div key={c.title} className="idea">{inner}</div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -242,7 +273,7 @@ export default async function Home() {
         <div className="wrap g g12">
           <div className="l">
             <p className="eyebrow">Local builders</p>
-            <h2 className="h2" style={{ marginTop: 14 }}>Find people who build these, near you.</h2>
+            <h2 className="h2" style={{ marginTop: 14 }}>Find outdoor kitchen builders near you.</h2>
             <p className="lede" style={{ marginTop: 16 }}>
               A short, explained list of outdoor kitchen builders for each city. No lead forms: you contact them directly, and we never pass on your details.
             </p>
@@ -285,7 +316,7 @@ export default async function Home() {
           <div className="sec-head">
             <div className="l">
               <p className="eyebrow">How-to guides</p>
-              <h2 className="h2">Plan it like a pro.</h2>
+              <h2 className="h2">Outdoor kitchen guides: plan it like a pro.</h2>
             </div>
             <div className="r">
               <Link className="link" href="/guides">All guides <Arrow /></Link>
@@ -298,17 +329,17 @@ export default async function Home() {
               <p>Zones, landing space, and the five layouts that work.</p>
               <div className="meta">Planning</div>
             </Link>
-            <Link className="gcard zoom" href="/guides#utilities">
-              <Photo k="grill_veg" alt="Vegetables and meat on a charcoal grill" sizes="(max-width: 760px) 100vw, 33vw" />
-              <h3>Gas, electric and water outside</h3>
-              <p>What to run where, and who you need to hire for it.</p>
-              <div className="meta">Coming soon · Utilities</div>
+            <Link className="gcard zoom" href="/contractors/how-we-choose">
+              <Photo k="ok_steel" alt="Stainless outdoor grill with built-in cabinets" sizes="(max-width: 760px) 100vw, 33vw" />
+              <h3>How we choose outdoor kitchen builders</h3>
+              <p>What a builder&apos;s own website has to show, how license records fit in, and how lists are ordered.</p>
+              <div className="meta">Hiring</div>
             </Link>
-            <Link className="gcard zoom" href="/guides#materials">
+            <Link className="gcard zoom" href="/guides">
               <Photo k="ok_glass" alt="Outdoor counter with herbs and a glass" sizes="(max-width: 760px) 100vw, 33vw" />
-              <h3>Countertops that survive your climate</h3>
-              <p>Stone, porcelain, concrete and tile, by sun, frost and salt.</p>
-              <div className="meta">Coming soon · Materials</div>
+              <h3>All outdoor kitchen guides</h3>
+              <p>Layout, utilities, materials, permits and hiring, listed here as each one is published.</p>
+              <div className="meta">Guides</div>
             </Link>
           </div>
         </div>
@@ -321,13 +352,14 @@ export default async function Home() {
         </div>
         <div className="wrap">
           <div className="c">
-            <h2 className="h1">Tonight, <i>cook outside.</i></h2>
+            <h2 className="h1">Tonight, <i>cook outside</i> over live fire.</h2>
             <p className="lede" style={{ color: "#E3DACB", marginTop: 16 }}>
               No outdoor kitchen yet? Plenty of fire cooking starts with a kettle grill and a bag of charcoal.
             </p>
             <div className="btns">
-              <Link className="btn btn-clay" href="/recipes">Find a recipe</Link>
-              <Link className="btn btn-line-light" href="/cost-calculator">Build my kitchen</Link>
+              {gate.recipes && <Link className="btn btn-clay" href="/recipes">Find a recipe</Link>}
+              {gate.calculator && <Link className="btn btn-line-light" href="/cost-calculator">Build my kitchen</Link>}
+              {!gate.recipes && !gate.calculator && <Link className="btn btn-clay" href="/guides">Read the guides</Link>}
             </div>
           </div>
         </div>

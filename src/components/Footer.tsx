@@ -3,26 +3,42 @@ import { LogoMark, Wordmark } from "./Logo";
 import { unsplashUrl } from "@/lib/photos";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
+import { isMethodIndexable, isRecipesHubIndexable, methodPath } from "@/lib/recipes";
+import { AI_NOTE_SHORT, RECIPE_METHODS } from "@/lib/site";
+import { computeLinkGate } from "@/lib/link-gate";
 
 type Col = { title: string; links: [string, string][] };
 
-const COLS: Col[] = [
-  { title: "Cost", links: [["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"], ["Utilities & permits", "/guides#utilities"]] },
-  { title: "Ideas", links: [["Modern", "/ideas?style=modern"], ["Rustic", "/ideas?style=rustic"], ["Mediterranean", "/ideas?style=mediterranean"], ["Small spaces", "/ideas?size=small"]] },
-  { title: "Recipes", links: [["Wood-fire oven", "/recipes/method/wood-fire-oven"], ["Smoker", "/recipes/method/smoker"], ["Asado", "/recipes/method/asado-parrilla"], ["Shawarma", "/recipes/method/shawarma-spit"], ["All methods", "/recipes"]] },
-  { title: "Guides", links: [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"], ["About us", "/about"], ["Privacy", "/privacy"]] },
-];
-
+/**
+ * Footer links only to pages that are indexable (src/lib/link-gate.ts): no "coming soon" anchors, no noindex
+ * pages and no filtered /ideas URLs. A column with no live link is left out.
+ */
 export async function Footer() {
   // Top live cities come from the shared eligibility gate (cached; none at build time).
-  const live = (await indexableCityStatuses()).slice(0, 4);
+  const cities = await indexableCityStatuses();
+  const live = cities.slice(0, 4);
+  const gate = computeLinkGate({ indexableCities: cities.length, recipesHubIndexable: isRecipesHubIndexable() });
+
+  const cost: [string, string][] = [];
+  if (gate.calculator) cost.push(["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"]);
+
+  const ideas: [string, string][] = gate.ideas ? [["Design ideas", "/ideas"]] : [];
+
+  const recipes: [string, string][] = RECIPE_METHODS.filter((m) => isMethodIndexable(m.slug)).slice(0, 4).map((m): [string, string] => [m.short, methodPath(m)]);
+  if (gate.recipes) recipes.push(["All methods", "/recipes"]);
+
+  const guides: [string, string][] = [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"], ["About us", "/about"], ["Privacy", "/privacy"]];
+
+  const contractors: [string, string][] = live.map((c): [string, string] => ["Outdoor kitchen builders in " + c.name + ", " + c.state, cityPath(c)]);
+  if (gate.contractors) contractors.push(["All cities", "/contractors"]);
+
   const cols: Col[] = [
-    {
-      title: "Contractors",
-      links: [...live.map((c): [string, string] => [`Outdoor kitchen builders in ${c.name}, ${c.state}`, cityPath(c)]), ["All cities", "/contractors"]],
-    },
-    ...COLS,
-  ];
+    { title: "Contractors", links: contractors },
+    { title: "Cost", links: cost },
+    { title: "Ideas", links: ideas },
+    { title: "Recipes", links: recipes },
+    { title: "Guides", links: guides },
+  ].filter((c) => c.links.length > 0);
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -53,7 +69,10 @@ export async function Footer() {
         </div>
         <div className="bot">
           <div className="l">
-            We never sell or pass on your contact details. You contact builders directly. Cost ranges appear only once they have dated, cited sources.
+            <p style={{ margin: 0 }}>{AI_NOTE_SHORT}</p>
+            <p style={{ margin: "8px 0 0" }}>
+              We never sell or pass on your contact details. You contact builders directly. Cost ranges appear only once they have dated, cited sources.
+            </p>
           </div>
           <div className="r">
             Photos by the photographers credited on each image, via <a href={unsplashUrl} rel="noopener">Unsplash</a>. <Link href="/photo-credits">All photo credits</Link>

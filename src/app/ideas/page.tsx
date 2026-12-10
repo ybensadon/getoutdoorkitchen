@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
 import { pageMetadata } from "@/lib/seo";
+import { IDEAS_INDEXABLE } from "@/lib/link-gate";
 
 export const metadata: Metadata = pageMetadata({
   path: "/ideas",
   title: "Outdoor kitchen design ideas",
   description: "A gallery of outdoor kitchens by style, budget, size and climate. Coming soon.",
-  index: false,
+  index: IDEAS_INDEXABLE,
 });
 
 export default function IdeasPage() {

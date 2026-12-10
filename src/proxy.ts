@@ -1,10 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { renderableGuides } from "@/content/guides";
-import { RECIPE_METHODS } from "@/lib/site";
+import { RECIPE_METHODS, SITE_URL } from "@/lib/site";
 import recipes from "@/content/recipes.json";
 import { isCityRendered } from "@/lib/city-gate";
+import { canonicalRedirect } from "@/lib/canonical-host";
 
 /**
+ * Host and protocol first: every request on the site's own hosts is sent to https://www (one 301).
+ *
  * Unknown slugs under the dynamic routes get a real 404 with the branded not-found page,
  * instead of a 200 Partial Prerender shell that streams the not-found UI (a soft 404).
  * We rewrite to a path no route matches, so Next renders app/not-found.tsx with status 404.
@@ -30,7 +33,13 @@ async function isKnown(prefix: string, slug: string): Promise<boolean> {
 const PREFIXES = ["/guides/", "/contractors/", "/recipes/method/", "/recipes/"];
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  // One 301 to https://www for http on either host and for the bare domain (src/lib/canonical-host.ts).
+  const canonical = canonicalRedirect(
+    { host: request.headers.get("x-forwarded-host") ?? request.headers.get("host"), proto: request.headers.get("x-forwarded-proto"), pathname, search },
+    SITE_URL,
+  );
+  if (canonical) return NextResponse.redirect(canonical, 301);
   for (const prefix of PREFIXES) {
     if (!pathname.startsWith(prefix)) continue;
     const slug = pathname.slice(prefix.length).split("/")[0];
@@ -42,6 +51,8 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+// Runs on every page request (the host and protocol rule applies to all of them), but not on build assets,
+// photos, icons or the health check, which Render calls on its own address.
 export const config = {
-  matcher: ["/guides/:slug", "/contractors/:slug", "/recipes/method/:method", "/recipes/:slug"],
+  matcher: ["/((?!_next/static|_next/image|api/health|photos/|favicon.ico|icon.svg).*)"],
 };

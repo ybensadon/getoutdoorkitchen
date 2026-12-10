@@ -32,3 +32,12 @@ export const APPLIANCE_ROWS = [
   "Heat, shade & comfort",
   "Utilities & systems",
 ] as const;
+
+/**
+ * AI disclosure (Dec 10, 2026). Positive and factual; it makes no claim about who wrote or tested the content.
+ * Shown in the footer on every page, on /about, on guides and on recipes.
+ */
+export const AI_NOTE_SHORT =
+  "We use AI and automation to gather and organize information, so our builder lists, guides and recipes stay current and linked to their sources.";
+export const AI_NOTE_LONG =
+  "GetOutdoorKitchen uses AI and automation to gather and organize information: finding builders in open business data, reading their own websites, matching public license records, and structuring our guides and recipes. That lets us cover every main US city and keep each page tied to its sources and check dates. Where a person has reviewed a recipe, the page says so.";

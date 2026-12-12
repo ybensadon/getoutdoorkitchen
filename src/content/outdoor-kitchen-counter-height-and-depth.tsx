@@ -11,7 +11,6 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Icon } from "@/components/Icon";
 
 export const DIMENSIONS_TOC = [
   { id: "a", label: "How tall should the counter be?" },
@@ -41,10 +40,6 @@ export function DimensionsGuideBody() {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>How tall should an outdoor kitchen counter be?</h2>
       <p className="big">In the maker specs we link below, outdoor base cabinets stand 33⅝ to 36 in high before the countertop (Danver), or 37 in with the top on (Blue Sky), and are 24.88 to 27.88 in deep (Danver) or 26 in deep (Blue Sky). Bar seating sits higher: NKBA pairs a 42 in counter with 12 in of knee space. Grill openings vary by model, so size the cabinet to your grill&apos;s manual, not to a generic number.</p>
-      <div className="callout herb">
-        <Icon name="info" />
-        <span><b>How this guide was made:</b> it was written with AI assistance from the public sources linked at the end. Every number points to one, and the guide contains no prices, ratings or reviews. NKBA&apos;s guidelines are written for indoor kitchens, so treat them as starting points outdoors.</span>
-      </div>
       <p>Here is the quick reference. Everything in the table comes from a published document, so you can check it yourself.</p>
       <div className="cmp-wrap">
         <table className="cmp">

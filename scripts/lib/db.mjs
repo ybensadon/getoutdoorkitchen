@@ -80,3 +80,20 @@ export function cityFilter() {
   const v = (process.env.INGEST_CITIES || "").trim();
   return v ? new Set(v.split(",").map((s) => s.trim()).filter(Boolean)) : null;
 }
+
+/**
+ * Cities whose contractors were discovered recently, judged from the data itself (a contractor linked to the city
+ * with fetchedAt inside the window), not from how the last run ended. Crashed, canceled or failed runs therefore
+ * never force the 72-city discovery to start over. INGEST_FRESH=1 returns an empty set (rediscover everything);
+ * INGEST_DISCOVERY_DAYS changes the window (default 30). Returns a Set of city ids.
+ */
+export async function recentlyDiscoveredCityIds(prisma, cityIds, days = Number(process.env.INGEST_DISCOVERY_DAYS || 30)) {
+  if (process.env.INGEST_FRESH === "1" || !cityIds.length) return new Set();
+  const since = new Date(Date.now() - days * 86_400_000);
+  const rows = await prisma.contractorCity.findMany({
+    where: { cityId: { in: cityIds }, contractor: { fetchedAt: { gte: since } } },
+    select: { cityId: true },
+    distinct: ["cityId"],
+  });
+  return new Set(rows.map((r) => r.cityId));
+}

@@ -12,6 +12,8 @@ import { getLinkGate } from "@/lib/link-gate.server";
 import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
+import { GUIDE_CATEGORIES, guideCardLayout, renderableGuides } from "@/content/guides";
+import { GUIDE_BODIES } from "@/content/guideBodies";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 import "./home.css";
@@ -48,7 +50,7 @@ const IDEA_CARDS: { k: PhotoKey; alt: string; title: string; tags: string[] }[] 
   { k: "ok_bar", alt: "White outdoor kitchen with a bar under a slatted roof", title: "Whitewashed bar under slats", tags: ["Modern", "Hot & dry"] },
   { k: "ok_dining", alt: "Outdoor dining tables under a vine-covered pergola", title: "Dining under the vines", tags: ["Mediterranean", "Large"] },
   { k: "ok_fireplace", alt: "Stone outdoor fireplace with a tiled roof", title: "Stone hearth, tiled roof", tags: ["Rustic", "Four-season"] },
-  { k: "ok_plants", alt: "Grill station surrounded by plants", title: "Compact grill garden", tags: ["Small space", "$"] },
+  { k: "ok_plants", alt: "Grill station surrounded by plants", title: "Compact grill garden", tags: ["Small space"] },
 ];
 
 const MINI_APPS: [IconName, string, boolean][] = [
@@ -63,6 +65,8 @@ export default async function Home() {
   const pillarCards = PILLAR_CARDS.filter((c) => isLinkable(gate, c.href));
   const pillarCols = pillarCards.length >= 5 ? "" : pillarCards.length === 4 ? " pillars-four" : " pillars-few";
   const featured = FEATURED_RECIPES.map((f) => ({ ...f, r: getRecipe(f.slug) })).filter((f): f is { slug: string; alt: string; r: Recipe } => !!f.r);
+  const guides = renderableGuides();
+  const guideLayout = guideCardLayout(guides.length);
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -193,7 +197,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="teaser sec">
+      {/* Cost teaser stays off until CALCULATOR_INDEXABLE (sourced, dated prices). No dollar figures until then. */}
+      {gate.calculator && <section className="teaser sec">
         <div className="wrap g g12">
           <div className="l">
             <p className="eyebrow light">Cost calculator</p>
@@ -234,7 +239,7 @@ export default async function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="sec">
         <div className="wrap">
@@ -318,29 +323,25 @@ export default async function Home() {
               <p className="eyebrow">How-to guides</p>
               <h2 className="h2">Outdoor kitchen guides: plan it like a pro.</h2>
             </div>
-            <div className="r">
+            <div className="r guide-links">
               <Link className="link" href="/guides">All guides <Arrow /></Link>
+              <Link className="link" href="/contractors/how-we-choose">How we choose builders <Arrow /></Link>
             </div>
           </div>
-          <div className="g g3">
-            <Link className="gcard zoom" href="/guides/planning-your-outdoor-kitchen-layout">
-              <Photo k="ok_island" alt="Outdoor kitchen island" sizes="(max-width: 760px) 100vw, 33vw" />
-              <h3>Planning your outdoor kitchen layout</h3>
-              <p>Zones, landing space, and the five layouts that work.</p>
-              <div className="meta">Planning</div>
-            </Link>
-            <Link className="gcard zoom" href="/contractors/how-we-choose">
-              <Photo k="ok_steel" alt="Stainless outdoor grill with built-in cabinets" sizes="(max-width: 760px) 100vw, 33vw" />
-              <h3>How we choose outdoor kitchen builders</h3>
-              <p>What a builder&apos;s own website has to show, how license records fit in, and how lists are ordered.</p>
-              <div className="meta">Hiring</div>
-            </Link>
-            <Link className="gcard zoom" href="/guides">
-              <Photo k="ok_glass" alt="Outdoor counter with herbs and a glass" sizes="(max-width: 760px) 100vw, 33vw" />
-              <h3>All outdoor kitchen guides</h3>
-              <p>Layout, utilities, materials, permits and hiring, listed here as each one is published.</p>
-              <div className="meta">Guides</div>
-            </Link>
+          <div className={guideLayout.className}>
+            {guides.map((g) => {
+              const body = GUIDE_BODIES[g.slug];
+              if (!body) return null;
+              const category = GUIDE_CATEGORIES.find((c) => c.id === g.category)?.label;
+              return (
+                <Link key={g.slug} className="gcard zoom" href={`/guides/${g.slug}`}>
+                  <Photo k={body.photo} alt={body.photoAlt} sizes={`(max-width: 760px) 100vw, ${Math.round(100 / guideLayout.cols)}vw`} />
+                  <h3>{g.title}</h3>
+                  <p>{g.summary}</p>
+                  {category ? <div className="meta">{category}</div> : null}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

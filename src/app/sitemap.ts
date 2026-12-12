@@ -7,15 +7,18 @@ import { indexableCityStatuses } from "@/lib/contractors";
 import { RECIPES, isMethodIndexable, isRecipeIndexable, isRecipesHubIndexable } from "@/lib/recipes";
 import { RECIPE_METHODS } from "@/lib/site";
 import { buildSitemap } from "@/lib/sitemap-rules";
+import { connection } from "next/server";
 
 /**
  * Only indexable pages with real content are listed, each with a real lastmod (src/lib/sitemap-rules.ts).
  * Coming-soon scaffolds (calculator, ideas) are noindex and stay out until their data is live; /privacy and
  * /photo-credits are left out on purpose. City pages are listed only when the shared eligibility gate says they
- * are indexable (src/lib/indexing.ts), with lastmod from the newest license or website check. The city list is
- * cached and revalidated every 15 minutes (empty at build time, when there is no database).
+ * are indexable (src/lib/indexing.ts), with lastmod from the newest license or website check. The sitemap is built
+ * per request (await connection()), never prerendered at build time, when there is no database and the city list
+ * would be empty; a deploy therefore never publishes a sitemap without the city pages.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const cities = await indexableCityStatuses();
   return buildSitemap({
     siteUrl: SITE_URL,

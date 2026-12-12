@@ -1,13 +1,16 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
 import { Arrow } from "@/components/Icon";
 import { cityPath } from "@/lib/cities";
 import { cityStatuses } from "@/lib/contractors";
 import { pageMetadata } from "@/lib/seo";
+import { connection } from "next/server";
 
 // The hub is indexable only once it links at least one indexable city (Growth review, section 4).
 export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const live = (await cityStatuses()).filter((c) => c.disposition === "index");
   return pageMetadata({
     path: "/contractors",
@@ -19,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function ContractorsPage() {
+async function ContractorsBody() {
+  await connection();
   const statuses = await cityStatuses();
   // Only indexable cities are linked. Cities with 3-4 qualifying builders render as noindex pages
   // and are not linked from hubs until they reach 5.
@@ -56,5 +60,13 @@ export default async function ContractorsPage() {
         </div>
       )}
     </ComingSoon>
+  );
+}
+
+export default function ContractorsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ContractorsBody />
+    </Suspense>
   );
 }

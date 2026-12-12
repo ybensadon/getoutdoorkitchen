@@ -1,4 +1,3 @@
-import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
 import { CITY_GATES, cityEligibility, type CityEligibility, type CitySignals } from "./indexing";
 import { MAIN_CITIES, STATE_NAMES, getMainCity, nearbyCandidates, type MainCity } from "./cities";
@@ -99,23 +98,38 @@ async function verifiedCounts(): Promise<Map<string, { verified: number; lastVer
 
 export type CityStatus = { slug: string; name: string; state: string; disposition: CityEligibility["disposition"]; verified: number; lastVerified: Date | null };
 
+/** How long a successful read of the city list is reused within one server process. */
+export const CITY_STATUS_TTL_MS = 15 * 60_000;
+
+type CityStatusCache = { at: number; value: CityStatus[] };
+const g = globalThis as unknown as { __gokCityStatuses?: CityStatusCache };
+
 /**
- * Status of every main city, for the hub, sitemap, home and footer links. Cached and revalidated
- * every 15 minutes; during `next build` (no database) it is empty, so no city is linked.
+ * Status of every main city, for the hub, sitemap, home, header and footer links.
+ *
+ * The list is read from the database at request time and kept in memory for 15 minutes. It is deliberately
+ * NOT a "use cache" entry: the build has no database (db() returns null), and a cached function's build-time
+ * result, an empty list, was stored and served after every deploy until the 15-minute revalidation, so the
+ * sitemap, the hub and the home page lost their city links. Pages that show the list render it per request
+ * (await connection()), so the build never produces it.
+ *
+ * Never stores an empty or failed result from a missing database: during the build or without DATABASE_URL it
+ * returns [] without storing anything, and if the database read fails it returns the last good list (or [] if
+ * there is none) and retries on the next call.
  */
-export async function cityStatuses(): Promise<CityStatus[]> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 900, expire: 86_400 });
-  cacheTag("cities");
+export async function cityStatuses(now?: number): Promise<CityStatus[]> {
   const prisma = db();
   if (!prisma) return [];
+  now ??= Date.now();
+  const hit = g.__gokCityStatuses;
+  if (hit && now - hit.at < CITY_STATUS_TTL_MS) return hit.value;
   try {
     const [counts, rows] = await Promise.all([
       verifiedCounts(),
       prisma.city.findMany({ select: { slug: true, hiddenAt: true } }),
     ]);
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
-    return MAIN_CITIES.map((c) => {
+    const value = MAIN_CITIES.map((c) => {
       const row = bySlug.get(c.slug);
       const n = counts.get(c.slug);
       const signals: CitySignals = {
@@ -125,9 +139,11 @@ export async function cityStatuses(): Promise<CityStatus[]> {
       };
       return { slug: c.slug, name: c.name, state: c.state, disposition: cityEligibility(signals).disposition, verified: signals.verifiedContractors, lastVerified: n?.lastVerified ?? null };
     });
+    g.__gokCityStatuses = { at: now, value };
+    return value;
   } catch (e) {
     console.error("[cityStatuses] database error", e);
-    return [];
+    return hit ? hit.value : [];
   }
 }
 

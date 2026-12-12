@@ -240,12 +240,18 @@ export function resetLicenseIndexes() {
 function loadCa(wants, { open, env }) {
   return loadIndexFromSources(caSources(env), () => createCslbIndexer(wants), open);
 }
-function loadFl({ open, env, minRelevant }) {
-  return loadIndexFromSources(flSources(env), () => createFlIndexer({ minRelevant }), open);
+function loadFl({ open, env, minRelevant, wants = null }) {
+  return loadIndexFromSources(flSources(env), () => createFlIndexer({ minRelevant, wants }), open);
+}
+
+/** Forget a loaded state file index so its memory can be reclaimed (call after that state's checks). */
+export function releaseLicenseIndex(adapter) {
+  loaded.delete(adapter);
 }
 
 /**
- * Load the state files that this run's contractors need, once, in parallel. Returns counts for the
+ * Load the state files that this run's contractors need, once, one after the other (never both at the
+ * same time, so the peak stays at one file). Returns counts for the
  * run log. A file that cannot be loaded does not stop the run: its contractors' checks throw the
  * same error (recorded per contractor) and are retried on the next run.
  */
@@ -267,7 +273,10 @@ export async function prepareLicenseChecks(contractors, { open = openLicenseFile
       if (r.failures.length) console.warn("[licenses] California: used " + describeSource(r.source) + " after: " + r.failures.join("; "));
     }, () => {}));
   }
-  if (states("fl-dbpr-file").length) {
+  await Promise.all(jobs);
+  jobs.length = 0;
+  const fl = states("fl-dbpr-file");
+  if (fl.length) {
     const p = loadFl({ open, env, minRelevant });
     loaded.set("fl-dbpr-file", p);
     jobs.push(p.then((r) => {

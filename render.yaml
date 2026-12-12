@@ -42,9 +42,9 @@ services:
   #
   # Contractors: Overture Maps places (open data, read from the public S3 release with DuckDB) +
   # each builder's own website (robots.txt respected). Builders with outdoor-kitchen evidence on their site
-  # are published; a city page renders at 3+ and is indexable at 5+. Also seeds the appliances. Optional envs: INGEST_CITIES, INGEST_MAX_SITES,
+  # are published; a city page renders at 3+ and is indexable at 5+. Also seeds the appliances. Optional envs: INGEST_CITIES, INGEST_MAX_SITES (default 4000 sites per run; a run ends cleanly at the limit and the next run continues, 6 runs cover the first 24,000),
   # INGEST_CONCURRENCY, INGEST_RECHECK_DAYS, OVERTURE_RELEASE, DUCKDB_MEMORY_LIMIT (default 160MB),
-  # INGEST_HEAP_MB (default 160), INGEST_FRESH=1 (ignore an earlier failed run's progress).
+  # INGEST_HEAP_MB (default 160), INGEST_FRESH=1 (ignore an earlier failed run's progress).  INGEST_BATCH_SIZE (250), INGEST_REFRESH_EVERY (1000), INGEST_REFRESH_ONLY=1 (only refresh statuses).
   # Sized for the 512 MB starter plan (peak about 400 MB): DuckDB runs in a child process, one city at a
   # time, on just the Overture file(s) that overlap the city; each city is saved as it finishes, so a
   # killed run resumes where it stopped.

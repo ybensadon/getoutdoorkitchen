@@ -11,10 +11,22 @@ const ROBOTS_AGENT = "getoutdoorkitchenbot";
 const MIN_DELAY_MS = Number(process.env.INGEST_MIN_DELAY_MS || 1500);
 const MAX_DELAY_MS = 10_000;
 const TIMEOUT_MS = Number(process.env.INGEST_TIMEOUT_MS || 15_000);
-const MAX_BYTES = 1_500_000;
+// Page bodies are cut off at this size (a home page's useful text is well inside it); robots.txt at 100 KB.
+const MAX_BYTES = Number(process.env.INGEST_MAX_BYTES || 750_000);
+const MAX_ROBOTS_BYTES = 100_000;
 
 const robotsCache = new Map(); // origin -> Promise<{ groups, ok }>
 const nextSlot = new Map(); // host -> timestamp when the next request may start
+
+/**
+ * Drop the per-site caches (parsed robots.txt per origin, next-request slot per host). Every site is a new
+ * origin, so without this they grow by one entry per site for the whole run. Call it between batches, when no
+ * request is in flight.
+ */
+export function resetHttpCaches() {
+  robotsCache.clear();
+  nextSlot.clear();
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -54,7 +66,7 @@ async function robotsFor(origin) {
       (async () => {
         try {
           await waitForHost(new URL(origin).host, null);
-          const r = await rawFetch(origin + "/robots.txt", { accept: "text/plain,*/*;q=0.5", maxBytes: 300_000 });
+          const r = await rawFetch(origin + "/robots.txt", { accept: "text/plain,*/*;q=0.5", maxBytes: MAX_ROBOTS_BYTES });
           const type = r.contentType.toLowerCase();
           if (r.status >= 200 && r.status < 300) {
             // An HTML page served at /robots.txt (common on site builders) is not a robots file.

@@ -3,7 +3,11 @@ import { DM_Mono, Figtree, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PILLARS, SITE_NAME, SITE_URL } from "@/lib/site";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { getLinkGate } from "@/lib/link-gate.server";
+import { computeLinkGate } from "@/lib/link-gate";
+import { isRecipesHubIndexable } from "@/lib/recipes";
 import { isLinkable } from "@/lib/link-gate";
 import "./globals.css";
 
@@ -31,15 +35,37 @@ export const viewport: Viewport = {
   themeColor: "#F7F1E8",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+// The header and footer link to sections based on the database (which cities are indexable). They are
+// rendered per request (after connection()), so a deploy, whose build has no database, never bakes in a
+// header or footer without the city links. The fallback is the same header with no gated links.
+async function SiteHeader() {
+  await connection();
   const gate = await getLinkGate();
   const pillars = PILLARS.filter((p) => isLinkable(gate, p.href));
+  return <Header pillars={pillars} findBuilder={gate.contractors} />;
+}
+
+function BuildHeader() {
+  const gate = computeLinkGate({ indexableCities: 0, recipesHubIndexable: isRecipesHubIndexable() });
+  return <Header pillars={PILLARS.filter((p) => isLinkable(gate, p.href))} findBuilder={false} />;
+}
+
+async function SiteFooter() {
+  await connection();
+  return <Footer />;
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
       <body>
-        <Header pillars={pillars} findBuilder={gate.contractors} />
+        <Suspense fallback={<BuildHeader />}>
+          <SiteHeader />
+        </Suspense>
         <main id="main">{children}</main>
-        <Footer />
+        <Suspense fallback={null}>
+          <SiteFooter />
+        </Suspense>
       </body>
     </html>
   );

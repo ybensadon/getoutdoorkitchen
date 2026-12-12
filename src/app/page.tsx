@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
@@ -56,7 +58,8 @@ const MINI_APPS: [IconName, string, boolean][] = [
   ["kamado", "Kamado", false], ["asado", "Asado grill", false], ["shawarma", "Shawarma spit", false], ["burner", "Side burner", false], ["hood", "Vent hood", false],
 ];
 
-export default async function Home() {
+async function HomeContent() {
+  await connection();
   const liveCities = await indexableCityStatuses();
   // Links go only to indexable sections (src/lib/link-gate.ts); the rest are plain, unlinked content.
   const gate = await getLinkGate();
@@ -365,5 +368,13 @@ export default async function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContent />
+    </Suspense>
   );
 }

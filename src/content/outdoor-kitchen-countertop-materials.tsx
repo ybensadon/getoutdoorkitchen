@@ -51,10 +51,6 @@ export function CountertopGuideBody() {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What is the best material for outdoor kitchen countertops?</h2>
       <p className="big">There is no single winner. The best outdoor kitchen countertop is the one built and rated for your climate&apos;s hardest season. In freezing climates, pick a surface with low water absorption and freeze-thaw test data, such as porcelain. In hot, sunny places, pick one whose maker states it is UV-stable outdoors. Near salt water, check the grade of any stainless steel. Skip indoor quartz: Cambria&apos;s warranty, for one, excludes outdoor installs.</p>
-      <div className="callout herb">
-        <Icon name="info" />
-        <span><b>How this guide was made:</b> it was written with AI assistance from the public sources linked at the end. Every factual claim points to one, and the guide contains no prices, ratings or reviews. Warranties and product lines change, so confirm with the maker before you buy.</span>
-      </div>
       <div className="rules">
         <div>
           <Icon name="sun" />

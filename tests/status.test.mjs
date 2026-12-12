@@ -77,20 +77,38 @@ test("word counts, cited facts and freshness (website checks only; license check
   assert.equal(isFresh({ evidenceCheckedAt: null }, now), false);
 });
 
-// In-memory stand-in for the Prisma calls refreshStatusesAndGates makes.
+// In-memory stand-in for the Prisma calls refreshStatusesAndGates makes (paged contractor reads, updateMany,
+// per-city link reads that carry the contractor, and updates that are counted).
 function fakeDb({ contractors, cities }) {
-  return {
-    contractors, cities,
+  const db = {
+    contractors, cities, pages: 0, linkUpdates: 0, held: 0,
     contractor: {
-      findMany: async () => contractors,
+      findMany: async ({ where, orderBy, take } = {}) => {
+        db.pages++;
+        const sorted = [...contractors].sort((x, y) => (x.id < y.id ? -1 : 1));
+        const rows = sorted.filter((c) => !where?.id?.gt || c.id > where.id.gt).slice(0, take ?? sorted.length);
+        db.held = Math.max(db.held, rows.length);
+        return rows;
+      },
       update: async ({ where, data }) => Object.assign(contractors.find((c) => c.id === where.id), data),
+      updateMany: async ({ where, data }) => {
+        for (const c of contractors) if (where.id.in.includes(c.id)) Object.assign(c, data);
+      },
     },
     city: {
       findMany: async () => cities,
       update: async ({ where, data }) => Object.assign(cities.find((c) => c.id === where.id), data),
     },
-    contractorCity: { update: async () => ({}) },
+    contractorCity: {
+      findMany: async ({ where }) => contractors.flatMap((c) => c.cities.filter((l) => l.cityId === where.cityId).map((l) => ({ contractorId: c.id, distanceKm: l.distanceKm, rank: l.rank ?? null, score: l.score ?? null, scoreInputs: l.scoreInputs ?? null, contractor: c, link: l }))),
+      update: async ({ where, data }) => {
+        db.linkUpdates++;
+        const l = contractors.find((c) => c.id === where.contractorId_cityId.contractorId).cities.find((x) => x.cityId === where.contractorId_cityId.cityId);
+        Object.assign(l, data);
+      },
+    },
   };
+  return db;
 }
 const link = (cityId) => ({ cityId, distanceKm: 5 });
 const recent = new Date(Date.now() - 10 * 86_400_000);
@@ -126,4 +144,24 @@ test("refresh: 4 builders is noindex, 2 is not rendered, a hidden city is not re
   const stale = mk(6, { evidenceCheckedAt: new Date(Date.now() - 120 * 86_400_000) });
   assert.equal((await refreshStatusesAndGates(stale, () => {})).cities.noindex, 1);
   assert.match(stale.cities[0].gateReasons.join(), /older than 90 days/);
+});
+
+test("refresh reads contractors in pages (never the whole directory at once) and gives the same result", async () => {
+  const contractors = Array.from({ length: 1203 }, (_, i) => builder("b" + String(i).padStart(5, "0"), i % 3 ? {} : { evidenceJson: [] }));
+  const db = fakeDb({ contractors, cities: [{ id: "c1", hiddenAt: null }] });
+  const out = await refreshStatusesAndGates(db, () => {});
+  assert.ok(db.pages >= 3, "paged: " + db.pages);
+  assert.ok(db.held <= 500, "page size " + db.held);
+  assert.equal(out.contractors, 1203);
+  assert.equal(out.verified, contractors.filter((c) => c.status === "verified").length);
+  assert.equal(out.verified, 802);
+  assert.equal(out.cities.index, 1);
+});
+
+test("refresh only writes the ranks that changed, so a second run does no per-link updates", async () => {
+  const db = fakeDb({ contractors: [1, 2, 3, 4, 5].map((n) => builder("b" + n)), cities: [{ id: "c1", hiddenAt: null }] });
+  await refreshStatusesAndGates(db, () => {});
+  assert.equal(db.linkUpdates, 5);
+  await refreshStatusesAndGates(db, () => {});
+  assert.equal(db.linkUpdates, 5, "nothing changed, nothing rewritten");
 });

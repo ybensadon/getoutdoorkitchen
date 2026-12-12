@@ -56,7 +56,7 @@ export async function startRun(prisma, job) {
 }
 
 /**
- * Progress to resume from: the most recent earlier run of this job, if it failed (or was marked failed)
+ * Progress to resume from: the most recent earlier run of this job, if it failed (or was marked failed, or stopped at its per-run limit with work left)
  * within maxAgeDays and recorded progress for the same key (e.g. the same Overture release).
  * Returns the progress object, or null to start fresh. Set INGEST_FRESH=1 to ignore earlier runs.
  */
@@ -66,8 +66,12 @@ export async function resumableProgress(prisma, job, currentRunId, key, maxAgeDa
     where: { job, id: { not: currentRunId }, startedAt: { gt: new Date(Date.now() - maxAgeDays * 86_400_000) } },
     orderBy: { startedAt: "desc" },
   });
-  if (!prev || prev.status !== "failed") return null;
+  if (!prev) return null;
   const p = prev.counts && typeof prev.counts === "object" ? prev.counts.progress : null;
+  // A failed run is resumed; so is a run that ended cleanly at its per-run site limit with sites still waiting
+  // (crawlRemaining > 0), so the next run goes straight on with the crawl. Any other finished run starts over.
+  const unfinished = prev.status === "failed" || (p && p.crawlRemaining > 0);
+  if (!unfinished) return null;
   return p && p.key === key ? p : null;
 }
 

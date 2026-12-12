@@ -17,7 +17,8 @@
 // resumes from them (same Overture release, within 7 days; INGEST_FRESH=1 starts over). Any earlier run
 // still "running" is marked failed on start.
 // Idempotent: re-running updates the same rows. Env: DATABASE_URL (required), INGEST_CITIES
-// (comma-separated slugs), INGEST_MAX_SITES (default 8000), INGEST_CONCURRENCY (default 8), INGEST_RECHECK_DAYS (default 60),
+// (comma-separated slugs), INGEST_MAX_SITES (default 4000 per run; alias MAX_SITES), INGEST_BATCH_SIZE (250), INGEST_REFRESH_EVERY (1000), INGEST_MAX_MINUTES (0),
+// INGEST_REFRESH_ONLY=1 (skip discovery and crawl; just refresh statuses), INGEST_CONCURRENCY (default 10), INGEST_RECHECK_DAYS (default 60),
 // OVERTURE_RELEASE (default: latest), INGEST_SKIP_CRAWL=1, INGEST_FRESH=1,
 // DUCKDB_MEMORY_LIMIT (default 160MB, child process only).
 import fs from "node:fs";
@@ -27,15 +28,22 @@ import vm from "node:vm";
 import { requireDatabase, startRun, cityFilter, resumableProgress } from "../lib/db.mjs";
 import { latestRelease, filesForCity, crawlPriority } from "../lib/overture.mjs";
 import { dedupe, mergeGroup } from "../lib/normalize.mjs";
-import { politeFetch, mapLimit } from "../lib/http.mjs";
+import { politeFetch, mapLimit, resetHttpCaches } from "../lib/http.mjs";
+import { crawlInBatches, heapNearLimit } from "../lib/crawl-batches.mjs";
 import { evaluatePage, pickLinks, extractLicenseNumbers } from "../lib/evidence.mjs";
 import { refreshStatusesAndGates } from "../lib/status.mjs";
 import { seedAppliances } from "../seed-appliances.mjs";
 
 const JOB = "contractors";
-const MAX_SITES = Number(process.env.INGEST_MAX_SITES || 8000);
+// Per-run limits, sized so one run stays well under the 160 MB heap and ends cleanly (then the next monthly or
+// manual run continues with the sites not yet checked). A run also stops early, still refreshing statuses, if
+// the heap gets within 20% of its cap or INGEST_MAX_MINUTES (default 0 = no limit) has passed.
+const MAX_SITES = Number(process.env.INGEST_MAX_SITES || process.env.MAX_SITES || 4000);
+const BATCH_SIZE = Math.max(1, Number(process.env.INGEST_BATCH_SIZE || 250));
+const REFRESH_EVERY = Number(process.env.INGEST_REFRESH_EVERY || 1000); // sites between incremental status refreshes (0 = only at the end)
+const MAX_MINUTES = Number(process.env.INGEST_MAX_MINUTES || 0);
 const RECHECK_DAYS = Number(process.env.INGEST_RECHECK_DAYS || 60);
-const CONCURRENCY = Number(process.env.INGEST_CONCURRENCY || 8);
+const CONCURRENCY = Number(process.env.INGEST_CONCURRENCY || 10);
 
 // Release garbage between cities: V8 would otherwise let dozens of MB of dead objects pile up before collecting.
 let collect = () => {};
@@ -213,6 +221,11 @@ async function main() {
     } catch (e) {
       run.error("seed appliances", e);
     }
+    if (process.env.INGEST_REFRESH_ONLY === "1") {
+      const summary = await refreshStatusesAndGates(prisma);
+      await run.finish("ok", { refreshOnly: true, verified: summary.verified });
+      return;
+    }
     const allCities = await upsertCities(prisma);
     const only = cityFilter();
     const cities = only ? allCities.filter((c) => only.has(c.slug)) : allCities;
@@ -277,17 +290,52 @@ async function main() {
       });
       // Never-checked sites first, then the likeliest outdoor-kitchen builders, then the oldest checks.
       due.sort((a, b) => Number(!!a.evidenceCheckedAt) - Number(!!b.evidenceCheckedAt) || crawlPriority(b) - crawlPriority(a) || (a.evidenceCheckedAt ?? 0) - (b.evidenceCheckedAt ?? 0));
+      const dueTotal = due.length;
       due.splice(MAX_SITES);
-      console.log("[ingest:" + JOB + "] crawling " + due.length + " contractor sites");
-      await mapLimit(due, CONCURRENCY, async (c) => {
-        const r = await crawlSite(c);
-        if (r.error) run.error("site " + c.domain, r.error);
-        run.inc("sites_" + r.websiteStatus);
-        await prisma.contractor.update({
-          where: { id: c.id },
-          data: { websiteStatus: r.websiteStatus, evidenceJson: r.evidence, siteLicenseNumbers: r.licenseNumbers, evidenceCheckedAt: new Date() },
-        });
+      console.log("[ingest:" + JOB + "] crawling " + due.length + " contractor sites in batches of " + BATCH_SIZE + " (limit " + MAX_SITES + " per run)");
+      const startedAt = Date.now();
+      let sinceRefresh = 0;
+      let lastChecked = 0;
+      const crawl = await crawlInBatches(due, {
+        batchSize: BATCH_SIZE,
+        concurrency: CONCURRENCY,
+        mapLimit,
+        crawlOne: crawlSite,
+        // Each site is written as soon as it is checked; nothing about it is kept afterwards.
+        saveOne: async (c, r) => {
+          if (r.error) run.error("site " + c.domain, r.error);
+          run.inc("sites_" + r.websiteStatus);
+          await prisma.contractor.update({
+            where: { id: c.id },
+            data: { websiteStatus: r.websiteStatus, evidenceJson: r.evidence, siteLicenseNumbers: r.licenseNumbers, evidenceCheckedAt: new Date() },
+          });
+        },
+        resetCaches: resetHttpCaches,
+        collect,
+        shouldStop: () => (heapNearLimit() ? "heap near its cap" : MAX_MINUTES && Date.now() - startedAt > MAX_MINUTES * 60_000 ? "time limit" : false),
+        onBatch: async ({ checked, total }) => {
+          sinceRefresh += checked - lastChecked;
+          lastChecked = checked;
+          run.progress.sitesChecked = checked;
+          await run.checkpoint();
+          console.log("[ingest:" + JOB + "] crawled " + checked + "/" + total + ", rss " + rssMb() + " MB");
+          // Incremental publishing: builders found so far go live without waiting for the crawl to end.
+          if (REFRESH_EVERY > 0 && sinceRefresh >= REFRESH_EVERY && checked < total) {
+            sinceRefresh = 0;
+            await refreshStatusesAndGates(prisma);
+            collect();
+          }
+        },
       });
+      run.inc("sites_checked_this_run", crawl.checked);
+      // Sites still waiting after this run. While it is above zero the next run (within 7 days) skips city
+      // discovery and goes straight on with the crawl (see resumableProgress).
+      run.progress.crawlRemaining = dueTotal - crawl.checked;
+      console.log("[ingest:" + JOB + "] " + run.progress.crawlRemaining + " due sites left for the next run");
+      if (crawl.stoppedEarly) {
+        console.log("[ingest:" + JOB + "] crawl stopped early (" + crawl.stoppedEarly + ") after " + crawl.checked + " sites; the next run continues");
+        run.progress.crawlStoppedEarly = crawl.stoppedEarly;
+      }
     }
 
     console.log("[ingest:" + JOB + "] crawl done, rss " + rssMb() + " MB");
@@ -296,6 +344,12 @@ async function main() {
     await run.finish(run.errors.length ? "ok_with_errors" : "ok", { release, verified: summary.verified, perCity: run.progress.perCity || {} });
   } catch (e) {
     run.error("fatal", e);
+    // Builders found before the failure still get published.
+    try {
+      await refreshStatusesAndGates(prisma);
+    } catch (e2) {
+      run.error("status refresh after failure", e2);
+    }
     await run.finish("failed");
     process.exitCode = 1;
   } finally {

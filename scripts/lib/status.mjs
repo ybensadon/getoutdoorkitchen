@@ -90,35 +90,60 @@ export function gate(s) {
 // ---------------------------------------------------------------------------------------------
 // DB pass
 
-/** Recompute contractor statuses, per-city ranks and each city's gate. Idempotent. */
+const PAGE = 500;
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
+/**
+ * Recompute contractor statuses, per-city ranks and each city's gate. Idempotent, and safe to run on its
+ * own at any time (INGEST_REFRESH_ONLY=1, or scripts/ingest/refresh-statuses.mjs).
+ * Memory: contractors are read in pages of 500 and only changed rows are written; ranks are computed one
+ * city at a time. Nothing about the whole directory is held at once (the first version loaded every
+ * contractor with its evidence JSON, which does not fit a 160 MB heap at 30,000+ rows).
+ */
 export async function refreshStatusesAndGates(prisma, log = console.log) {
   const now = new Date();
-  // Only the fields the rules read, so a big directory stays small in memory.
-  const contractors = await prisma.contractor.findMany({
-    select: {
-      id: true, status: true, operatingStatus: true, evidenceJson: true, evidenceCheckedAt: true, licenseStatus: true, licenseIssuedAt: true,
-      cities: { select: { cityId: true, distanceKm: true } },
-    },
-  });
   let verified = 0;
-  for (const c of contractors) {
-    const v = verification(c);
-    if (v.status === "verified") verified++;
-    if (v.status !== c.status) await prisma.contractor.update({ where: { id: c.id }, data: { status: v.status } });
-    c.status = v.status;
+  let total = 0;
+
+  // Pass 1: statuses, one page at a time.
+  for (let after = null; ; ) {
+    const page = await prisma.contractor.findMany({
+      where: after ? { id: { gt: after } } : {},
+      orderBy: { id: "asc" },
+      take: PAGE,
+      select: { id: true, status: true, operatingStatus: true, evidenceJson: true, licenseStatus: true },
+    });
+    if (!page.length) break;
+    const toVerified = [];
+    const toCandidate = [];
+    for (const c of page) {
+      const v = verification(c);
+      total++;
+      if (v.status === "verified") verified++;
+      if (v.status !== c.status) (v.status === "verified" ? toVerified : toCandidate).push(c.id);
+    }
+    if (toVerified.length) await prisma.contractor.updateMany({ where: { id: { in: toVerified } }, data: { status: "verified" } });
+    if (toCandidate.length) await prisma.contractor.updateMany({ where: { id: { in: toCandidate } }, data: { status: "candidate" } });
+    after = page[page.length - 1].id;
+    if (page.length < PAGE) break;
   }
 
-  const linksByCity = new Map();
-  for (const c of contractors) for (const l of c.cities) (linksByCity.get(l.cityId) || linksByCity.set(l.cityId, []).get(l.cityId)).push({ c, l });
-
+  // Pass 2: ranks and the gate, one city at a time.
   const cities = await prisma.city.findMany({ select: { id: true, hiddenAt: true } });
   const summary = { index: 0, noindex: 0, not_rendered: 0 };
   for (const city of cities) {
-    const links = linksByCity.get(city.id) || [];
+    const links = await prisma.contractorCity.findMany({
+      where: { cityId: city.id },
+      select: {
+        contractorId: true, distanceKm: true, rank: true, score: true, scoreInputs: true,
+        contractor: { select: { id: true, status: true, operatingStatus: true, evidenceJson: true, evidenceCheckedAt: true, licenseStatus: true, licenseIssuedAt: true } },
+      },
+    });
     const ranked = links
-      .map(({ c, l }) => ({ c, l, ...scoreFor(c, l.distanceKm, now) }))
+      .map((l) => ({ c: { ...l.contractor, status: verification(l.contractor).status }, l, ...scoreFor(l.contractor, l.distanceKm, now) }))
       .sort((a, b) => Number(b.c.status === "verified") - Number(a.c.status === "verified") || b.score - a.score);
     for (const [rank, r] of ranked.entries()) {
+      if (r.l.rank === rank + 1 && r.l.score === r.score && same(r.l.scoreInputs, r.inputs)) continue;
       await prisma.contractorCity.update({
         where: { contractorId_cityId: { contractorId: r.c.id, cityId: city.id } },
         data: { rank: rank + 1, score: r.score, scoreInputs: r.inputs },
@@ -134,6 +159,6 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
     summary[g.disposition]++;
     await prisma.city.update({ where: { id: city.id }, data: { gateReasons: g.reasons, gateCheckedAt: now } });
   }
-  log("[status] contractors verified: " + verified + "/" + contractors.length + "; cities index/noindex/404: " + summary.index + "/" + summary.noindex + "/" + summary.not_rendered);
-  return { verified, contractors: contractors.length, cities: summary };
+  log("[status] contractors verified: " + verified + "/" + total + "; cities index/noindex/404: " + summary.index + "/" + summary.noindex + "/" + summary.not_rendered);
+  return { verified, contractors: total, cities: summary };
 }

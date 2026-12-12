@@ -18,6 +18,8 @@
 // still "running" is marked failed on start.
 // Idempotent: re-running updates the same rows. Env: DATABASE_URL (required), INGEST_CITIES
 // (comma-separated slugs), INGEST_MAX_SITES (default 4000 per run; alias MAX_SITES), INGEST_BATCH_SIZE (250), INGEST_REFRESH_EVERY (1000), INGEST_MAX_MINUTES (0),
+// INGEST_PLAN_ONLY=1 (print, per tier and city, how many sites a crawl would check; read-only), INGEST_MIN_TIER (medium; high|medium|low|all),
+// CITY_TARGET_BUILDERS (12), INGEST_DEAD_RECHECK_DAYS (90), INGEST_DISCOVERY_DAYS (30; cities discovered within it are not rediscovered),
 // INGEST_REFRESH_ONLY=1 (skip discovery and crawl; just refresh statuses), INGEST_CONCURRENCY (default 10), INGEST_RECHECK_DAYS (default 60),
 // OVERTURE_RELEASE (default: latest), INGEST_SKIP_CRAWL=1, INGEST_FRESH=1,
 // DUCKDB_MEMORY_LIMIT (default 160MB, child process only).
@@ -25,7 +27,8 @@ import fs from "node:fs";
 import { execFile } from "node:child_process";
 import v8 from "node:v8";
 import vm from "node:vm";
-import { requireDatabase, startRun, cityFilter, resumableProgress } from "../lib/db.mjs";
+import { requireDatabase, startRun, cityFilter, resumableProgress, recentlyDiscoveredCityIds } from "../lib/db.mjs";
+import { buildCrawlList, CityTargets, estimatePlan, minTierFromEnv, cityTargetFromEnv, DEAD_END_STATUSES, scoreContractor, TIER_ORDER } from "../lib/crawl-plan.mjs";
 import { latestRelease, filesForCity, crawlPriority } from "../lib/overture.mjs";
 import { dedupe, mergeGroup } from "../lib/normalize.mjs";
 import { politeFetch, mapLimit, resetHttpCaches } from "../lib/http.mjs";
@@ -43,6 +46,12 @@ const BATCH_SIZE = Math.max(1, Number(process.env.INGEST_BATCH_SIZE || 250));
 const REFRESH_EVERY = Number(process.env.INGEST_REFRESH_EVERY || 1000); // sites between incremental status refreshes (0 = only at the end)
 const MAX_MINUTES = Number(process.env.INGEST_MAX_MINUTES || 0);
 const RECHECK_DAYS = Number(process.env.INGEST_RECHECK_DAYS || 60);
+// A site that was unreachable, blocked by robots.txt or not HTML is not retried until this many days have passed.
+const DEAD_RECHECK_DAYS = Number(process.env.INGEST_DEAD_RECHECK_DAYS || 90);
+// Smart crawl (see scripts/lib/crawl-plan.mjs): tiers crawled, and builders a city needs before we stop checking it.
+const MIN_TIER = minTierFromEnv();
+const CITY_TARGET = cityTargetFromEnv();
+const PLAN_ONLY = process.env.INGEST_PLAN_ONLY === "1";
 const CONCURRENCY = Number(process.env.INGEST_CONCURRENCY || 10);
 
 // Release garbage between cities: V8 would otherwise let dozens of MB of dead objects pile up before collecting.
@@ -212,8 +221,89 @@ async function saveCity(prisma, run, city, found, release) {
   return seen;
 }
 
+/** Contractors whose website check is due: never checked, stale, or a dead end past its longer window. */
+async function loadDue(prisma, cityIds) {
+  const cutoff = new Date(Date.now() - RECHECK_DAYS * 86_400_000);
+  const deadCutoff = new Date(Date.now() - DEAD_RECHECK_DAYS * 86_400_000);
+  return prisma.contractor.findMany({
+    where: {
+      status: { not: "hidden" },
+      website: { not: null },
+      cities: { some: { cityId: { in: cityIds } } },
+      OR: [
+        { evidenceCheckedAt: null },
+        { websiteStatus: { in: DEAD_END_STATUSES }, evidenceCheckedAt: { lt: deadCutoff } },
+        { websiteStatus: { notIn: DEAD_END_STATUSES }, evidenceCheckedAt: { lt: cutoff } },
+        { websiteStatus: null, evidenceCheckedAt: { lt: cutoff } },
+      ],
+    },
+    // Only what the crawl needs (not the stored evidence JSON of every contractor).
+    select: { id: true, name: true, categories: true, website: true, domain: true, region: true, evidenceCheckedAt: true, cities: { select: { cityId: true } } },
+  });
+}
+
+/** Qualifying builders per city today: open, not hidden, own-site evidence checked inside the freshness window. */
+async function currentCityCounts(prisma, cityIds) {
+  const since = new Date(Date.now() - 90 * 86_400_000);
+  const counts = {};
+  for (const id of cityIds) {
+    counts[id] = await prisma.contractorCity.count({
+      where: { cityId: id, contractor: { websiteStatus: "ok", status: { not: "hidden" }, evidenceCheckedAt: { gte: since } } },
+    });
+  }
+  return counts;
+}
+
+/** Share of already-checked sites per tier that showed evidence (feeds the estimate; falls back to defaults). */
+async function yieldByTier(prisma) {
+  const rows = await prisma.contractor.findMany({ where: { evidenceCheckedAt: { not: null } }, select: { name: true, categories: true, websiteStatus: true } });
+  const t = {};
+  for (const r of rows) {
+    const k = scoreContractor(r).tier;
+    (t[k] ||= { n: 0, ok: 0 }).n++;
+    if (r.websiteStatus === "ok") t[k].ok++;
+  }
+  const out = { high: 0.25, medium: 0.1, low: 0.03, skip: 0.01 };
+  for (const [k, v] of Object.entries(t)) if (v.n >= 30) out[k] = v.ok / v.n;
+  return { yields: out, sample: t };
+}
+
+/** INGEST_PLAN_ONLY=1: print what a crawl would check, per tier and per city. Read-only; no run row, no network. */
+async function planOnly(prisma) {
+  const only = cityFilter();
+  const all = await prisma.city.findMany({ orderBy: { slug: "asc" } });
+  const cities = only ? all.filter((c) => only.has(c.slug)) : all;
+  const due = await loadDue(prisma, cities.map((c) => c.id));
+  const { items, stats } = buildCrawlList(due, { minTier: MIN_TIER });
+  const start = await currentCityCounts(prisma, cities.map((c) => c.id));
+  const { yields, sample } = await yieldByTier(prisma);
+  const plan = estimatePlan(items, { target: CITY_TARGET, startCounts: start, yieldByTier: yields });
+  const log = (s) => console.log("[plan] " + s);
+  log("due contractors (never checked, stale, or dead end past " + DEAD_RECHECK_DAYS + " days): " + stats.input);
+  log("no website: " + stats.noWebsite + "; by tier: " + TIER_ORDER.map((t) => t + " " + stats.tier[t]).join(", "));
+  log("below min tier (" + MIN_TIER + "): " + stats.belowMinTier + "; shared-domain duplicates folded: " + stats.duplicateDomains + "; crawl list: " + items.length);
+  log("yield (share of checked sites with evidence) by tier: " + Object.entries(yields).map(([k, v]) => k + " " + Math.round(v * 100) + "% (n=" + (sample[k]?.n || 0) + ")").join(", "));
+  log("city target " + CITY_TARGET + " builders -> estimated sites to check: " + plan.toCheck + " (" + TIER_ORDER.slice(0, 3).map((t) => t + " " + plan.byTier[t]).join(", ") + ")");
+  for (const c of cities) {
+    const p = plan.byCity[c.id] || { eligible: 0, toCheck: 0, startCount: start[c.id] || 0, expectedEnd: start[c.id] || 0 };
+    log(c.slug.padEnd(22) + " builders now " + String(p.startCount).padStart(3) + "  eligible " + String(p.eligible).padStart(4) + "  to check " + String(p.toCheck).padStart(4) + "  expected builders " + p.expectedEnd);
+  }
+  return plan;
+}
+
 async function main() {
   const prisma = requireDatabase(JOB);
+  if (PLAN_ONLY) {
+    try {
+      await planOnly(prisma);
+    } catch (e) {
+      console.error("[plan] failed: " + (e?.message || e));
+      process.exitCode = 1;
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   const run = await startRun(prisma, JOB);
   try {
     try {
@@ -236,12 +326,23 @@ async function main() {
 
     // Resume after a crash: cities a failed run already wrote are skipped (same release only).
     const earlier = await resumableProgress(prisma, JOB, run.id, release);
-    const done = new Set(earlier?.doneCities || []);
+    // A city an earlier run "finished" with 0 candidates is looked at again (that is what a wrong city center looks like).
+    const done = new Set((earlier?.doneCities || []).filter((s) => (earlier?.perCity?.[s]?.candidates ?? 1) > 0));
     run.progress.key = release;
     run.progress.doneCities = [...done];
     if (done.size) {
       console.log("[ingest:" + JOB + "] resuming: " + done.size + " cities already done in the earlier run");
       run.inc("cities_resumed", done.size);
+    }
+    // Discovery is skipped for any city whose contractors were fetched in the last 30 days (judged from the data, not
+    // from how the last run ended), so crashed, canceled or failed runs never redo all cities. INGEST_FRESH=1 redoes them.
+    const recent = await recentlyDiscoveredCityIds(prisma, cities.map((c) => c.id));
+    const recentSlugs = cities.filter((c) => recent.has(c.id)).map((c) => c.slug);
+    for (const s of recentSlugs) done.add(s);
+    run.progress.doneCities = [...done];
+    if (recentSlugs.length) {
+      console.log("[ingest:" + JOB + "] " + recentSlugs.length + " cities already discovered in the last " + (process.env.INGEST_DISCOVERY_DAYS || 30) + " days; skipping their discovery");
+      run.inc("cities_discovery_skipped", recentSlugs.length);
     }
     const todo = cities.filter((c) => !done.has(c.slug));
 
@@ -277,60 +378,60 @@ async function main() {
 
     // Website evidence.
     if (process.env.INGEST_SKIP_CRAWL !== "1") {
-      const cutoff = new Date(Date.now() - RECHECK_DAYS * 86_400_000);
-      const due = await prisma.contractor.findMany({
-        where: {
-          status: { not: "hidden" },
-          website: { not: null },
-          cities: { some: { cityId: { in: cities.map((c) => c.id) } } },
-          OR: [{ evidenceCheckedAt: null }, { evidenceCheckedAt: { lt: cutoff } }],
-        },
-        // Only what the crawl needs (not the stored evidence JSON of every contractor).
-        select: { id: true, name: true, categories: true, website: true, domain: true, region: true, evidenceCheckedAt: true },
-      });
-      // Never-checked sites first, then the likeliest outdoor-kitchen builders, then the oldest checks.
-      due.sort((a, b) => Number(!!a.evidenceCheckedAt) - Number(!!b.evidenceCheckedAt) || crawlPriority(b) - crawlPriority(a) || (a.evidenceCheckedAt ?? 0) - (b.evidenceCheckedAt ?? 0));
-      const dueTotal = due.length;
-      due.splice(MAX_SITES);
-      console.log("[ingest:" + JOB + "] crawling " + due.length + " contractor sites in batches of " + BATCH_SIZE + " (limit " + MAX_SITES + " per run)");
+      const cityIds = cities.map((c) => c.id);
+      const due = await loadDue(prisma, cityIds);
+      // Score and tier every due site, drop the tiers we skip, fold shared domains into one fetch, and sort:
+      // never-checked first, then likeliest builders first (scripts/lib/crawl-plan.mjs).
+      const { items, stats } = buildCrawlList(due, { minTier: MIN_TIER });
+      const targets = new CityTargets(CITY_TARGET, await currentCityCounts(prisma, cityIds));
+      const dueTotal = items.length;
+      console.log("[ingest:" + JOB + "] " + stats.input + " due; no website " + stats.noWebsite + ", below " + MIN_TIER + " tier " + stats.belowMinTier + ", shared domains folded " + stats.duplicateDomains + " -> " + dueTotal + " to consider (city target " + CITY_TARGET + " builders)");
+      console.log("[ingest:" + JOB + "] crawling in batches of " + BATCH_SIZE + " (limit " + MAX_SITES + " per run)");
+      run.inc("sites_due", stats.input);
+      run.inc("sites_below_min_tier", stats.belowMinTier);
+      run.inc("sites_domain_duplicates", stats.duplicateDomains);
       const startedAt = Date.now();
       let sinceRefresh = 0;
       let lastChecked = 0;
-      const crawl = await crawlInBatches(due, {
+      const crawl = await crawlInBatches(items, {
         batchSize: BATCH_SIZE,
+        maxChecked: MAX_SITES,
         concurrency: CONCURRENCY,
         mapLimit,
         crawlOne: crawlSite,
-        // Each site is written as soon as it is checked; nothing about it is kept afterwards.
+        // A site is skipped once every city it serves already has CITY_TARGET qualifying builders.
+        skipItem: (c) => targets.allAtTarget(c.cityIds),
+        // Each site is written as soon as it is checked; nothing about it is kept afterwards. Rows that share the
+        // domain get the same result, and every city the site serves counts it.
         saveOne: async (c, r) => {
           if (r.error) run.error("site " + c.domain, r.error);
           run.inc("sites_" + r.websiteStatus);
-          await prisma.contractor.update({
-            where: { id: c.id },
-            data: { websiteStatus: r.websiteStatus, evidenceJson: r.evidence, siteLicenseNumbers: r.licenseNumbers, evidenceCheckedAt: new Date() },
-          });
+          const data = { websiteStatus: r.websiteStatus, evidenceJson: r.evidence, siteLicenseNumbers: r.licenseNumbers, evidenceCheckedAt: new Date() };
+          await prisma.contractor.updateMany({ where: { id: { in: [c.id, ...c.alsoIds] } }, data });
+          targets.record(c.cityIds, r.websiteStatus === "ok");
         },
         resetCaches: resetHttpCaches,
         collect,
         shouldStop: () => (heapNearLimit() ? "heap near its cap" : MAX_MINUTES && Date.now() - startedAt > MAX_MINUTES * 60_000 ? "time limit" : false),
-        onBatch: async ({ checked, total }) => {
+        onBatch: async ({ checked, total, skipped }) => {
           sinceRefresh += checked - lastChecked;
           lastChecked = checked;
           run.progress.sitesChecked = checked;
           await run.checkpoint();
-          console.log("[ingest:" + JOB + "] crawled " + checked + "/" + total + ", rss " + rssMb() + " MB");
+          console.log("[ingest:" + JOB + "] crawled " + checked + " (" + skipped + " skipped, cities at target), list " + total + ", rss " + rssMb() + " MB");
           // Incremental publishing: builders found so far go live without waiting for the crawl to end.
-          if (REFRESH_EVERY > 0 && sinceRefresh >= REFRESH_EVERY && checked < total) {
+          if (REFRESH_EVERY > 0 && sinceRefresh >= REFRESH_EVERY) {
             sinceRefresh = 0;
             await refreshStatusesAndGates(prisma);
             collect();
           }
         },
       });
+      run.inc("sites_skipped_city_at_target", crawl.skipped);
       run.inc("sites_checked_this_run", crawl.checked);
       // Sites still waiting after this run. While it is above zero the next run (within 7 days) skips city
       // discovery and goes straight on with the crawl (see resumableProgress).
-      run.progress.crawlRemaining = dueTotal - crawl.checked;
+      run.progress.crawlRemaining = crawl.remaining;
       console.log("[ingest:" + JOB + "] " + run.progress.crawlRemaining + " due sites left for the next run");
       if (crawl.stoppedEarly) {
         console.log("[ingest:" + JOB + "] crawl stopped early (" + crawl.stoppedEarly + ") after " + crawl.checked + " sites; the next run continues");

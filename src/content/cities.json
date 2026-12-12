@@ -15,7 +15,7 @@
     {"slug":"fort-worth-tx","name":"Fort Worth","state":"TX","lat":32.781954,"lng":-97.348573,"censusGeoid":"4827000"},
     {"slug":"columbus-oh","name":"Columbus","state":"OH","lat":39.983938,"lng":-82.984882,"censusGeoid":"3918000"},
     {"slug":"charlotte-nc","name":"Charlotte","state":"NC","lat":35.209045,"lng":-80.83099,"censusGeoid":"3712000"},
-    {"slug":"san-francisco-ca","name":"San Francisco","state":"CA","lat":37.727239,"lng":-123.032229,"censusGeoid":"0667000"},
+    {"slug":"san-francisco-ca","name":"San Francisco","state":"CA","lat":37.7749,"lng":-122.4194,"censusGeoid":"0667000"},
     {"slug":"indianapolis-in","name":"Indianapolis","state":"IN","lat":39.776664,"lng":-86.145935,"censusGeoid":"1836003"},
     {"slug":"seattle-wa","name":"Seattle","state":"WA","lat":47.619335,"lng":-122.351538,"censusGeoid":"5363000"},
     {"slug":"denver-co","name":"Denver","state":"CO","lat":39.76185,"lng":-104.881105,"censusGeoid":"0820000"},

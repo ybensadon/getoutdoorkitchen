@@ -64,7 +64,7 @@ test("per-site HTTP caches (robots.txt per origin, per-host timing) can be dropp
 test("the contractors job caps sites per run, crawls in batches, refreshes at the end and can refresh alone", () => {
   const src = fs.readFileSync(new URL("../scripts/ingest/contractors-job.mjs", import.meta.url), "utf8");
   assert.match(src, /INGEST_MAX_SITES \|\| process\.env\.MAX_SITES \|\| 4000/);
-  assert.match(src, /crawlInBatches\(due/);
+  assert.match(src, /crawlInBatches\(items/);
   assert.match(src, /INGEST_REFRESH_ONLY === "1"/);
   assert.match(src, /crawl done[\s\S]*refreshStatusesAndGates/);
   assert.match(src, /refreshStatusesAndGates\(prisma\);\s*\} catch \(e2\)/, "a failed run still publishes what it found");

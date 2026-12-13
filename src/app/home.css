@@ -40,6 +40,10 @@
 .range b{display:block;font:500 25px/1.2 var(--mono);margin-top:8px;letter-spacing:-.02em}
 .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--sage),var(--saffron) 50%,var(--clay));margin:18px 0 6px;position:relative}
 .bar i{position:absolute;left:44%;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--night)}
+.mini .range{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini .mini-note{margin-top:10px}
+.mini .mini-link{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-weight:650;color:var(--clay-d);white-space:nowrap}
+.mini .mini-link svg{width:16px;height:16px}
 .idea .ph{aspect-ratio:3/4;border-radius:18px}
 .idea h4{font:400 22px/1.15 var(--serif);margin-top:14px}
 .idea .tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}

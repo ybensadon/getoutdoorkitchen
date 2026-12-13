@@ -69,6 +69,7 @@
 @media (max-width:760px){
  .pg-calc .top .l,.top .r{grid-column:1}.top .r{justify-self:start}
  .pg-calc .main .g12{display:flex;flex-direction:column}.steps,.result{grid-column:1;width:100%}.result{position:static}
+ #result{scroll-margin-top:133px} /* 121px sticky header + 12px gap */
  .pg-calc .step{padding:20px}.sh h2{font-size:24px}.sh small{display:none}
  .o5{grid-template-columns:repeat(2,1fr)}.o5 .lay:last-child{grid-column:1/-1}
  .o3,.o4{grid-template-columns:repeat(2,1fr)}.o3.keep3{grid-template-columns:repeat(3,1fr);gap:8px}.keep3 .opt{padding:12px 10px}

@@ -15,6 +15,9 @@ import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
 import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { indexableCityStatuses } from "@/lib/contractors";
+import { CATALOG, UTILITY_IDS, loadPrices } from "@/lib/calculator";
+import { toPriceTable } from "@/lib/price-data";
+import { estimate, usd } from "@/lib/estimate";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 import "./home.css";
@@ -54,6 +57,17 @@ const MINI_APPS: [IconName, string, boolean][] = [
 async function HomeContent() {
   await connection();
   const liveCities = await indexableCityStatuses();
+  // Calculator preview card: the calculator's default plan (L-shape, 14 ft, porcelain), priced with the same
+  // price data (PriceSnapshot table, else src/content/prices.json) and the same estimate() math as /cost-calculator.
+  const { prices } = await loadPrices();
+  const priceTable = toPriceTable(prices);
+  const example = { ...CATALOG.defaults, city: "" };
+  const exampleTotal = estimate(priceTable, example, UTILITY_IDS).total;
+  const exampleHref =
+    "/cost-calculator?" +
+    new URLSearchParams({ layout: example.layout, ft: String(example.ft), cover: example.cover, top: example.top, base: example.base, dist: example.dist, fuel: example.fuel, items: example.items.join(",") })
+      .toString()
+      .replace(/%2C/g, ",");
   // Links go only to indexable sections (src/lib/link-gate.ts); the rest are plain, unlinked content.
   const gate = await getLinkGate();
   const pillarCards = PILLAR_CARDS.filter((c) => isLinkable(gate, c.href));
@@ -195,12 +209,12 @@ async function HomeContent() {
             <p className="eyebrow light">Cost calculator</p>
             <h2 className="h2" style={{ marginTop: 14 }}>What would <i>your outdoor kitchen</i> cost?</h2>
             <p className="lede" style={{ color: "#CFC6B8", marginTop: 16 }}>
-              Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low, likely and high range, split into structure, counters, appliances, utilities, labor and permits.
+              Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low and high planning range, split into structure, counters, appliances, utilities, labor and permits.
             </p>
             <ul>
-              <li><Icon name="check" />Planned: appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
-              <li><Icon name="check" />Planned: gas, electric and plumbing priced separately</li>
-              <li><Icon name="check" />Each range will show where its numbers come from</li>
+              <li><Icon name="check" />Appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
+              <li><Icon name="check" />Gas, power and water picked separately, each as its own utility item</li>
+              <li><Icon name="check" />A sources section on the calculator shows where the prices come from</li>
             </ul>
             {gate.calculator && <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>}
           </div>
@@ -208,7 +222,7 @@ async function HomeContent() {
             <div className="mini">
               <div className="top">
                 <b style={{ font: "650 15px/1 var(--sans)" }}>L-shape · 14 ft · porcelain</b>
-                <span className="tag ex">Placeholder</span>
+                {exampleTotal && <span className="tag">Example plan</span>}
               </div>
               <div className="apps">
                 {MINI_APPS.map(([ic, label, on]) => (
@@ -218,21 +232,30 @@ async function HomeContent() {
                   </div>
                 ))}
               </div>
-              <div className="range">
-                <div><small>Low</small><b>$ —</b></div>
-                <div className="mid"><small>Likely</small><b>$ —</b></div>
-                <div><small>High</small><b>$ —</b></div>
-              </div>
-              <div className="bar"><i /></div>
-              <p className="small muted" style={{ marginTop: 10 }}>
-                Placeholder. Dollar ranges will appear here only once each line has a dated, cited source.
-              </p>
+              {exampleTotal ? (
+                <>
+                  <div className="range">
+                    <div><small>Low</small><b>{usd(exampleTotal.low)}</b></div>
+                    <div className="mid"><small>High</small><b>{usd(exampleTotal.high)}</b></div>
+                  </div>
+                  <div className="bar"><i /></div>
+                  <p className="small muted mini-note">
+                    A planning range, not a quote, for the priced parts of this example plan. Prices checked {priceTable.checked}.{" "}
+                    <Link className="mini-link" href={exampleHref}>Price your own kitchen <Arrow /></Link>
+                  </p>
+                </>
+              ) : (
+                <p className="small muted mini-note">
+                  Pick a layout, size, countertop and appliances in the calculator.{" "}
+                  <Link className="mini-link" href="/cost-calculator">Open the calculator <Arrow /></Link>
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sec cities" style={{ paddingTop: 0 }}>
+      <section className="sec cities">
         <div className="wrap g g12">
           <div className="l">
             <p className="eyebrow">Local builders</p>

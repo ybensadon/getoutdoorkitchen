@@ -239,7 +239,7 @@ test("hub and home HTML is the same for everyone; the per-visitor part is GET /a
   assert.match(read("src/components/NearYou.tsx"), /aria-live="polite"/);
   // The IP is never logged.
   assert.doesNotMatch(read("src/lib/geo.server.ts"), /console\.(log|error|warn)\([^)]*\bip\b/);
-  assert.match(read("src/components/Footer.tsx"), /IP geolocation by <a href="https:\/\/db-ip\.com"/);
+  assert.match(read("src/components/Footer.tsx"), /Location data by <a href="https:\/\/db-ip\.com"/);
   // Full city list: native <details>, collapsed by default, real links grouped by state; live cities only.
   const dir = read("src/components/CityDirectory.tsx");
   assert.match(dir, /<details id="all-cities"/);

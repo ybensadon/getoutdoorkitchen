@@ -88,13 +88,13 @@ export async function Footer() {
           <div className="l">
             <p style={{ margin: 0 }}>{AI_NOTE_SHORT}</p>
             <p style={{ margin: "8px 0 0" }}>
-              We never sell or pass on your contact details. You contact builders directly. Cost ranges appear only once they have dated, cited sources.
+              We never sell or pass on your contact details. You contact builders directly. Cost ranges are planning ranges, not quotes, built from dated, cited prices.
             </p>
           </div>
           <div className="r">
             Photos by the photographers credited on each image, via <a href={unsplashUrl} rel="noopener">Unsplash</a>. <Link href="/photo-credits">All photo credits</Link>
             <br />
-            IP geolocation by <a href="https://db-ip.com" rel="noopener">DB-IP</a>
+            Location data by <a href="https://db-ip.com" rel="noopener">DB-IP</a>
           </div>
         </div>
       </div>

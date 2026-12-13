@@ -19,6 +19,9 @@ services:
     region: oregon
     branch: main
     healthCheckPath: /api/health
+    # npm run build first downloads the DB-IP City Lite file (scripts/fetch-dbip.mjs, free, no key) for the
+    # "builders near you" block; a failed download never fails the build. The server refreshes the file itself if a
+    # deploy hasn't happened for 40 days.
     buildCommand: npm ci && npm run build
     # Migrations, then the idempotent appliance seed (so the calculator catalog needs no manual step). A seed
     # failure is logged but never blocks a deploy.
@@ -48,18 +51,26 @@ services:
   # Sized for the 512 MB starter plan (peak about 400 MB): DuckDB runs in a child process, one city at a
   # time, on just the Overture file(s) that overlap the city; each city is saved as it finishes, so a
   # killed run resumes where it stopped.
+  #
+  # City queue: visitors whose city has no list (no city of ours within about 25 miles) are queued by the web app
+  # (table CityRequest; city, state and the city's own center only). With INGEST_QUEUE_ONLY=auto this same cron
+  # runs weekly: the full monthly run on the 1st, and on the 8th, 15th, 22nd and 29th a queue-only run that adds up
+  # to INGEST_QUEUE_CITIES (5) queued cities (Overture + the same smart crawl; licenses come from the monthly
+  # licenses job) and exits in under a second when the queue is empty. INGEST_QUEUE_ONLY=1 forces queue mode.
   - type: cron
     name: gok-ingest-contractors
     runtime: node
     plan: starter
     region: oregon
     branch: main
-    schedule: "0 9 1 * *" # 1st of the month, 09:00 UTC
+    schedule: "0 9 1,8,15,22,29 * *" # weekly-ish 09:00 UTC: full run on the 1st, city queue on the other days
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/contractors.mjs
     envVars:
       - key: NODE_VERSION
         value: "22"
+      - key: INGEST_QUEUE_ONLY
+        value: auto
       - key: DATABASE_URL
         fromDatabase:
           name: getoutdoorkitchen-db

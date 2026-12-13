@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { NearYou } from "@/components/NearYou";
+import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
@@ -12,7 +14,6 @@ import { isLinkable } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
 import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
-import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
@@ -31,11 +32,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PILLAR_CARDS: { href: string; k: PhotoKey; alt: string; icon: IconName; num: string; title: string; body: string; cta: string }[] = [
-  { href: "/ideas", k: "ok_pool", alt: "Modern outdoor kitchen beside a pool", icon: "idea", num: "01", title: "Design ideas", body: "Real kitchens by style, budget, size and climate.", cta: "Get inspired" },
-  { href: "/cost-calculator", k: "ok_island", alt: "Outdoor kitchen island with bar stools", icon: "calc", num: "02", title: "Cost calculator", body: "Layout, materials and appliances to a low–high range.", cta: "Estimate" },
-  { href: "/guides", k: "ok_pergola", alt: "Outdoor grill counter under a wooden pergola", icon: "book", num: "03", title: "How-to guides", body: "Layout, utilities, materials and permits, plainly explained.", cta: "Learn" },
-  { href: "/contractors", k: "ok_steel", alt: "Stainless outdoor grill with built-in cabinets", icon: "pin", num: "04", title: "Local builders", body: "Recommended outdoor kitchen pros, city by city.", cta: "Find builders" },
-  { href: "/recipes", k: "pizza_oven", alt: "Pizza baking in a wood-fired oven", icon: "recipe", num: "05", title: "Fire recipes", body: "Wood oven, smoker, asado, shawarma and more.", cta: "Start cooking" },
+  { href: "/cost-calculator", k: "ok_island", alt: "Outdoor kitchen island with bar stools", icon: "calc", num: "01", title: "Cost calculator", body: "Layout, materials and appliances to a low–high range.", cta: "Estimate" },
+  { href: "/guides", k: "ok_pergola", alt: "Outdoor grill counter under a wooden pergola", icon: "book", num: "02", title: "How-to guides", body: "Layout, utilities, materials and permits, plainly explained.", cta: "Learn" },
+  { href: "/contractors", k: "ok_steel", alt: "Stainless outdoor grill with built-in cabinets", icon: "pin", num: "03", title: "Local builders", body: "Recommended outdoor kitchen pros, city by city.", cta: "Find builders" },
+  { href: "/recipes", k: "pizza_oven", alt: "Pizza baking in a wood-fired oven", icon: "recipe", num: "04", title: "Fire recipes", body: "Wood oven, smoker, asado, shawarma and more.", cta: "Start cooking" },
 ];
 
 // One real recipe per method, read from src/content/recipes.json (title, temperature/time card, photo).
@@ -44,13 +44,6 @@ const FEATURED_RECIPES: { slug: string; alt: string }[] = [
   { slug: "salt-and-pepper-brisket", alt: "Sliced smoked brisket on butcher paper" },
   { slug: "tira-de-asado-chimichurri", alt: "An open wood fire burning down to embers" },
   { slug: "chicken-shawarma-spit", alt: "Shawarma wrap cut in half on a board" },
-];
-
-const IDEA_CARDS: { k: PhotoKey; alt: string; title: string; tags: string[] }[] = [
-  { k: "ok_bar", alt: "White outdoor kitchen with a bar under a slatted roof", title: "Whitewashed bar under slats", tags: ["Modern", "Hot & dry"] },
-  { k: "ok_dining", alt: "Outdoor dining tables under a vine-covered pergola", title: "Dining under the vines", tags: ["Mediterranean", "Large"] },
-  { k: "ok_fireplace", alt: "Stone outdoor fireplace with a tiled roof", title: "Stone hearth, tiled roof", tags: ["Rustic", "Four-season"] },
-  { k: "ok_plants", alt: "Grill station surrounded by plants", title: "Compact grill garden", tags: ["Small space", "$"] },
 ];
 
 const MINI_APPS: [IconName, string, boolean][] = [
@@ -82,6 +75,7 @@ async function HomeContent() {
 
   return (
     <div className="pg-home">
+      <ScrollTopOnNavigate />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(orgLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteLd)} />
       <HeroRotator slides={HERO_SLIDES}>
@@ -105,11 +99,10 @@ async function HomeContent() {
                 <button className="btn btn-clay" type="submit">Find builders</button>
               </label>
             </form>
-            {(gate.calculator || gate.ideas) && (
+            {gate.calculator && (
               <div className="row">
                 <span>or</span>
-                {gate.calculator && <Link className="c" href="/cost-calculator">Price my kitchen →</Link>}
-                {gate.ideas && <Link className="c" href="/ideas">Browse ideas</Link>}
+                <Link className="c" href="/cost-calculator">Price my kitchen →</Link>
               </div>
             )}
           </div>
@@ -239,39 +232,6 @@ async function HomeContent() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="l">
-              <p className="eyebrow">Design ideas</p>
-              <h2 className="h2">Outdoor kitchen ideas worth stealing.</h2>
-            </div>
-            <div className="r">
-              {gate.ideas && <Link className="link" href="/ideas">Open the gallery <Arrow /></Link>}
-            </div>
-          </div>
-          <div className="g g4 ideas4">
-            {IDEA_CARDS.map((c) => {
-              const inner = (
-                <>
-                  <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 50vw, 25vw" />
-                  <h4>{c.title}</h4>
-                  <div className="tags">
-                    {c.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                  </div>
-                </>
-              );
-              // The gallery is not indexable yet, so the cards are not linked to it.
-              return gate.ideas ? (
-                <Link key={c.title} className="idea zoom" href="/ideas" style={{ textDecoration: "none" }}>{inner}</Link>
-              ) : (
-                <div key={c.title} className="idea">{inner}</div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section className="sec cities" style={{ paddingTop: 0 }}>
         <div className="wrap g g12">
           <div className="l">
@@ -303,13 +263,13 @@ async function HomeContent() {
         </div>
         {liveCities.length > 0 && (
           <div className="wrap">
-            <div className="cityrow">
-              {liveCities.slice(0, 8).map((c) => (
-                <Link key={c.slug} href={cityPath(c)}>
-                  Outdoor kitchen builders in {c.name}, {c.state} <Arrow />
-                </Link>
-              ))}
-            </div>
+            {/* Same HTML for every visitor: filled in from GET /api/nearby in the browser. No full city list here. */}
+            <NearYou listHref="/contractors#cities" />
+            <p className="ny-all">
+              <Link className="link" href="/contractors">
+                All cities <Arrow />
+              </Link>
+            </p>
           </div>
         )}
       </section>

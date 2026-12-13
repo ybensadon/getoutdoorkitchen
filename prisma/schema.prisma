@@ -53,6 +53,7 @@ model City {
   regionMultiplier Float? // calculator region factor, set only from a cited source
   regionSource     String?
   censusGeoid String? // US Census place GEOID of the city point
+  origin      String           @default("main") // main (src/content/cities.json) | requested (added from the visitor city queue)
   radiusKm    Float            @default(40) // discovery radius around lat/lng
   // Optional admin-written city text (paragraphs separated by blank lines). When empty, the page shows
   // the automatic write-up generated from real data (src/lib/city-writeup.ts).
@@ -294,4 +295,28 @@ model IngestRun {
   errors     Json?
 
   @@index([job, startedAt])
+}
+
+// Cities visitors are in (approximate city from DB-IP, by IP address) that we have no list for yet: no city of ours
+// within about 25 miles. Written by the web app (src/lib/geo.ts recordCityRequest; deduped on key, rate-limited),
+// worked by the contractors job in queue mode (scripts/lib/city-queue.mjs), which turns each into a City row
+// (origin "requested"). Holds only the city, its state and DB-IP's coordinates for the city: no IP address and
+// nothing else about any visitor.
+model CityRequest {
+  id               String    @id @default(cuid())
+  key              String    @unique // city slug, e.g. boulder-co
+  city             String
+  state            String // two-letter code
+  lat              Float
+  lng              Float
+  requestCount     Int       @default(1)
+  firstRequestedAt DateTime  @default(now())
+  lastRequestedAt  DateTime  @default(now())
+  status           String    @default("pending") // pending | processing | done | failed
+  attempts         Int       @default(0)
+  processedAt      DateTime?
+  cityId           String? // City row created for this request
+  note             String? // last error, if any
+
+  @@index([status, requestCount])
 }

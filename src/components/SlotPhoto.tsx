@@ -43,7 +43,7 @@ export function DbPhotoBlock({ p, alt, className = "", sizes, priority = false, 
 
 /**
  * Photo for a slot: an approved database photo if one is live, else a self-hosted licensed photo
- * (src/lib/photos.ts), else a "Photo coming soon" icon tile. Never an unlicensed image.
+ * (src/lib/photos.ts), else an icon tile with the recipe or slot name. Never an unlicensed image.
  */
 export async function SlotPhoto({
   slot,
@@ -74,7 +74,7 @@ export async function SlotPhoto({
   return (
     <div className={("ph illus " + className).trim()} style={style} role="img" aria-label={alt}>
       <Icon name={placeholderIcon} />
-      <em>Photo coming soon<br />{placeholderLabel ?? alt}</em>
+      <em>{placeholderLabel ?? alt}</em>
       {children}
     </div>
   );

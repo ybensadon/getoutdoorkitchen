@@ -23,7 +23,7 @@ export type GuideEntry = {
   share?: "guideLayout" | "guideCountertops" | "guideDeck" | "guideDimensions";
 };
 
-/** Only published guides get a route and a sitemap entry. The rest are listed as coming soon. */
+/** Only published guides get a route and a sitemap entry. Unpublished ones are not shown. */
 export const GUIDES: GuideEntry[] = [
   { slug: "planning-your-outdoor-kitchen-layout", category: "planning", title: "Planning your outdoor kitchen layout", summary: "Zones, landing space, and the five layouts that work.", description: "Where the fire goes, where the food lands, and how guests move around it: zones, the five layouts that work, landing space, wind and utilities.", published: true, publishedAt: "2026-12-09", updated: "2026-12-09" },
   { slug: "gas-electric-and-water-outside", category: "utilities", title: "Gas, electric and water outside", summary: "What to run where, and who you need to hire for it.", published: false },

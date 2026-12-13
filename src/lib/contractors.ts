@@ -53,7 +53,7 @@ export type CityPage = {
   signals: CitySignals;
   eligibility: CityEligibility;
   lastVerified: Date | null;
-  nearby: MainCity[];
+  nearby: { slug: string; name: string; state: string }[];
 };
 
 export function countWords(text: string | null | undefined): number {
@@ -96,7 +96,22 @@ async function verifiedCounts(): Promise<Map<string, { verified: number; lastVer
   return out;
 }
 
-export type CityStatus = { slug: string; name: string; state: string; disposition: CityEligibility["disposition"]; verified: number; lastVerified: Date | null };
+export type CityStatus = { slug: string; name: string; state: string; lat: number; lng: number; disposition: CityEligibility["disposition"]; verified: number; lastVerified: Date | null };
+
+type CityRow = { slug: string; name: string; state: string; lat: number; lng: number; censusGeoid: string | null; hiddenAt: Date | null; origin: string };
+
+/**
+ * Every city we have a page for: the main cities (src/content/cities.json, in their order), then cities added from
+ * the visitor city queue (City rows with origin "requested", which are not in the JSON file).
+ */
+export function allCities(rows: readonly CityRow[]): MainCity[] {
+  const main = new Set(MAIN_CITIES.map((c) => c.slug));
+  const requested = rows
+    .filter((r) => r.origin === "requested" && !main.has(r.slug))
+    .map((r) => ({ slug: r.slug, name: r.name, state: r.state, lat: r.lat, lng: r.lng, censusGeoid: r.censusGeoid ?? "" }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return [...MAIN_CITIES, ...requested];
+}
 
 /** How long a successful read of the city list is reused within one server process. */
 export const CITY_STATUS_TTL_MS = 15 * 60_000;
@@ -126,10 +141,10 @@ export async function cityStatuses(now?: number): Promise<CityStatus[]> {
   try {
     const [counts, rows] = await Promise.all([
       verifiedCounts(),
-      prisma.city.findMany({ select: { slug: true, hiddenAt: true } }),
+      prisma.city.findMany({ select: { slug: true, name: true, state: true, lat: true, lng: true, censusGeoid: true, hiddenAt: true, origin: true } }),
     ]);
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
-    const value = MAIN_CITIES.map((c) => {
+    const value = allCities(rows).map((c) => {
       const row = bySlug.get(c.slug);
       const n = counts.get(c.slug);
       const signals: CitySignals = {
@@ -137,7 +152,7 @@ export async function cityStatuses(now?: number): Promise<CityStatus[]> {
         dataFresh: !!n && n.fresh,
         hidden: !!row?.hiddenAt,
       };
-      return { slug: c.slug, name: c.name, state: c.state, disposition: cityEligibility(signals).disposition, verified: signals.verifiedContractors, lastVerified: n?.lastVerified ?? null };
+      return { slug: c.slug, name: c.name, state: c.state, lat: c.lat, lng: c.lng, disposition: cityEligibility(signals).disposition, verified: signals.verifiedContractors, lastVerified: n?.lastVerified ?? null };
     });
     g.__gokCityStatuses = { at: now, value };
     return value;
@@ -179,9 +194,8 @@ function writeupInput(main: MainCity, contractors: ContractorCard[]): WriteupInp
 
 /** Full data for one city page, read at request time. Null when the city is unknown or the DB is unavailable. */
 export async function getCityPage(slug: string): Promise<CityPage | null> {
-  const main = getMainCity(slug);
   const prisma = db();
-  if (!main || !prisma) return null;
+  if (!prisma) return null;
   const row = await prisma.city.findUnique({
     where: { slug },
     include: {
@@ -193,6 +207,10 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
     },
   });
   if (!row || row.hiddenAt) return null;
+  // A main city (cities.json) or one added from the visitor city queue (database only).
+  const main: MainCity | undefined =
+    getMainCity(slug) ?? (row.origin === "requested" ? { slug: row.slug, name: row.name, state: row.state, lat: row.lat, lng: row.lng, censusGeoid: row.censusGeoid ?? "" } : undefined);
+  if (!main) return null;
   const now = new Date();
   const contractors: ContractorCard[] = row.contractors.map(({ contractor: c, distanceKm }) => ({
     id: c.id,
@@ -228,7 +246,7 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
   };
   let lastVerified: Date | null = null;
   for (const c of contractors) for (const d of [c.evidenceCheckedAt, c.licenseCheckedAt]) if (d && (!lastVerified || d > lastVerified)) lastVerified = d;
-  const indexable = new Set((await indexableCityStatuses()).map((c) => c.slug));
+  const indexable = await indexableCityStatuses();
   const own = (row.cityText || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
   const writeup = own.length
     ? { paragraphs: own, generated: false, disclosure: null }
@@ -241,6 +259,6 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
     signals,
     eligibility: cityEligibility(signals),
     lastVerified,
-    nearby: nearbyCandidates(main).filter((c) => indexable.has(c.slug)),
+    nearby: nearbyCandidates(main, indexable),
   };
 }

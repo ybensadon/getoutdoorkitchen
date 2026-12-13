@@ -76,6 +76,8 @@ export async function Footer() {
           </div>
           <div className="r">
             Photos by the photographers credited on each image, via <a href={unsplashUrl} rel="noopener">Unsplash</a>. <Link href="/photo-credits">All photo credits</Link>
+            <br />
+            IP geolocation by <a href="https://db-ip.com" rel="noopener">DB-IP</a>
           </div>
         </div>
       </div>

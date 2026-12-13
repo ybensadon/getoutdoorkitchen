@@ -1,0 +1,67 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useMemo, useState } from "react";
+import "./near-you.css";
+
+export type CityGroup = { state: string; stateName: string; cities: { name: string; path: string }[] };
+
+/**
+ * "Outdoor kitchen builders by city": every live city as a real link in the HTML (crawlers included), grouped by
+ * state, inside a native <details> that is collapsed by default. The filter works in the browser only; nothing is
+ * sent anywhere. /contractors#cities opens it.
+ */
+export function CityDirectory({ groups, count }: { groups: CityGroup[]; count: number }) {
+  const [q, setQ] = useState("");
+  const inputId = useId();
+  useEffect(() => {
+    if (window.location.hash === "#cities") {
+      const d = document.getElementById("all-cities") as HTMLDetailsElement | null;
+      if (d) d.open = true;
+    }
+  }, []);
+  const term = q.trim().toLowerCase();
+  const shown = useMemo(
+    () =>
+      term
+        ? groups
+            .map((g) => (g.stateName.toLowerCase().includes(term) || g.state.toLowerCase() === term ? g : { ...g, cities: g.cities.filter((c) => c.name.toLowerCase().includes(term)) }))
+            .filter((g) => g.cities.length > 0)
+        : groups,
+    [groups, term],
+  );
+  return (
+    <section id="cities" className="cdir" aria-labelledby="cdir-h">
+      <h2 id="cdir-h" className="h3">Outdoor kitchen builders by city</h2>
+      <details id="all-cities" className="cdir-details">
+        <summary>
+          <span>All {count} cities we cover</span>
+          <svg className="cdir-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </summary>
+        <div className="cdir-body">
+          <label className="cdir-filter" htmlFor={inputId}>
+            <span>Filter cities</span>
+            <input id={inputId} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="City or state" autoComplete="off" />
+          </label>
+          {shown.length === 0 && <p className="muted small" role="status">No city we cover matches “{q.trim()}”.</p>}
+          <div className="cdir-grid">
+            {shown.map((g) => (
+              <div key={g.state} className="cdir-state">
+                <h3>{g.stateName}</h3>
+                <ul>
+                  {g.cities.map((c) => (
+                    <li key={c.path}>
+                      <Link href={c.path}>{c.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </details>
+    </section>
+  );
+}

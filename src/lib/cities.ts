@@ -1,4 +1,5 @@
 import citiesFile from "@/content/cities.json";
+import { US_STATE_NAMES, haversineKm } from "./geo";
 
 /**
  * Main US cities and metros (one page per metro, no suburbs). Owner decision, Dec 9, 2026:
@@ -7,7 +8,9 @@ import citiesFile from "@/content/cities.json";
  * (src/lib/contractors.ts). With no verified contractors, a city URL is a 404.
  *
  * Coordinates: US Census Bureau 2024 Gazetteer place internal points (see cities.json).
- * The ingest job (scripts/ingest/contractors.mjs) upserts this list into the City table.
+ * The ingest job (scripts/ingest/contractors.mjs) upserts this list into the City table. Cities that visitors ask for
+ * (the city queue, scripts/lib/city-queue.mjs) are added to the City table only, with origin "requested", and are
+ * read from the database (src/lib/contractors.ts).
  */
 export type MainCity = { slug: string; name: string; state: string; lat: number; lng: number; censusGeoid: string };
 
@@ -21,29 +24,20 @@ export function cityPath(city: { slug: string }): string {
   return `/contractors/${city.slug}`;
 }
 
-export const STATE_NAMES: Record<string, string> = {
-  AK: "Alaska", AL: "Alabama", AR: "Arkansas", AZ: "Arizona", CA: "California", CO: "Colorado", CT: "Connecticut",
-  DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", IA: "Iowa", ID: "Idaho", IL: "Illinois",
-  IN: "Indiana", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", MA: "Massachusetts", MD: "Maryland", MI: "Michigan",
-  MN: "Minnesota", MO: "Missouri", NC: "North Carolina", NE: "Nebraska", NM: "New Mexico", NV: "Nevada", NY: "New York",
-  OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
-  TN: "Tennessee", TX: "Texas", UT: "Utah", VA: "Virginia", WA: "Washington", WI: "Wisconsin",
-};
+/** All 50 states and DC (shared with the visitor-location code, which can land in any state). */
+export const STATE_NAMES: Record<string, string> = US_STATE_NAMES;
 
-export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const toRad = (x: number) => (x * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.sqrt(a));
-}
+export { haversineKm };
 
 /**
  * Nearby-city candidates (Growth review, section 4): same state, within about 100 miles (161 km),
  * at most 6, nearest first. Callers keep only cities that are indexable.
  */
-export function nearbyCandidates(city: { slug: string; state: string; lat: number; lng: number }): MainCity[] {
-  return MAIN_CITIES.filter((c) => c.slug !== city.slug && c.state === city.state)
+export function nearbyCandidates<T extends { slug: string; state: string; lat: number; lng: number } = MainCity>(
+  city: { slug: string; state: string; lat: number; lng: number },
+  pool: readonly T[] = MAIN_CITIES as unknown as T[],
+): T[] {
+  return pool.filter((c) => c.slug !== city.slug && c.state === city.state)
     .map((c) => ({ c, d: haversineKm(city.lat, city.lng, c.lat, c.lng) }))
     .filter((x) => x.d <= 161)
     .sort((a, b) => a.d - b.d)

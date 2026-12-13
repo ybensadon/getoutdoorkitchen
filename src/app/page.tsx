@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { NearYou } from "@/components/NearYou";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
@@ -12,7 +13,6 @@ import { isLinkable } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
 import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
-import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
@@ -303,13 +303,13 @@ async function HomeContent() {
         </div>
         {liveCities.length > 0 && (
           <div className="wrap">
-            <div className="cityrow">
-              {liveCities.slice(0, 8).map((c) => (
-                <Link key={c.slug} href={cityPath(c)}>
-                  Outdoor kitchen builders in {c.name}, {c.state} <Arrow />
-                </Link>
-              ))}
-            </div>
+            {/* Same HTML for every visitor: filled in from GET /api/nearby in the browser. No full city list here. */}
+            <NearYou listHref="/contractors#cities" />
+            <p className="ny-all">
+              <Link className="link" href="/contractors">
+                All cities <Arrow />
+              </Link>
+            </p>
           </div>
         )}
       </section>

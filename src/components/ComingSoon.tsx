@@ -19,6 +19,7 @@ export function ComingSoon({
   status,
   planned,
   children,
+  lead,
   cta = { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Read the layout guide" },
 }: {
   crumbs: Crumb[];
@@ -28,6 +29,8 @@ export function ComingSoon({
   status: string;
   planned: Planned[];
   children?: ReactNode;
+  /** Shown right under the page heading, before the planned-feature cards (e.g. the hub's "near you" block). */
+  lead?: ReactNode;
   cta?: { href: string; label: string };
 }) {
   return (
@@ -58,6 +61,7 @@ export function ComingSoon({
               </div>
             </div>
           </div>
+          {lead}
         </div>
       </section>
       <section className="sec tight">

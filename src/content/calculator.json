@@ -1,5 +1,5 @@
 {
- "$comment": "Cost calculator catalog from the calculator mock: 9 appliance rows, 79 items. Item ids are stable (recipes link to them). No prices live here: dollar ranges come only from Appliance/CostRule rows with a dated, cited source.",
+ "$comment": "Cost calculator catalog from the calculator mock: 9 appliance rows, 79 items. Item ids are stable (recipes link to them). No prices live here: dollar ranges come from src/content/prices.json (or its monthly PriceSnapshot copy), where every number has a source URL and a checked date.",
  "layouts": [
   {
    "id": "straight",

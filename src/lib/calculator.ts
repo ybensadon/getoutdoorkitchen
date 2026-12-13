@@ -1,7 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import catalog from "@/content/calculator.json";
+import priceFile from "@/content/prices.json";
 import { db } from "./db";
 import type { IconName } from "./icons";
+import { mergePrices, type PriceFile } from "./price-data";
 
 export type CalcItem = { id: string; name: string; subtitle: string; icon: IconName };
 export type CalcRow = { name: string; icon: IconName; items: CalcItem[] };
@@ -19,33 +21,27 @@ export type CalcCatalog = {
 
 export const CATALOG = catalog as unknown as CalcCatalog;
 export const ALL_ITEMS = CATALOG.rows.flatMap((r) => r.items);
+/** The last catalog row (gas, power, water and the like) is the Utilities line. */
+export const UTILITY_IDS = CATALOG.rows[CATALOG.rows.length - 1].items.map((i) => i.id);
 
-/** A dollar range that may be shown: every field present, including a source URL and date. */
-export type CitedCost = { low: number; likely: number | null; high: number; unit: string | null; source: string; sourceUrl: string; updatedAt: string };
+export const PRICE_FILE = priceFile as unknown as PriceFile;
 
 /**
- * Cited appliance ranges from the database. An item gets a range only when an editor has entered
- * low and high costs together with the source name, URL and date. Today there are none, so the
- * calculator shows labeled placeholders and no dollar figures.
+ * Calculator prices: the monthly snapshot in the PriceSnapshot table (written by scripts/prices/refresh.mjs), entry
+ * by entry, with src/content/prices.json as the seed and fallback. No database (build time), an empty table or a
+ * failed read all give the file, so the calculator always has its sourced ranges.
  */
-export async function citedApplianceCosts(): Promise<Record<string, CitedCost>> {
+export async function loadPrices(): Promise<{ prices: PriceFile; from: "db" | "file" | "mixed" }> {
   "use cache";
-  cacheLife({ stale: 300, revalidate: 900, expire: 86_400 });
-  cacheTag("appliances");
+  cacheLife({ stale: 300, revalidate: 3600, expire: 86_400 });
+  cacheTag("prices");
   const prisma = db();
-  if (!prisma) return {};
+  if (!prisma) return { prices: PRICE_FILE, from: "file" };
   try {
-    const rows = await prisma.appliance.findMany({
-      where: { active: true, lowCost: { not: null }, highCost: { not: null }, costSource: { not: null }, costSourceUrl: { not: null }, costUpdatedAt: { not: null } },
-    });
-    const out: Record<string, CitedCost> = {};
-    for (const r of rows) {
-      if (!/^https?:\/\//.test(r.costSourceUrl!)) continue;
-      out[r.id] = { low: r.lowCost!, likely: r.likelyCost, high: r.highCost!, unit: r.unit, source: r.costSource!, sourceUrl: r.costSourceUrl!, updatedAt: r.costUpdatedAt!.toISOString().slice(0, 10) };
-    }
-    return out;
+    const row = await prisma.priceSnapshot.findUnique({ where: { id: "current" } });
+    return mergePrices(row?.data ?? null, PRICE_FILE);
   } catch (err) {
-    console.error("[calculator] database read failed:", (err as Error).message);
-    return {};
+    console.error("[calculator] price snapshot read failed:", (err as Error).message);
+    return { prices: PRICE_FILE, from: "file" };
   }
 }

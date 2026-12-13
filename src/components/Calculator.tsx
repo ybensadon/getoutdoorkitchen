@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
-import type { CalcCatalog, CalcOption, CalcRow, CitedCost } from "@/lib/calculator";
+import type { CalcCatalog, CalcOption, CalcRow } from "@/lib/calculator";
+import { estimate, usd, usdShort, type LineKey, type PriceTable, type Range } from "@/lib/estimate";
 
-type State = { layout: string; ft: number; cover: string; top: string; base: string; dist: string; fuel: string; items: string[] };
+type State = { layout: string; ft: number; cover: string; top: string; base: string; dist: string; fuel: string; items: string[]; city: string };
+export type CityChoice = { slug: string; name: string; state: string };
 const STORE_KEY = "gok-calculator-plan";
 
-function sanitize(c: CalcCatalog, s: Partial<State>): State {
+function sanitize(c: CalcCatalog, s: Partial<State>, cities: CityChoice[] = []): State {
   const d = c.defaults;
   const pick = (list: CalcOption[], v: unknown, def: string) => (typeof v === "string" && list.some((o) => o.id === v) ? v : def);
   const known = new Set(c.rows.flatMap((r) => r.items.map((i) => i.id)));
@@ -22,13 +24,14 @@ function sanitize(c: CalcCatalog, s: Partial<State>): State {
     dist: pick(c.distances, s.dist, d.dist),
     fuel: pick(c.fuels, s.fuel, d.fuel),
     items: Array.isArray(s.items) ? [...new Set(s.items.filter((i) => known.has(i)))] : d.items,
+    city: typeof s.city === "string" && cities.some((x) => x.slug === s.city) ? s.city : "",
   };
 }
 
 function fromQuery(q: URLSearchParams): Partial<State> | null {
   if (![...q.keys()].length) return null;
   const out: Partial<State> = {};
-  for (const k of ["layout", "cover", "top", "base", "dist", "fuel"] as const) if (q.get(k)) out[k] = q.get(k)!;
+  for (const k of ["layout", "cover", "top", "base", "dist", "fuel", "city"] as const) if (q.get(k)) out[k] = q.get(k)!;
   if (q.get("ft")) out.ft = Number(q.get("ft"));
   if (q.has("items")) out.items = q.get("items")!.split(",").filter(Boolean);
   return out;
@@ -36,10 +39,11 @@ function fromQuery(q: URLSearchParams): Partial<State> | null {
 
 function toQuery(s: State): string {
   const q = new URLSearchParams({ layout: s.layout, ft: String(s.ft), cover: s.cover, top: s.top, base: s.base, dist: s.dist, fuel: s.fuel, items: s.items.join(",") });
+  if (s.city) q.set("city", s.city);
   return q.toString().replace(/%2C/g, ",");
 }
 
-const usd = (n: number) => "$" + n.toLocaleString("en-US");
+const span = (r: Range | null) => (r ? usd(r.low) + "–" + usd(r.high) : null);
 
 function Check({ on }: { on: boolean }) {
   return (
@@ -60,7 +64,7 @@ function Opt({ o, on, onClick, className = "" }: { o: CalcOption; on: boolean; o
   );
 }
 
-function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number; selected: Set<string>; toggle: (id: string) => void; costs: Record<string, CitedCost> }) {
+function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number; selected: Set<string>; toggle: (id: string) => void; costs: Record<string, Range> }) {
   const sc = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const update = () => {
@@ -100,7 +104,7 @@ function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number;
                 <span><Icon name={it.icon} /></span>
                 <b>{it.name}</b>
                 <small>{it.subtitle}</small>
-                {c ? <span className="cost">{usd(c.low)}–{usd(c.high)}{c.unit ? " " + c.unit : ""}</span> : null}
+                {c ? <span className="cost">{span(c)}</span> : <span className="cost nq">Get a quote</span>}
               </button>
             );
           })}
@@ -112,8 +116,8 @@ function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number;
   );
 }
 
-export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Record<string, CitedCost> }) {
-  const [s, setS] = useState<State>(() => sanitize(catalog, {}));
+export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: CalcCatalog; prices: PriceTable; cities: CityChoice[]; utilityIds: string[] }) {
+  const [s, setS] = useState<State>(() => sanitize(catalog, {}, cities));
   const [saved, setSaved] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -130,9 +134,9 @@ export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Re
       }
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore after hydration
-    if (initial) setS(sanitize(catalog, { ...catalog.defaults, ...initial }));
+    if (initial) setS(sanitize(catalog, { ...catalog.defaults, ...initial }, cities));
     setReady(true);
-  }, [catalog]);
+  }, [catalog, cities]);
 
   // Keep the URL shareable. Nothing leaves the browser.
   useEffect(() => {
@@ -149,16 +153,30 @@ export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Re
   const utilIds = new Set(utilRow.items.map((i) => i.id));
   const nApps = s.items.filter((i) => !utilIds.has(i)).length;
   const nUtil = s.items.filter((i) => utilIds.has(i)).length;
-  const cited = s.items.filter((i) => costs[i]).map((i) => ({ id: i, item: catalog.rows.flatMap((r) => r.items).find((x) => x.id === i)!, c: costs[i] }));
+  const names = useMemo(() => Object.fromEntries(catalog.rows.flatMap((r) => r.items.map((i) => [i.id, i.name]))), [catalog]);
+  const est = useMemo(() => estimate(prices, s, utilityIds, names), [prices, s, utilityIds, names]);
+  const cardCosts = useMemo(() => {
+    const out: Record<string, Range> = { ...prices.items };
+    const cable = prices.materials["uf-cable"];
+    const gfci = prices.materials["gfci"];
+    const [lo, hi] = prices.distanceFt[s.dist] || prices.distanceFt.close;
+    if (cable && gfci) out["electrical-gfci"] = { low: cable.low * lo + gfci.low, high: cable.high * hi + gfci.high };
+    return out;
+  }, [prices, s.dist]);
+  const lineOf = (k: LineKey) => est.lines.find((l) => l.key === k)!;
+  const wage = prices.wages[s.city] || prices.wages[""];
+  const cityName = cities.find((c) => c.slug === s.city);
+  const wageWhere = !cityName ? "US national wages" : wage.brickmason.level === "metro" ? cityName.name + " metro wages" : cityName.name + ": " + wage.brickmason.level + " wages used";
 
-  const lines = [
-    { color: "#3E5A44", t: "Structure", d: name(catalog.bases, s.base) + ", " + name(catalog.layouts, s.layout).toLowerCase() },
-    { color: "#A7B89A", t: "Countertops", d: name(catalog.countertops, s.top) + ", " + s.ft + " ft" },
-    { color: "#A9482B", t: "Appliances", d: nApps + " appliance" + (nApps === 1 ? "" : "s") + " & extras" },
-    { color: "#E9B44C", t: "Utilities", d: nUtil + " utility item" + (nUtil === 1 ? "" : "s") + " · " + name(catalog.fuels, s.fuel).toLowerCase() + ", " + name(catalog.distances, s.dist).toLowerCase() },
-    { color: "#7C6A58", t: "Labor & install", d: "Masonry, trades, set-up" },
-    { color: "#B9AE9C", t: "Permits & design", d: "Plans, inspections" },
+  const lines: { k: LineKey; color: string; t: string; d: string }[] = [
+    { k: "structure", color: "#3E5A44", t: "Structure", d: name(catalog.bases, s.base) + ", " + name(catalog.layouts, s.layout).toLowerCase() + (est.blocks ? " · " + est.blocks + " blocks" : "") },
+    { k: "countertops", color: "#A7B89A", t: "Countertops", d: name(catalog.countertops, s.top) + ", " + s.ft + " ft" },
+    { k: "appliances", color: "#A9482B", t: "Appliances", d: nApps + " appliance" + (nApps === 1 ? "" : "s") + " & extras" },
+    { k: "utilities", color: "#E9B44C", t: "Utilities", d: nUtil + " utility item" + (nUtil === 1 ? "" : "s") + " · " + name(catalog.fuels, s.fuel).toLowerCase() + ", " + name(catalog.distances, s.dist).toLowerCase() },
+    { k: "labor", color: "#7C6A58", t: "Labor & install", d: "Mason and electrician time · " + wageWhere },
+    { k: "permits", color: "#B9AE9C", t: "Permits & design", d: "Plans, inspections" },
   ];
+  const quoteList = est.quote;
 
   const save = () => {
     try {
@@ -209,7 +227,7 @@ export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Re
           <div className="step">
             <div className="sh"><span className="num">4</span><h2>Appliances &amp; extras</h2><small>{s.items.length} selected · {total} options</small></div>
             <p className="small muted" style={{ margin: "-8px 0 8px" }}>Slide each row to see more. Tap to add or remove.</p>
-            {catalog.rows.map((row, i) => <Row key={row.name} row={row} idx={i} selected={selected} toggle={toggle} costs={costs} />)}
+            {catalog.rows.map((row, i) => <Row key={row.name} row={row} idx={i} selected={selected} toggle={toggle} costs={cardCosts} />)}
           </div>
 
           <div className="step">
@@ -218,26 +236,29 @@ export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Re
             <div className="opts o3 keep3">{catalog.distances.map((o) => <Opt key={o.id} o={o} on={s.dist === o.id} onClick={() => set("dist", o.id)} />)}</div>
             <p className="subh">Fuel</p>
             <div className="opts o3 keep3">{catalog.fuels.map((o) => <Opt key={o.id} o={o} on={s.fuel === o.id} onClick={() => set("fuel", o.id)} />)}</div>
+            <p className="subh"><label htmlFor="calc-city">Your metro, for labor wages</label></p>
+            <select id="calc-city" className="citysel" value={s.city} onChange={(e) => set("city", e.target.value)}>
+              <option value="">US average</option>
+              {cities.map((c) => <option key={c.slug} value={c.slug}>{c.name}, {c.state}</option>)}
+            </select>
           </div>
         </div>
 
         <aside className="result" id="result">
           <div className="res">
-            <div className="rt"><b>Your plan</b><span className="tag ex">Prices not sourced yet</span></div>
-            <div className="likely"><small>Likely total</small><div className="ph-val">Not priced yet</div><span className="ph-lab">Placeholder · no cited prices</span></div>
-            <div className="lh"><div><small>Low</small><b>—</b></div><div><small>High</small><b>—</b></div></div>
-            <div className="bdh"><span>Breakdown</span><span>Range · Likely</span></div>
-            {lines.map((l) => (
-              <div key={l.t} className="br"><i style={{ background: l.color }} /><div><b>{l.t}</b><small>{l.d}</small></div><span className="np">Placeholder</span></div>
-            ))}
-            {cited.length > 0 && (
+            <div className="rt"><b>Your plan</b><span className="tag">Prices checked {prices.checked}</span></div>
+            <div className="likely"><small>Planning range</small><div className="ph-val">{est.total ? span(est.total) : "Get a quote"}</div><span className="ph-lab">Priced parts only · not a quote</span></div>
+            <div className="lh"><div><small>Low</small><b>{est.total ? usd(est.total.low) : "—"}</b></div><div><small>High</small><b>{est.total ? usd(est.total.high) : "—"}</b></div></div>
+            <div className="bdh"><span>Breakdown</span><span>Range</span></div>
+            {lines.map((l) => {
+              const ln = lineOf(l.k);
+              return (
+                <div key={l.t} className="br"><i style={{ background: l.color }} /><div><b>{l.t}</b><small>{l.d}</small></div><span className={ln.range ? "rg" : "np"}>{ln.range ? span(ln.range) : "Get a quote"}</span></div>
+              );
+            })}
+            {quoteList.length > 0 && (
               <div className="cited">
-                <p>Cited prices for items you picked:</p>
-                <ul>
-                  {cited.map(({ id, item, c }) => (
-                    <li key={id}>{item.name}: {usd(c.low)}–{usd(c.high)}{c.unit ? " " + c.unit : ""} (<a href={c.sourceUrl} rel="noopener">{c.source}</a>, {c.updatedAt})</li>
-                  ))}
-                </ul>
+                <p>Not in the range, get a quote: {quoteList.join(", ")}.</p>
               </div>
             )}
             <div className="acts">
@@ -246,14 +267,14 @@ export function Calculator({ catalog, costs }: { catalog: CalcCatalog; costs: Re
             </div>
             <p className="fine" aria-live="polite">
               {saved ? saved + " " : ""}Saved on this device only, no account or email. The link in your address bar also keeps your choices.
-              Dollar ranges appear only for lines with a dated, cited price source; none are in place yet.
+              Ranges use current retailer list prices and BLS wages, each with its source. Tax, delivery and the parts listed above aren&apos;t included.
             </p>
           </div>
-          <div className="note exnote"><Icon name="info" /><span>This is a planning checklist for now. We don&apos;t show prices until each line has a cited, dated source.</span></div>
+          <div className="note exnote"><Icon name="info" /><span>A planning range, not a quote. Builders price their own labor and markup, so quotes run higher. <a href="#sources">See every source</a>.</span></div>
         </aside>
       </div>
       <div className="mbar">
-        <div><small>Your plan</small><b>{s.items.length} items</b></div>
+        <div><small>Planning range</small><b>{est.total ? usdShort(est.total.low) + "–" + usdShort(est.total.high) : s.items.length + " items"}</b></div>
         <a className="btn btn-clay btn-sm" href="#result">See summary</a>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { cityStatuses } from "@/lib/contractors";
 import { pageMetadata } from "@/lib/seo";
 import { connection } from "next/server";
 import { NearYou } from "@/components/NearYou";
-import { CityDirectory, type CityGroup } from "@/components/CityDirectory";
+import type { CityGroup } from "@/components/CityDirectory";
 import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import "@/components/coming-soon.css";
 
@@ -64,9 +64,9 @@ async function ContractorsBody() {
           </div>
           {live.length > 0 && (
             <>
-              {/* Same HTML for every visitor: the near-you block fills in from GET /api/nearby in the browser. */}
-              <NearYou />
-              <CityDirectory groups={groups} count={live.length} />
+              {/* Same HTML for every visitor: the fallback (heading, filter, start of the city list) is in the
+                  reserved box. GET /api/nearby replaces it only when the lookup succeeds. */}
+              <NearYou groups={groups} count={live.length} />
             </>
           )}
         </div>

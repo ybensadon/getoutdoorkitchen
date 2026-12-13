@@ -1,6 +1,16 @@
-/* Near-you block and city directory (/contractors and the home page). Card look matches .soon-card / .cityrow. */
+/* Near-you block and city directory (/contractors and the home page). Card look matches .soon-card / .cityrow.
+   The reserve is the same height for the server-rendered fallback and a successful lookup, so the sections
+   below do not move when /api/nearby fails or when the cards replace the fallback. */
+.ny-reserve{margin-top:40px;min-height:512px;display:flex;flex-direction:column}
+.ny-reserve .ny{margin-top:0}
+.ny-reserve .cdir{margin-top:4px}
+/* A successful lookup replaces the fallback heading, filter and city preview. The full city list stays in the document. */
+.ny-reserve.is-ok .ny-fallback-body>.h3,
+.ny-reserve.is-ok .ny-fallback-body>.ny-line,
+.ny-reserve.is-ok .cdir-filter,
+.ny-reserve.is-ok .cdir-preview{display:none}
+.ny-reserve.is-ok .cdir-details{margin-top:18px}
 .ny{margin-top:40px;min-height:0}
-.ny.ny-loading,.ny:not(.ny-empty){min-height:338px}
 .ny .h3{margin:0}
 .ny-line{margin-top:10px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
 .ny-note{font-weight:600;color:var(--ink)}
@@ -14,20 +24,21 @@
 .ny-count{color:var(--ink-2);font-size:15.5px}
 .ny-cta{margin-top:auto;align-self:flex-start;min-height:48px;white-space:normal;text-align:center}
 .ny-rows{grid-column:span 6;display:grid;gap:12px;align-content:start;list-style:none;margin:0;padding:0}
+@media (min-width:761px){
+  .ny-rows{display:flex;flex-direction:column;height:100%;align-content:stretch}
+  .ny-rows>li{flex:1 1 0;display:flex;min-height:56px}
+  .ny-row{flex:1}
+}
 .ny-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15.5px;color:var(--ink)}
 .ny-row:hover{border-color:var(--clay);color:var(--clay)}
 .ny-row-name{flex:1}
 .ny-mi{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
 .ny-chev{width:18px;height:18px;color:var(--mute);flex:none}
 .ny-privacy{margin-top:14px}
-.ny-skel-line{height:22px;width:min(520px,80%);margin-top:14px;border-radius:8px;background:var(--line);opacity:.5}
-.ny-skel{background:var(--card);border:1px solid var(--line);border-radius:22px;opacity:.7}
-.ny-primary.ny-skel{min-height:204px}
-.ny-skel-row{height:56px;border-radius:14px}
-@media (prefers-reduced-motion:no-preference){.ny-skel,.ny-skel-line{animation:ny-pulse 1.4s ease-in-out infinite}}
-@keyframes ny-pulse{50%{opacity:.35}}
 
 .cdir{margin-top:48px;scroll-margin-top:90px}
+.cdir-preview{margin-top:8px}
+.cdir:has(.cdir-details[open]) .cdir-preview{display:none}
 .cdir .h3{margin:0}
 .cdir-details{margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cdir-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;font-weight:650;font-size:16px;list-style:none}
@@ -46,8 +57,11 @@
 .cdir-state a:hover{color:var(--clay)}
 @media (max-width:1024px){.cdir-state{grid-column:span 6}}
 @media (max-width:760px){
+  .ny-reserve{min-height:816px}
   .ny-primary,.ny-rows{grid-column:1/-1}
-  .ny.ny-loading,.ny:not(.ny-empty){min-height:560px}
+  .ny-rows{display:grid;height:auto}
+  .ny-rows>li{flex:none;display:block;min-height:0}
+  .ny-row{flex:none}
   .ny-city{font-size:26px}
   .cdir-state{grid-column:1/-1}
 }

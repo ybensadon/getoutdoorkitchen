@@ -81,7 +81,7 @@ async function verifiedCounts(): Promise<Map<string, { verified: number; lastVer
   const out = new Map<string, { verified: number; lastVerified: Date | null; fresh: boolean }>();
   if (!prisma) return out;
   const links = await prisma.contractorCity.findMany({
-    where: { contractor: { status: "verified" }, city: { hiddenAt: null } },
+    where: { excludedReason: null, contractor: { status: "verified" }, city: { hiddenAt: null } },
     select: { city: { select: { slug: true } }, contractor: { select: { evidenceCheckedAt: true, licenseCheckedAt: true } } },
   });
   const now = new Date();
@@ -200,7 +200,7 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
     where: { slug },
     include: {
       contractors: {
-        where: { contractor: { status: "verified" } },
+        where: { excludedReason: null, contractor: { status: "verified" } },
         orderBy: [{ rank: "asc" }],
         include: { contractor: true },
       },

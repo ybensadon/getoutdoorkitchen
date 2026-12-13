@@ -14,7 +14,7 @@ export async function isCityRendered(slug: string): Promise<boolean> {
   let rendered = false;
   if (prisma) {
     try {
-      const n = await prisma.contractorCity.count({ where: { city: { slug, hiddenAt: null }, contractor: { status: "verified" } } });
+      const n = await prisma.contractorCity.count({ where: { excludedReason: null, city: { slug, hiddenAt: null }, contractor: { status: "verified" } } });
       rendered = cityEligibility({ verifiedContractors: n, dataFresh: false, hidden: false }).rendered;
     } catch (e) {
       console.error("[isCityRendered] database error", e);

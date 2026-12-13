@@ -133,6 +133,7 @@ model ContractorCity {
   score        Float?
   scoreInputs  Json? // shown on the page under "How we pick"
   distanceKm   Float?
+  excludedReason String? // set when the builder's stored address/location does not belong to this city; the link is kept but not shown
   contractor   Contractor @relation(fields: [contractorId], references: [id], onDelete: Cascade)
   city         City       @relation(fields: [cityId], references: [id], onDelete: Cascade)
 

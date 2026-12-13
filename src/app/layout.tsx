@@ -10,6 +10,7 @@ import { computeLinkGate } from "@/lib/link-gate";
 import { isRecipesHubIndexable } from "@/lib/recipes";
 import { isLinkable } from "@/lib/link-gate";
 import "./globals.css";
+import { EntryUrlRecorder } from "@/components/ScrollTopOnNavigate";
 
 const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap" });
 const sans = Figtree({ variable: "--font-figtree", subsets: ["latin"], display: "swap" });
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
       <body>
+        <EntryUrlRecorder />
         <Suspense fallback={<BuildHeader />}>
           <SiteHeader />
         </Suspense>

@@ -39,7 +39,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   if (!g || !body) notFound();
   const Body = body.Body;
   const gate = await getLinkGate();
-  // Next steps: the other published guides first (each is a real, indexable page), then the shared links. No "coming soon" cards.
+  // Next steps: the other published guides first (each is a real, indexable page), then the shared links. No placeholder cards.
   // Three at most.
   const guideIcons: Record<string, IconName> = { planning: "ruler", materials: "layers", utilities: "bolt", permits: "shield", hiring: "users" };
   const otherGuides = renderableGuides()
@@ -117,14 +117,6 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <h4>Price this layout</h4>
                 <p>Plan the layout with appliances and extras. Ranges show only where a line has a dated, cited source.</p>
                 <Link className="btn btn-clay" href="/cost-calculator">Open the calculator</Link>
-              </div>
-            )}
-            {gate.ideas && (
-              <div className="acard">
-                <span className="eyebrow">Inspiration</span>
-                <h4>Layout ideas</h4>
-                <p>A gallery of real kitchens, filterable by layout.</p>
-                <Link className="btn btn-ghost" href="/ideas">Browse ideas</Link>
               </div>
             )}
             <div className="acard">

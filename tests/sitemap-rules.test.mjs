@@ -102,7 +102,6 @@ test("link gate: a section is linked only when its page is indexable", () => {
   assert.equal(isLinkable(none, "/contractors"), false);
   assert.equal(isLinkable(none, "/recipes"), false);
   assert.equal(isLinkable(none, "/cost-calculator"), false);
-  assert.equal(isLinkable(none, "/ideas"), false);
   assert.equal(isLinkable(none, "/guides"), true);
   const some = computeLinkGate({ indexableCities: 1, recipesHubIndexable: true });
   assert.equal(isLinkable(some, "/contractors"), true);

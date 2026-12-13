@@ -157,7 +157,6 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         <div className="wrap">
           <div className="sec-head">
             <div className="l"><p className="eyebrow">What you need in your outdoor kitchen</p><h2 className="h2">{r.needsTitle[0]} <i>{r.needsTitle[1]}</i></h2></div>
-            <div className="r">{gate.ideas && <Link className="link" href="/ideas">See outdoor kitchen ideas <Arrow /></Link>}</div>
           </div>
           <div className="g g4 needg">
             {r.needs.map((n) => (

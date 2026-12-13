@@ -10,8 +10,8 @@ import { computeLinkGate } from "@/lib/link-gate";
 type Col = { title: string; links: [string, string][] };
 
 /**
- * Footer links only to pages that are indexable (src/lib/link-gate.ts): no "coming soon" anchors, no noindex
- * pages and no filtered /ideas URLs. A column with no live link is left out.
+ * Footer links only to pages that are indexable (src/lib/link-gate.ts): no placeholder anchors, no noindex
+ * pages and no filtered /ideas URLs (removed). A column with no live link is left out.
  */
 export async function Footer() {
   // Top live cities come from the shared eligibility gate (cached; none at build time).
@@ -22,7 +22,6 @@ export async function Footer() {
   const cost: [string, string][] = [];
   if (gate.calculator) cost.push(["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"]);
 
-  const ideas: [string, string][] = gate.ideas ? [["Design ideas", "/ideas"]] : [];
 
   const recipes: [string, string][] = RECIPE_METHODS.filter((m) => isMethodIndexable(m.slug)).slice(0, 4).map((m): [string, string] => [m.short, methodPath(m)]);
   if (gate.recipes) recipes.push(["All methods", "/recipes"]);
@@ -35,7 +34,6 @@ export async function Footer() {
   const cols: Col[] = [
     { title: "Contractors", links: contractors },
     { title: "Cost", links: cost },
-    { title: "Ideas", links: ideas },
     { title: "Recipes", links: recipes },
     { title: "Guides", links: guides },
   ].filter((c) => c.links.length > 0);

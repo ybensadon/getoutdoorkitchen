@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
-import { Icon, Arrow } from "@/components/Icon";
-import { GUIDES, GUIDE_CATEGORIES, renderableGuides } from "@/content/guides";
+import { Arrow } from "@/components/Icon";
+import { GUIDE_CATEGORIES, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
-import type { IconName } from "@/lib/icons";
 import "./guide.css";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
@@ -18,12 +17,11 @@ export const metadata: Metadata = pageMetadata({
   image: SHARE_IMAGES.guides,
 });
 
-const CAT_ICON: Record<string, IconName> = { planning: "ruler", utilities: "bolt", materials: "layers", permits: "shield", hiring: "users" };
-
 export default function GuidesIndex() {
   // Only guides that render (published and have a body) are listed as links.
   const published = renderableGuides();
-  const planned = GUIDES.filter((g) => !g.published);
+  // Categories without a published guide are left out (unpublished guides are not listed).
+  const liveCategories = GUIDE_CATEGORIES.filter((c) => published.some((x) => x.category === c.id));
   return (
     <div className="pg-guide">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]))} />
@@ -41,13 +39,15 @@ export default function GuidesIndex() {
                 Layout, utilities, materials, permits and hiring, plainly explained. Start with the layout: it decides almost everything else.
               </p>
             </div>
-            <div className="m">
-              <div className="byline">
-                {GUIDE_CATEGORIES.slice(0, 4).map((c) => (
-                  <div key={c.id}><small>{c.label}</small><b>{GUIDES.filter((g) => g.category === c.id && g.published).length ? "Live" : "Coming soon"}</b></div>
-                ))}
+            {liveCategories.length > 0 && (
+              <div className="m">
+                <div className="byline">
+                  {liveCategories.map((c) => (
+                    <div key={c.id}><small>{c.label}</small><b>Live</b></div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -62,14 +62,6 @@ export default function GuidesIndex() {
                 <p className="gi-p">{g.summary}</p>
                 <span className="link">Read the guide <Arrow /></span>
               </Link>
-            ))}
-            {planned.map((g) => (
-              <div key={g.slug} className="ncard">
-                <Icon name={CAT_ICON[g.category]} />
-                <h3>{g.title}</h3>
-                <p>{g.summary}</p>
-                <p style={{ marginTop: 14 }}><span className="tag ex">Coming soon · {GUIDE_CATEGORIES.find((c) => c.id === g.category)?.label}</span></p>
-              </div>
             ))}
           </div>
         </div>

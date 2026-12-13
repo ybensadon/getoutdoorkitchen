@@ -4,7 +4,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.getout
 export const PILLARS = [
   { href: "/contractors", label: "Contractors", icon: "pin" },
   { href: "/cost-calculator", label: "Cost calculator", icon: "calc" },
-  { href: "/ideas", label: "Design ideas", icon: "idea" },
   { href: "/recipes", label: "Recipes", icon: "recipe" },
   { href: "/guides", label: "Guides", icon: "book" },
 ] as const;

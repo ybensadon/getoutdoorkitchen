@@ -209,12 +209,12 @@ async function HomeContent() {
             <p className="eyebrow light">Cost calculator</p>
             <h2 className="h2" style={{ marginTop: 14 }}>What would <i>your outdoor kitchen</i> cost?</h2>
             <p className="lede" style={{ color: "#CFC6B8", marginTop: 16 }}>
-              Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low, likely and high range, split into structure, counters, appliances, utilities, labor and permits.
+              Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low and high planning range, split into structure, counters, appliances, utilities, labor and permits.
             </p>
             <ul>
-              <li><Icon name="check" />Planned: appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
-              <li><Icon name="check" />Planned: gas, electric and plumbing priced separately</li>
-              <li><Icon name="check" />Each range will show where its numbers come from</li>
+              <li><Icon name="check" />Appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
+              <li><Icon name="check" />Gas, power and water picked separately, each as its own utility item</li>
+              <li><Icon name="check" />A sources section on the calculator shows where the prices come from</li>
             </ul>
             {gate.calculator && <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>}
           </div>
@@ -255,7 +255,7 @@ async function HomeContent() {
         </div>
       </section>
 
-      <section className="sec cities" style={{ paddingTop: 0 }}>
+      <section className="sec cities">
         <div className="wrap g g12">
           <div className="l">
             <p className="eyebrow">Local builders</p>

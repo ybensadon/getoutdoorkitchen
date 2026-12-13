@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import type { NearbyCity, NearbyResponse } from "@/lib/geo";
+import { CityDirectory, type CityGroup } from "./CityDirectory";
 import "./near-you.css";
-
-type View = { kind: "loading" } | { kind: "ok"; data: NearbyResponse; fromDevice: boolean } | { kind: "none" } | { kind: "non_us" } | { kind: "denied" };
 
 /** Opens the full city list on /contractors and scrolls to it. Returns false when the page has no list. */
 export function openCityList(scroll: boolean): boolean {
@@ -28,40 +27,53 @@ const cityName = (c: { name: string; state: string }) => c.name + ", " + c.state
 
 /**
  * "Outdoor kitchen builders near you", filled in the browser from GET /api/nearby so the page HTML is the same for
- * everyone (and cacheable). A fixed-height skeleton holds the space while it loads. "Use my location" asks the
- * browser for its location only when tapped. On /contractors, failures open the full city list below; on the home
- * page, "Choose a city" goes to /contractors#cities.
+ * everyone (and cacheable). The server renders the fallback (heading, and on /contractors the city filter and the
+ * start of the list) inside a reserved box. That fallback stays put when the lookup fails, so nothing below moves.
+ * Near-you content replaces it, in the same box, only when the lookup succeeds. "Use my location" asks the browser
+ * for its location only when tapped.
  */
-export function NearYou({ listHref = "#cities" }: { listHref?: string }) {
-  const [view, setView] = useState<View>({ kind: "loading" });
+export function NearYou({ listHref = "#cities", groups, count }: { listHref?: string; groups?: CityGroup[]; count?: number }) {
+  const [result, setResult] = useState<{ data: NearbyResponse; fromDevice: boolean } | null>(null);
   const [locating, setLocating] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
 
-  const show = useCallback((data: NearbyResponse, fromDevice: boolean) => {
-    if (data.status === "ok" && data.nearest) return setView({ kind: "ok", data, fromDevice });
-    setView({ kind: data.status === "non_us" ? "non_us" : "none" });
-    openCityList(false);
-  }, []);
+  const succeeded = !!(result && result.data.status === "ok" && result.data.nearest);
 
   useEffect(() => {
     let live = true;
     fetch("/api/nearby", { cache: "no-store" })
-      .then((r) => r.json() as Promise<NearbyResponse>)
-      .then((d) => live && show(d, false))
-      .catch(() => {
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<NearbyResponse>;
+      })
+      .then((d) => {
         if (!live) return;
-        setView({ kind: "none" });
-        openCityList(false);
+        if (d.status === "ok" && d.nearest) setResult({ data: d, fromDevice: false });
+        else if (d.status === "non_us") setNote("We list builders in US cities only for now.");
+      })
+      .catch(() => {
+        /* Keep the server-rendered fallback. Opening the list here would move everything below. */
       });
     return () => {
       live = false;
     };
-  }, [show]);
+  }, []);
+
+  const show = useCallback((data: NearbyResponse, fromDevice: boolean) => {
+    if (data.status === "ok" && data.nearest) {
+      setNote(null);
+      setResult({ data, fromDevice });
+      return;
+    }
+    setResult(null);
+    setNote(data.status === "non_us" ? "We list builders in US cities only for now." : null);
+  }, []);
 
   function useMyLocation() {
     const denied = () => {
       setLocating(false);
-      setView({ kind: "denied" });
-      openCityList(false);
+      setResult(null);
+      setNote("Location is off, so pick a city below.");
     };
     if (!("geolocation" in navigator)) return denied();
     setLocating(true);
@@ -73,8 +85,7 @@ export function NearYou({ listHref = "#cities" }: { listHref?: string }) {
           const r = await fetch("/api/nearby?lat=" + lat + "&lon=" + lon, { cache: "no-store" });
           show((await r.json()) as NearbyResponse, true);
         } catch {
-          setView({ kind: "none" });
-          openCityList(false);
+          setResult(null);
         } finally {
           setLocating(false);
         }
@@ -84,7 +95,7 @@ export function NearYou({ listHref = "#cities" }: { listHref?: string }) {
     );
   }
 
-  function chooseCity(e: React.MouseEvent<HTMLAnchorElement>) {
+  function chooseCity(e: MouseEvent<HTMLAnchorElement>) {
     if (listHref.startsWith("#") && openCityList(true)) e.preventDefault();
   }
 
@@ -100,67 +111,57 @@ export function NearYou({ listHref = "#cities" }: { listHref?: string }) {
     </>
   );
 
-  if (view.kind === "loading") {
-    return (
-      <section className="ny ny-loading" aria-live="polite" aria-busy="true" aria-labelledby="ny-h">
-        <h2 id="ny-h" className="h3">Outdoor kitchen builders near you</h2>
-        <div className="ny-skel-line" />
-        <div className="ny-grid" aria-hidden="true">
-          <div className="ny-primary ny-skel" />
-          <div className="ny-rows">
-            <div className="ny-skel ny-skel-row" />
-            <div className="ny-skel ny-skel-row" />
-            <div className="ny-skel ny-skel-row" />
-          </div>
-        </div>
-      </section>
-    );
-  }
+  return (
+    <div className={"ny-reserve" + (succeeded ? " is-ok" : "")}>
+      {succeeded && result && (
+        <Results data={result.data} fromDevice={result.fromDevice} actions={actions} />
+      )}
+      <div className="ny-fallback">
+        <section className="ny ny-fallback-body" aria-live="polite" aria-labelledby="ny-fallback-h">
+          <h2 id="ny-fallback-h" className="h3">Find outdoor kitchen builders in your city</h2>
+          <p className="ny-line">
+            {note && <span className="ny-note">{note} </span>}
+            <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating}>
+              {locating ? "Finding your location…" : "Use my location"}
+            </button>
+            {!groups && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <a className="ny-textbtn" href={listHref}>
+                  Choose a city
+                </a>
+              </>
+            )}
+          </p>
+          {groups && count != null && <CityDirectory groups={groups} count={count} />}
+        </section>
+      </div>
+    </div>
+  );
+}
 
-  if (view.kind !== "ok") {
-    const note =
-      view.kind === "non_us" ? "We list builders in US cities only for now." : view.kind === "denied" ? "Location is off, so pick a city below." : null;
-    return (
-      <section className="ny ny-empty" aria-live="polite" aria-labelledby="ny-h">
-        <h2 id="ny-h" className="h3">Find outdoor kitchen builders in your city</h2>
-        <p className="ny-line">
-          {note && <span className="ny-note">{note} </span>}
-          {view.kind !== "denied" && (
-            <>
-              <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating}>
-                {locating ? "Finding your location…" : "Use my location"}
-              </button>
-              {!listHref.startsWith("#") && <span aria-hidden="true"> · </span>}
-            </>
-          )}
-          {!listHref.startsWith("#") && (
-            <a className="ny-textbtn" href={listHref}>
-              Choose a city
-            </a>
-          )}
-        </p>
-      </section>
-    );
-  }
-
-  const { data, fromDevice } = view;
+function Results({ data, fromDevice, actions }: { data: NearbyResponse; fromDevice: boolean; actions: ReactNode }) {
   const nearest = data.nearest as NearbyCity;
   const where = data.place ? cityName({ name: data.place.city, state: data.place.state }) : null;
+  const queued = !!(data.uncovered && data.place);
   return (
     <section className="ny" aria-live="polite" aria-labelledby="ny-h">
       <h2 id="ny-h" className="h3">Outdoor kitchen builders near you</h2>
-      <p className="ny-line">
-        {where && !fromDevice ? <>Near {where}, based on your approximate location. </> : <>Based on your location. </>}
-        Not right? {actions}
-      </p>
-      {data.uncovered && data.place && (
-        <p className="ny-queued">
-          We don&apos;t list builders in {where} yet.{data.onList ? ` ${data.place.city} is on our list to add.` : ""} The closest city we cover is{" "}
-          {cityName(nearest)}
-          {nearest.about ? ` (about ${nearest.about} mi)` : ""}.{data.far ? " Many builders travel. Check their service areas." : ""}
+      {queued ? (
+        <>
+          <p className="ny-queued">
+            We don&apos;t list builders in {where} yet.{data.onList ? ` ${data.place?.city} is on our list to add.` : ""} The closest city we cover is {cityName(nearest)}
+            {nearest.about ? ` (about ${nearest.about} mi)` : ""}.{data.far ? " Many builders travel. Check their service areas." : ""}
+          </p>
+          <p className="ny-line">{actions}</p>
+        </>
+      ) : (
+        <p className="ny-line">
+          {where && !fromDevice ? <>Near {where}, based on your approximate location. </> : <>Based on your location. </>}
+          Not right? {actions}
         </p>
       )}
-      {!data.uncovered && data.far && <p className="ny-queued">Many builders travel. Check their service areas.</p>}
+      {!queued && data.far && <p className="ny-queued">Many builders travel. Check their service areas.</p>}
       <div className="ny-grid">
         <div className="ny-primary">
           <p className="eyebrow">Closest to you</p>

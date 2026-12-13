@@ -9,6 +9,21 @@ import { computeLinkGate } from "@/lib/link-gate";
 
 type Col = { title: string; links: [string, string][] };
 
+/** Spans within the footer's remaining 8 columns. Three columns (Contractors, Guides, About) are 3 + 3 + 2. */
+function columnSpans(count: number): number[] {
+  if (count <= 1) return [8];
+  if (count === 2) return [4, 4];
+  if (count === 3) return [3, 3, 2];
+  if (count === 4) return [2, 2, 2, 2];
+  const base = Math.floor(8 / count);
+  let extra = 8 - base * count;
+  return Array.from({ length: count }, () => {
+    const span = base + (extra > 0 ? 1 : 0);
+    if (extra > 0) extra -= 1;
+    return span;
+  });
+}
+
 /**
  * Footer links only to pages that are indexable (src/lib/link-gate.ts): no placeholder anchors, no noindex
  * pages and no filtered /ideas URLs (removed). A column with no live link is left out.
@@ -26,9 +41,10 @@ export async function Footer() {
   const recipes: [string, string][] = RECIPE_METHODS.filter((m) => isMethodIndexable(m.slug)).slice(0, 4).map((m): [string, string] => [m.short, methodPath(m)]);
   if (gate.recipes) recipes.push(["All methods", "/recipes"]);
 
-  const guides: [string, string][] = [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"], ["About us", "/about"], ["Privacy", "/privacy"]];
+  const guides: [string, string][] = [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"]];
+  const about: [string, string][] = [["About us", "/about"], ["Privacy", "/privacy"]];
 
-  const contractors: [string, string][] = live.map((c): [string, string] => ["Outdoor kitchen builders in " + c.name + ", " + c.state, cityPath(c)]);
+  const contractors: [string, string][] = live.map((c): [string, string] => [c.name + ", " + c.state, cityPath(c)]);
   if (gate.contractors) contractors.push(["All cities", "/contractors"]);
 
   const cols: Col[] = [
@@ -36,7 +52,10 @@ export async function Footer() {
     { title: "Cost", links: cost },
     { title: "Recipes", links: recipes },
     { title: "Guides", links: guides },
+    { title: "About", links: about },
   ].filter((c) => c.links.length > 0);
+  // Brand is span 4 of the 12-column footer. The link columns share the other 8, each span 2–4, so the row fills the width.
+  const spans = columnSpans(cols.length);
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -51,8 +70,8 @@ export async function Footer() {
             </p>
           </div>
           <div className="cols">
-            {cols.map((c) => (
-              <div key={c.title}>
+            {cols.map((c, i) => (
+              <div key={c.title} className={"span-" + spans[i]}>
                 <h5>{c.title}</h5>
                 <ul>
                   {c.links.map(([label, href]) => (
@@ -69,13 +88,13 @@ export async function Footer() {
           <div className="l">
             <p style={{ margin: 0 }}>{AI_NOTE_SHORT}</p>
             <p style={{ margin: "8px 0 0" }}>
-              We never sell or pass on your contact details. You contact builders directly. Cost ranges appear only once they have dated, cited sources.
+              We never sell or pass on your contact details. You contact builders directly. Cost ranges are planning ranges, not quotes, built from dated, cited prices.
             </p>
           </div>
           <div className="r">
             Photos by the photographers credited on each image, via <a href={unsplashUrl} rel="noopener">Unsplash</a>. <Link href="/photo-credits">All photo credits</Link>
             <br />
-            IP geolocation by <a href="https://db-ip.com" rel="noopener">DB-IP</a>
+            Location data by <a href="https://db-ip.com" rel="noopener">DB-IP</a>
           </div>
         </div>
       </div>

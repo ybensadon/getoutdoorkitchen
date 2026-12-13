@@ -53,3 +53,19 @@ export function getRenderableGuide(slug: string): GuideEntry | undefined {
 }
 
 export const renderableGuides = () => GUIDES.filter((g) => getRenderableGuide(g.slug));
+
+/**
+ * Column count for guide cards on the shared 12-column grid.
+ * Four cards use a 2×2 so both rows are full and the 28px titles stay readable.
+ * Other counts prefer a full row, then a layout that does not leave one card alone.
+ */
+export function guideCardLayout(count: number): { className: string; cols: 2 | 3 | 4 } {
+  const preferred = count === 4 ? ([2, 4, 3] as const) : ([4, 3, 2] as const);
+  for (const cols of preferred) {
+    if (count >= cols && count % cols === 0) return { className: `g g${cols}`, cols };
+  }
+  for (const cols of preferred) {
+    if (count > cols && count % cols !== 1) return { className: `g g${cols}`, cols };
+  }
+  return { className: "g g2", cols: 2 };
+}

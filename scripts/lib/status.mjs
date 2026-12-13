@@ -1,6 +1,7 @@
 // Verification, ranking and the city gate, shared by both contractor jobs. Pure functions first
 // (unit-tested), then the DB pass that applies them.
 
+import { linkMismatch } from "./mismatch.mjs";
 export const FRESH_EVIDENCE_DAYS = 90;
 export const FRESH_LICENSE_DAYS = 120; // how old a license check may be before the page stops saying "checked"
 const DAY = 86_400_000;
@@ -129,18 +130,28 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
   }
 
   // Pass 2: ranks and the gate, one city at a time.
-  const cities = await prisma.city.findMany({ select: { id: true, hiddenAt: true } });
+  const cities = await prisma.city.findMany({ select: { id: true, slug: true, state: true, lat: true, lng: true, radiusKm: true, hiddenAt: true } });
+  let excluded = 0;
   const summary = { index: 0, noindex: 0, not_rendered: 0 };
   for (const city of cities) {
     const links = await prisma.contractorCity.findMany({
       where: { cityId: city.id },
       select: {
-        contractorId: true, distanceKm: true, rank: true, score: true, scoreInputs: true,
-        contractor: { select: { id: true, status: true, operatingStatus: true, evidenceJson: true, evidenceCheckedAt: true, licenseStatus: true, licenseIssuedAt: true } },
+        contractorId: true, distanceKm: true, rank: true, score: true, scoreInputs: true, excludedReason: true,
+        contractor: { select: { id: true, status: true, operatingStatus: true, evidenceJson: true, evidenceCheckedAt: true, licenseStatus: true, licenseIssuedAt: true, licenseState: true, locality: true, region: true, postcode: true, lat: true, lng: true } },
       },
     });
+    // Mismatch guard: keep the link row, flag it with a reason (or clear a flag that no longer applies).
+    for (const l of links) {
+      const reason = city.lat == null ? l.excludedReason ?? null : linkMismatch(l.contractor, city);
+      l.excluded = !!reason;
+      if (reason) excluded++;
+      if ((l.excludedReason ?? null) !== reason) {
+        await prisma.contractorCity.update({ where: { contractorId_cityId: { contractorId: l.contractorId, cityId: city.id } }, data: { excludedReason: reason } });
+      }
+    }
     const ranked = links
-      .map((l) => ({ c: { ...l.contractor, status: verification(l.contractor).status }, l, ...scoreFor(l.contractor, l.distanceKm, now) }))
+      .map((l) => ({ c: { ...l.contractor, status: l.excluded ? "excluded" : verification(l.contractor).status }, l, ...scoreFor(l.contractor, l.distanceKm, now) }))
       .sort((a, b) => Number(b.c.status === "verified") - Number(a.c.status === "verified") || b.score - a.score);
     for (const [rank, r] of ranked.entries()) {
       if (r.l.rank === rank + 1 && r.l.score === r.score && same(r.l.scoreInputs, r.inputs)) continue;
@@ -159,6 +170,6 @@ export async function refreshStatusesAndGates(prisma, log = console.log) {
     summary[g.disposition]++;
     await prisma.city.update({ where: { id: city.id }, data: { gateReasons: g.reasons, gateCheckedAt: now } });
   }
-  log("[status] contractors verified: " + verified + "/" + total + "; cities index/noindex/404: " + summary.index + "/" + summary.noindex + "/" + summary.not_rendered);
-  return { verified, contractors: total, cities: summary };
+  log("[status] contractors verified: " + verified + "/" + total + "; city links excluded as mismatched: " + excluded + "; cities index/noindex/404: " + summary.index + "/" + summary.noindex + "/" + summary.not_rendered);
+  return { verified, contractors: total, excludedLinks: excluded, cities: summary };
 }

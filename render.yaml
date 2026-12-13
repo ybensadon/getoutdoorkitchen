@@ -132,6 +132,9 @@ services:
     schedule: "0 12 * * 0" # Sundays 12:00 UTC
     buildCommand: npm ci && npx prisma generate
     startCommand: node scripts/ingest/recipes-support.mjs
+    # Also runs the calculator price refresh (scripts/prices/refresh.mjs) once every 28+ days: rechecks each product
+    # page behind src/content/prices.json and saves the result to the PriceSnapshot table. No keys needed.
+    # Optional: PRICES_FORCE=1 to refresh on the next run regardless of the 28-day gate.
     envVars:
       - key: NODE_VERSION
         value: "22"

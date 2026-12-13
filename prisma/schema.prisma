@@ -286,6 +286,19 @@ model CostRule {
   @@unique([kind, key])
 }
 
+// Calculator prices (the src/content/prices.json shape), one row with id "current". Written by the monthly
+// refresh (scripts/prices/refresh.mjs, run from the recipes-support cron). The calculator reads it entry by entry
+// and falls back to the JSON file for anything missing, invalid or older than the file.
+model PriceSnapshot {
+  id        String   @id // "current"
+  data      Json
+  checkedAt DateTime
+  stale     Int      @default(0) // entries last checked more than 90 days before the refresh
+  failed    Int      @default(0) // sample fetches that failed in the last refresh (last good value kept)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model IngestRun {
   id         String    @id @default(cuid())
   job        String // contractors | licenses | photos | recipes-support

@@ -36,6 +36,9 @@ services:
           property: connectionString
       - key: NEXT_PUBLIC_SITE_URL
         value: https://www.getoutdoorkitchen.com
+      # Public measurement ID, not a secret. The tag is omitted when this variable is unset.
+      - key: GA_MEASUREMENT_ID
+        value: G-9SCSS88M96
     domains:
       - www.getoutdoorkitchen.com
 

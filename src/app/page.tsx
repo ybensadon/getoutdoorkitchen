@@ -13,7 +13,7 @@ import { SlotPhoto } from "@/components/SlotPhoto";
 import { isLinkable } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
-import { getMethod, getRecipe, isMethodIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
+import { getMethod, getRecipe, isMethodIndexable, isRecipeIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { indexableCityStatuses } from "@/lib/contractors";
 import { GUIDE_CATEGORIES, guideCardLayout, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
@@ -191,8 +191,9 @@ async function HomeContent() {
           <div className="g g4 rec4">
             {featured.map(({ r, alt }) => {
               const m = getMethod(r.method)!;
-              return (
-                <Link key={r.slug} className="rcard zoom" href={recipePath(r)}>
+              // Same card either way. A link only when the recipe is reviewed and indexable, matching the method chips above.
+              const card = (
+                <>
                   <SlotPhoto slot={"recipe:" + r.slug} fallback={r.fallbackPhoto} alt={alt} sizes="(max-width: 760px) 50vw, 25vw">
                     <span className="mtag"><Icon name={m.icon} />{m.short}</span>
                   </SlotPhoto>
@@ -201,7 +202,12 @@ async function HomeContent() {
                     <span><Icon name="thermo" />{r.card[0]}</span>
                     <span><Icon name="clock" />{r.card[1]}</span>
                   </div>
-                </Link>
+                </>
+              );
+              return isRecipeIndexable(r) ? (
+                <Link key={r.slug} className="rcard zoom" href={recipePath(r)}>{card}</Link>
+              ) : (
+                <div key={r.slug} className="rcard zoom">{card}</div>
               );
             })}
           </div>
@@ -246,13 +252,13 @@ async function HomeContent() {
                   <div className="bar"><i /></div>
                   <p className="small muted mini-note">
                     A planning range, not a quote, for the priced parts of this example plan. Prices checked {priceTable.checked}.{" "}
-                    <Link className="mini-link" href={exampleHref}>Price your own kitchen <Arrow /></Link>
+                    {gate.calculator && <Link className="mini-link" href={exampleHref}>Price your own kitchen <Arrow /></Link>}
                   </p>
                 </>
               ) : (
                 <p className="small muted mini-note">
                   Pick a layout, size, countertop and appliances in the calculator.{" "}
-                  <Link className="mini-link" href="/cost-calculator">Open the calculator <Arrow /></Link>
+                  {gate.calculator && <Link className="mini-link" href="/cost-calculator">Open the calculator <Arrow /></Link>}
                 </p>
               )}
             </div>

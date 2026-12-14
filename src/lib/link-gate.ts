@@ -5,12 +5,13 @@
  *
  *   /contractors      indexable once at least one city page is indexable (see src/app/contractors/page.tsx)
  *   /recipes          indexable once some cooking method has enough reviewed recipes (isRecipesHubIndexable)
- *   /cost-calculator  CALCULATOR_INDEXABLE below: stays noindex until sourced, dated price ranges exist
+ *   /cost-calculator  CALCULATOR_INDEXABLE below. On, because sourced, dated price ranges exist
+ *                     (src/content/prices.json, checked 2026-12-12).
  *
- * The two constants are imported by the pages themselves, so flipping one both unhides the page to search
- * engines and starts linking to it.
+ * The constant is imported by the calculator page itself, so flipping it both changes the page's robots
+ * meta and starts or stops linking to it.
  */
-export const CALCULATOR_INDEXABLE = false;
+export const CALCULATOR_INDEXABLE = true;
 
 export type LinkGate = { contractors: boolean; recipes: boolean; calculator: boolean };
 

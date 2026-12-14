@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
   title: "Privacy",
-  description: "How GetOutdoorKitchen handles your data: no accounts, no lead forms and no email walls. You contact builders directly.",
+  description: "How GetOutdoorKitchen handles your data: no accounts, no lead forms and no email walls. Google Analytics measures visits and pages viewed. You contact builders directly.",
 });
 
 export default function Privacy() {
@@ -37,7 +37,8 @@ export default function Privacy() {
             <div className="soon-card"><h3>What we store</h3><p>Our hosting provider keeps standard server logs (such as the connection address, browser and the page requested) to run and secure the site.</p></div>
             <div className="soon-card"><h3>Builders near you</h3><p>To show the closest city lists, we look up your approximate city from the connection address of your visit in a database file on our own server (<a href="https://db-ip.com" rel="noopener">DB-IP</a> City Lite). This lookup doesn&apos;t store or log the address or its result. If no list covers your city yet, we count a request for that city (city name and state only, nothing about you). &quot;Use my location&quot; asks your browser only when you tap it, and the rounded location is used once and not stored.</p></div>
             <div className="soon-card"><h3>On your device</h3><p>Saved ideas, recipes and estimates, when those features arrive, stay in your browser&apos;s local storage.</p></div>
-            <div className="soon-card"><h3>Changes</h3><p>If we add analytics or anything else that handles personal data, we will update this page. Last updated December 2026.</p></div>
+            <div className="soon-card"><h3>Analytics</h3><p>Google Analytics measures visits and pages viewed. It loads on every page of the live site, sets cookies in your browser, and sends those page views to Google.</p></div>
+            <div className="soon-card"><h3>Changes</h3><p>If we change how this site handles personal data, we will update this page. Last updated December 2026.</p></div>
           </div>
         </div>
       </section>

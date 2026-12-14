@@ -5,7 +5,7 @@ import { buildSitemap, isoDate, newest, SITEMAP_EXCLUDED } from "../src/lib/site
 import { PAGE_UPDATED } from "../src/content/page-dates.ts";
 import { variantSrc } from "../src/lib/photo-variant-src.ts";
 import { recipeTitle, fullTitleLength, TITLE_MAX } from "../src/lib/title.ts";
-import { computeLinkGate, isLinkable } from "../src/lib/link-gate.ts";
+import { CALCULATOR_INDEXABLE, computeLinkGate, isLinkable } from "../src/lib/link-gate.ts";
 
 const SITE = "https://www.getoutdoorkitchen.com";
 const base = {
@@ -101,9 +101,31 @@ test("link gate: a section is linked only when its page is indexable", () => {
   const none = computeLinkGate({ indexableCities: 0, recipesHubIndexable: false });
   assert.equal(isLinkable(none, "/contractors"), false);
   assert.equal(isLinkable(none, "/recipes"), false);
-  assert.equal(isLinkable(none, "/cost-calculator"), false);
   assert.equal(isLinkable(none, "/guides"), true);
+  // Calculator indexing is its own flag, independent of cities and recipes.
+  assert.equal(CALCULATOR_INDEXABLE, true);
+  assert.equal(none.calculator, true);
+  assert.equal(isLinkable(none, "/cost-calculator"), true);
   const some = computeLinkGate({ indexableCities: 1, recipesHubIndexable: true });
   assert.equal(isLinkable(some, "/contractors"), true);
   assert.equal(isLinkable(some, "/recipes"), true);
+});
+
+test("cost calculator is in the sitemap, with a self canonical and index,follow", () => {
+  const prices = JSON.parse(readFileSync(new URL("../src/content/prices.json", import.meta.url), "utf8"));
+  assert.equal(PAGE_UPDATED["/cost-calculator"], prices.checkedAt);
+  const map = buildSitemap({ ...base, pages: { ...base.pages, "/cost-calculator": PAGE_UPDATED["/cost-calculator"] } });
+  const entry = map.find((e) => e.url === SITE + "/cost-calculator");
+  assert.ok(entry, "sitemap entry");
+  assert.equal(entry.lastModified, "2026-12-12T00:00:00.000Z");
+  // pageMetadata sets a self canonical. index: true omits robots (crawlers use index, follow); index: false is noindex, follow.
+  const seo = readFileSync(new URL("../src/lib/seo.ts", import.meta.url), "utf8");
+  assert.match(seo, /alternates: \{ canonical: path \}/);
+  assert.match(seo, /url: path/);
+  assert.match(seo, /index \? \{\} : \{ robots: \{ index: false, follow: true \} \}/);
+  const page = readFileSync(new URL("../src/app/cost-calculator/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /path: "\/cost-calculator"/);
+  assert.match(page, /index: CALCULATOR_INDEXABLE/);
+  const sm = readFileSync(new URL("../src/app/sitemap.ts", import.meta.url), "utf8");
+  assert.match(sm, /if \(!CALCULATOR_INDEXABLE\) delete pages\["\/cost-calculator"\]/);
 });

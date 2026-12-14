@@ -1,18 +1,23 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Photo } from "@/components/Photo";
-import { Icon } from "@/components/Icon";
+import { Arrow, Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import { GuideToc } from "@/components/GuideToc";
 import { PrintButton } from "@/components/PrintButton";
-import { getRenderableGuide, renderableGuides } from "@/content/guides";
+import { guideCardLayout, getRenderableGuide, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
 import { AI_NOTE_SHORT, SITE_URL } from "@/lib/site";
 import { PHOTOS, SHARE_IMAGES } from "@/lib/photos";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata, publisherJsonLd } from "@/lib/seo";
 import { getLinkGate } from "@/lib/link-gate.server";
+import { indexableCityStatuses } from "@/lib/contractors";
 import "../guide.css";
+
+// City links in the builder block are read at request time (the build has no database).
+export const instant = false;
 
 export function generateStaticParams() {
   return renderableGuides().map((g) => ({ slug: g.slug }));
@@ -25,35 +30,38 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
   if (!g || !body) return { robots: { index: false, follow: false } };
   return pageMetadata({
     path: `/guides/${g.slug}`,
-    title: g.title,
-    description: g.description ?? g.summary,
+    title: g.seoTitle ?? g.title,
+    absoluteTitle: !!g.seoTitle,
+    description: g.seoDescription ?? g.description ?? g.summary,
     ogType: "article",
     image: SHARE_IMAGES[g.share ?? "guideLayout"],
   });
 }
 
 export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
+  await connection();
   const { slug } = await params;
   const g = getRenderableGuide(slug);
   const body = GUIDE_BODIES[slug];
   if (!g || !body) notFound();
   const Body = body.Body;
   const gate = await getLinkGate();
-  // Next steps: the other published guides first (each is a real, indexable page), then the shared links. No placeholder cards.
-  // Three at most.
+  const indexable = await indexableCityStatuses();
+  const cities = indexable.map((c) => ({ slug: c.slug, name: c.name, state: c.state }));
+  // Two other guides, then a builder card and a calculator card. Recipes stay behind their own gate.
   const guideIcons: Record<string, IconName> = { planning: "ruler", materials: "layers", utilities: "bolt", permits: "shield", hiring: "users" };
-  const otherGuides = renderableGuides()
+  const related = renderableGuides()
     .filter((x) => x.slug !== g.slug)
+    .slice(0, 2)
     .map((x) => ({ href: "/guides/" + x.slug, icon: guideIcons[x.category] ?? "book", title: x.title, body: x.summary }));
   const nextSteps: { href: string; icon: IconName; title: string; body: string }[] = [
-    ...otherGuides,
-    { href: "/contractors/how-we-choose", icon: "shield", title: "How we choose builders", body: "What a builder's own website has to show, and how license records fit in." },
+    ...related,
     ...(gate.contractors ? [{ href: "/contractors", icon: "pin" as const, title: "Find a builder near you", body: "Explained recommendations, city by city." }] : []),
     ...(gate.calculator ? [{ href: "/cost-calculator", icon: "calc" as const, title: "Price your kitchen", body: "Pick appliances and extras and see what each part is based on." }] : []),
     ...(gate.recipes ? [{ href: "/recipes", icon: "recipe" as const, title: "Cook in it", body: "Fire-cooking recipes for every kind of fire." }] : []),
-    { href: "/guides", icon: "book", title: "All guides", body: "Every outdoor kitchen guide, as it is published." },
-    { href: "/about", icon: "idea", title: "How this site works", body: "What we cover, where information comes from and how we use AI." },
   ];
+  const toc = body.toc.filter((item) => item.id !== "builders" || cities.length > 0);
+  const nextGrid = nextSteps.length === 4 ? "g g4" : guideCardLayout(Math.max(nextSteps.length, 1)).className;
 
   const crumbs = [
     { name: "Home", path: "/" },
@@ -97,7 +105,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <div><small>By</small><b>GetOutdoorKitchen</b></div>
                 <div><small>Level</small><b>{body.level}</b></div>
               </div>
-              <p className="small muted" style={{ marginTop: 14, maxWidth: 360 }}>{AI_NOTE_SHORT}</p>
+              <p className="small muted" style={{ marginTop: 14, maxWidth: 360 }}>{AI_NOTE_SHORT} <Link href="/about">How we use AI</Link></p>
             </div>
           </div>
           <div className="gpic">
@@ -108,8 +116,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
 
       <div className="wrap">
         <article className="art">
-          <GuideToc items={body.toc} />
-          <Body />
+          <GuideToc items={toc} />
+          <Body cities={cities} showCalculator={gate.calculator} />
           <aside className="aside">
             {gate.calculator && (
               <div className="acard dark">
@@ -136,9 +144,12 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <p className="eyebrow">Next steps</p>
               <h2 className="h2">Keep planning.</h2>
             </div>
+            <div className="r">
+              <Link className="link" href="/guides">All guides <Arrow /></Link>
+            </div>
           </div>
-          <div className="g g3">
-            {nextSteps.slice(0, 3).map((c) => (
+          <div className={nextGrid}>
+            {nextSteps.map((c) => (
               <Link key={c.href} className="ncard" href={c.href}><Icon name={c.icon} /><h3>{c.title}</h3><p>{c.body}</p></Link>
             ))}
           </div>

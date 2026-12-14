@@ -301,7 +301,7 @@ async function HomeContent() {
             <NearYou listHref="/contractors#cities" />
             <p className="ny-all">
               <Link className="link" href="/contractors">
-                All cities <Arrow />
+                Outdoor kitchen builders by city <Arrow />
               </Link>
             </p>
           </div>

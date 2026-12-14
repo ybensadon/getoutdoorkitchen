@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import type { GuideBodyProps } from "./guide-links";
 import { LAYOUT_TOC, LayoutGuideBody } from "./LayoutGuide";
 import { COUNTERTOP_TOC, CountertopGuideBody } from "./outdoor-kitchen-countertop-materials";
 import { DECK_TOC, DeckGuideBody } from "./outdoor-kitchen-on-a-deck";
@@ -19,7 +20,7 @@ export type GuideBody = {
   photo: PhotoKey;
   photoAlt: string;
   toc: TocItem[];
-  Body: ComponentType;
+  Body: ComponentType<GuideBodyProps>;
 };
 
 /** Per-guide content. Keys must match GUIDE_BODY_SLUGS in src/content/guides.ts. */

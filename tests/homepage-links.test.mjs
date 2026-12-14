@@ -64,3 +64,23 @@ test("no indexable page source links to a noindex recipe, method, or /ideas URL"
   assert.match(read("src/app/page.tsx"), /PILLAR_CARDS\.filter\(\(c\) => isLinkable\(gate, c\.href\)\)/);
   assert.match(read("src/app/layout.tsx"), /PILLARS\.filter\(\(p\) => isLinkable\(gate, p\.href\)\)/);
 });
+
+test("guide, city and calculator blocks do not list a noindex city or an ungated recipe", () => {
+  const guide = read("src/app/guides/[slug]/page.tsx");
+  assert.match(guide, /indexableCityStatuses\(\)/);
+  assert.match(guide, /showCalculator=\{gate\.calculator\}/);
+  assert.match(guide, /href="\/guides">All guides/);
+  assert.match(read("src/app/cost-calculator/page.tsx"), /indexableCityStatuses\(\)/);
+  assert.match(read("src/app/cost-calculator/page.tsx"), /wageTableRows\(prices, await indexableCityStatuses\(\)\)/);
+  assert.match(read("src/app/cost-calculator/page.tsx"), /<Suspense fallback=\{null\}>/);
+  assert.match(read("src/app/contractors/[slug]/page.tsx"), /indexableCityStatuses\(\)/);
+  assert.match(read("src/app/contractors/[slug]/page.tsx"), /gate\.calculator &&/);
+  assert.match(read("src/components/FindBuilder.tsx"), /cities\.length === 0\) return null/);
+  assert.match(read("src/components/FindBuilder.tsx"), /getRenderableGuide\(slug\)/);
+  assert.match(read("src/components/PlanCards.tsx"), /renderableGuides\(\)/);
+  assert.match(read("src/components/PlanCards.tsx"), /showCalculator && \(!city \|\| hasWages\)/);
+  assert.doesNotMatch(read("src/components/FindBuilder.tsx"), /\/recipes/);
+  assert.doesNotMatch(read("src/components/PlanCards.tsx"), /\/recipes/);
+  assert.doesNotMatch(read("src/lib/related-cities.ts"), /\/recipes/);
+  assert.match(read("src/app/page.tsx"), /Outdoor kitchen builders by city/);
+});

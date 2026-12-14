@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Arrow } from "@/components/Icon";
+import { PlanCards } from "@/components/PlanCards";
+import { StateJump } from "@/components/StateJump";
 import { cityPath, STATE_NAMES } from "@/lib/cities";
 import { cityStatuses } from "@/lib/contractors";
 import { pageMetadata } from "@/lib/seo";
@@ -9,6 +11,7 @@ import { connection } from "next/server";
 import { NearYou } from "@/components/NearYou";
 import type { CityGroup } from "@/components/CityDirectory";
 import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
+import { getLinkGate } from "@/lib/link-gate.server";
 import "@/components/coming-soon.css";
 
 // The hub is indexable only once it links at least one indexable city (Growth review, section 4).
@@ -41,6 +44,7 @@ async function ContractorsBody() {
   }
   const groups = [...byState.values()].sort((x, y) => x.stateName.localeCompare(y.stateName));
   for (const g of groups) g.cities.sort((x, y) => x.name.localeCompare(y.name));
+  const gate = await getLinkGate();
   return (
     <div className="pg-soon">
       <ScrollTopOnNavigate />
@@ -62,6 +66,9 @@ async function ContractorsBody() {
               <p className="lede">A short, explained list of outdoor kitchen builders for each city. No lead forms: you call or visit a builder directly, and we never pass on your details.</p>
             </div>
           </div>
+          {groups.length > 0 && (
+            <StateJump states={groups.map((g) => ({ state: g.state, stateName: g.stateName, count: g.cities.length }))} />
+          )}
           {live.length > 0 && (
             <>
               {/* Same HTML for every visitor: the fallback (heading, filter, start of the city list) is in the
@@ -69,6 +76,18 @@ async function ContractorsBody() {
               <NearYou groups={groups} count={live.length} />
             </>
           )}
+        </div>
+      </section>
+      <section className="sec tight">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="l">
+              <p className="eyebrow">Before you call</p>
+              <h2 className="h2">Before you call.</h2>
+              <p className="lede" style={{ marginTop: 16 }}>A few minutes with these makes quotes easier to compare.</p>
+            </div>
+          </div>
+          <PlanCards showCalculator={gate.calculator} hasWages cardClass="soon-card" />
         </div>
       </section>
       <section className="sec tight">

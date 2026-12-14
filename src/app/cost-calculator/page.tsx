@@ -11,7 +11,7 @@ import { CALCULATOR_INDEXABLE } from "@/lib/link-gate";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "./calculator.css";
 
-// Indexing is still switched by CALCULATOR_INDEXABLE (src/lib/link-gate.ts), which also turns on links to this page.
+// Indexing follows CALCULATOR_INDEXABLE (src/lib/link-gate.ts), which also turns links to this page on and off.
 export const metadata: Metadata = pageMetadata({
   path: "/cost-calculator",
   title: "Outdoor kitchen cost calculator",

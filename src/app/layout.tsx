@@ -5,10 +5,11 @@ import { Footer } from "@/components/Footer";
 import { PILLARS, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { getLinkGate } from "@/lib/link-gate.server";
-import { computeLinkGate } from "@/lib/link-gate";
+import { computeLinkGate, isLinkable } from "@/lib/link-gate";
+import { gaMeasurementId } from "@/lib/ga";
 import { isRecipesHubIndexable } from "@/lib/recipes";
-import { isLinkable } from "@/lib/link-gate";
 import "./globals.css";
 import { EntryUrlRecorder } from "@/components/ScrollTopOnNavigate";
 
@@ -56,6 +57,15 @@ async function SiteFooter() {
   return <Footer />;
 }
 
+// Read after connection() so the id is taken at request time and the rest of the layout can still prerender.
+// An unset, off, or invalid GA_MEASUREMENT_ID renders nothing.
+async function SiteAnalytics() {
+  await connection();
+  const measurementId = gaMeasurementId();
+  if (!measurementId) return null;
+  return <GoogleAnalytics measurementId={measurementId} />;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={serif.variable + " " + sans.variable + " " + mono.variable}>
@@ -67,6 +77,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Suspense fallback={null}>
           <SiteFooter />
+        </Suspense>
+        <Suspense fallback={null}>
+          <SiteAnalytics />
         </Suspense>
       </body>
     </html>

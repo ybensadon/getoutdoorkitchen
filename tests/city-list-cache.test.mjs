@@ -48,6 +48,6 @@ test("home page city links are rendered per request", () => {
 
 test("header and footer links are rendered per request", () => {
   const src = read("src/app/layout.tsx");
-  assert.equal((src.match(/await connection\(\)/g) || []).length, 2);
+  assert.equal((src.match(/await connection\(\)/g) || []).length, 3, "header, footer, and analytics");
   assert.match(src, /<Suspense/);
 });

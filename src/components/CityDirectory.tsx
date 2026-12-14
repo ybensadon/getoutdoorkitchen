@@ -19,12 +19,12 @@ function previewGroups(groups: CityGroup[], maxCities: number): CityGroup[] {
   return out;
 }
 
-function StateList({ groups }: { groups: CityGroup[] }) {
+function StateList({ groups, anchors }: { groups: CityGroup[]; anchors?: boolean }) {
   return (
     <div className="cdir-grid">
       {groups.map((g) => (
         <div key={g.state} className="cdir-state">
-          <h3>{g.stateName}</h3>
+          <h3 id={anchors ? "state-" + g.state.toLowerCase() : undefined}>{g.stateName}</h3>
           <ul>
             {g.cities.map((c) => (
               <li key={c.path}>
@@ -48,10 +48,16 @@ export function CityDirectory({ groups, count }: { groups: CityGroup[]; count: n
   const [q, setQ] = useState("");
   const inputId = useId();
   useEffect(() => {
-    if (window.location.hash === "#cities") {
-      const d = document.getElementById("all-cities") as HTMLDetailsElement | null;
-      if (d) d.open = true;
-    }
+    const open = () => {
+      const hash = window.location.hash;
+      if (hash === "#cities" || hash.startsWith("#state-")) {
+        const d = document.getElementById("all-cities") as HTMLDetailsElement | null;
+        if (d) d.open = true;
+      }
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
   }, []);
   const term = q.trim().toLowerCase();
   const shown = useMemo(
@@ -84,7 +90,7 @@ export function CityDirectory({ groups, count }: { groups: CityGroup[]; count: n
           </svg>
         </summary>
         <div className="cdir-body">
-          <StateList groups={shown} />
+          <StateList groups={shown} anchors />
         </div>
       </details>
     </div>

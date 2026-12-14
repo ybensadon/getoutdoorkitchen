@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { GUIDES, guideCardLayout, renderableGuides } from "../src/content/guides.ts";
+import { TITLE_MAX, fullTitleLength } from "../src/lib/title.ts";
 
 const PUBLISHED = [
   "planning-your-outdoor-kitchen-layout",
@@ -31,6 +32,27 @@ test("guide card columns do not leave a single card on the last row", () => {
   for (const n of [2, 3, 4, 5, 6, 7, 8]) {
     const { cols } = guideCardLayout(n);
     assert.notEqual(n % cols, 1, `${n} cards in ${cols} columns`);
+  }
+});
+
+test("published guide seo titles and descriptions fit the result limits", () => {
+  const page = readFileSync(new URL("../src/app/guides/[slug]/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /title: g\.seoTitle \?\? g\.title/);
+  assert.match(page, /absoluteTitle: !!g\.seoTitle/);
+  assert.match(page, /description: g\.seoDescription \?\? g\.description \?\? g\.summary/);
+  const expected = {
+    "planning-your-outdoor-kitchen-layout": ["Outdoor Kitchen Layout: 5 Layouts, Zones & Clearances", "How to plan an outdoor kitchen: choose from 5 layouts, set up four zones, size aisles and landing space, and check wind, smoke and utilities."],
+    "outdoor-kitchen-counter-height-and-depth": ["Outdoor Kitchen Counter Height, Depth & Dimensions", "Outdoor kitchen counter height, depth and island dimensions from maker specs and NKBA: cabinets, grill cut-outs, bar knee space, backsplash, aisles."],
+    "outdoor-kitchen-on-a-deck": ["Can You Build an Outdoor Kitchen on a Deck? What to Check", "Can you build an outdoor kitchen on a deck? Yes, if the framing is checked. Wood, composite and raised decks: load, fire safety, gas, power, permits."],
+    "outdoor-kitchen-countertop-materials": ["Outdoor Kitchen Countertop Materials by Climate", "Granite, porcelain, concrete, tile or stainless outdoor kitchen countertops, compared by climate: sun, freeze-thaw and salt air. Sources linked."],
+  };
+  for (const g of renderableGuides()) {
+    assert.equal(g.updated, "2026-12-14", g.slug);
+    assert.equal(g.seoTitle, expected[g.slug][0]);
+    assert.equal(g.seoDescription, expected[g.slug][1]);
+    assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);
+    assert.ok(fullTitleLength({ title: g.seoTitle, absolute: true }) <= TITLE_MAX);
+    assert.ok(g.seoDescription.length <= 155, g.slug + " " + g.seoDescription.length);
   }
 });
 

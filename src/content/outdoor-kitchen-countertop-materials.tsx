@@ -16,9 +16,10 @@
  *   .prose .srcs{padding-left:20px;margin:0 0 16px}.prose .srcs li{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin-bottom:8px}
  * Links: external sources use className="link" (same class the About page uses for in-text links).
  */
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
+import { FindBuilder, GuideLink, MaybeCalc } from "@/components/FindBuilder";
+import type { GuideBodyProps } from "./guide-links";
 
 export const COUNTERTOP_TOC = [
   { id: "a", label: "The short answer, by climate" },
@@ -32,7 +33,9 @@ export const COUNTERTOP_TOC = [
   { id: "i", label: "Tile countertops" },
   { id: "j", label: "Does it need sealing?" },
   { id: "k", label: "Thickness, edges and overhang" },
+  { id: "faq", label: "Questions" },
   { id: "l", label: "Checklist" },
+  { id: "builders", label: "Find a builder" },
   { id: "m", label: "Sources" },
 ];
 
@@ -46,7 +49,7 @@ function A({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-export function CountertopGuideBody() {
+export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What is the best material for outdoor kitchen countertops?</h2>
@@ -148,10 +151,23 @@ export function CountertopGuideBody() {
       <p>Whatever you pick, follow the maker&apos;s written care instructions, and keep them with your paperwork for warranty claims.</p>
 
       <h2 id="k"><span className="n">11</span>Thickness, edges and overhang</h2>
-      <p>Slab thickness changes weight and cost of support. Dekton&apos;s data sheet covers 8, 12, 20 and 30 mm slabs, weighing about 4.1, 6.2, 10.3 and 15.8 lb/ft² for Family I. That matters if your island sits on a raised structure; see our guide to <Link className="link" href="/guides/outdoor-kitchen-on-a-deck">building an outdoor kitchen on a deck</Link>.</p>
-      <p>The appliance sets the edge details. Weber recommends a 3/4 in countertop overhang and a notched front edge so its grill frame can slide in, and Napoleon says that if a countertop overhangs the enclosure, its corners must be notched at least 1 3/16 in for the control-panel end caps. Seating overhang is a separate question, covered in <Link className="link" href="/guides/outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions</Link>. To place landing counter beside each hot appliance, start with the <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">layout guide</Link>.</p>
+      <p>Slab thickness changes weight and cost of support. Dekton&apos;s data sheet covers 8, 12, 20 and 30 mm slabs, weighing about 4.1, 6.2, 10.3 and 15.8 lb/ft² for Family I. That matters if your island sits on a raised structure; see our guide to <GuideLink slug="outdoor-kitchen-on-a-deck">building an outdoor kitchen on a deck</GuideLink>.</p>
+      <p>The appliance sets the edge details. Weber recommends a 3/4 in countertop overhang and a notched front edge so its grill frame can slide in, and Napoleon says that if a countertop overhangs the enclosure, its corners must be notched at least 1 3/16 in for the control-panel end caps. Seating overhang is a separate question, covered in <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions</GuideLink>. To place landing counter beside each hot appliance, start with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>.</p>
+      <p>The <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> shows a sourced price only for butcher block. Slab fabrication and countertop install show &quot;Get a quote&quot;, because we found no public source for those prices or hours. These are planning ranges, not quotes.</p>
 
-      <h2 id="l"><span className="n">12</span>Countertop checklist</h2>
+      <h2 id="faq"><span className="n">12</span>Countertop questions</h2>
+      <h3>What is the best material for outdoor kitchen countertops?</h3>
+      <p>It depends on your climate. In a cold climate, choose by how little water the material takes in and ask for the ASTM C373 absorption and C1026 freeze-thaw results. In a hot, sunny one, ask for the maker&apos;s written statement for outdoor use and a sealer that will not yellow in sunlight. Near the sea, watch stainless steel and each maker&apos;s warranty terms for salt exposure.</p>
+      <h3>Can you use quartz countertops outside?</h3>
+      <p>Only if the maker sells and warrants that product for outdoor use. Cambria&apos;s Full Lifetime Warranty applies to interior use and lists outdoor installation as not covered. Caesarstone sells a dedicated Outdoor line with a 10-year limited residential warranty that applies only to that line.</p>
+      <h3>What is the best countertop for a cold climate?</h3>
+      <p>One that absorbs very little water. Water left on an exterior tile surface in a cold climate will freeze, expand and eventually cause the system to fail (TileLetter), so ask for the test results in writing.</p>
+      <h3>What countertop is best near the coast?</h3>
+      <p>Stainless steel needs care near salt air. ASSDA says tea staining is most common within about five kilometres of the surf and that grade 316, or equivalent, should be the minimum within that distance.</p>
+      <h3>Does an outdoor countertop need sealing?</h3>
+      <p>See the sealing section above. Some sealers yellow or degrade in sunlight within months, per the Concrete Countertop Institute.</p>
+
+      <h2 id="l"><span className="n">13</span>Countertop checklist</h2>
       <ul className="check">
         <li className="ok"><i />Maker states the product is rated for outdoor use, in writing</li>
         <li className="ok"><i />Warranty temperature range covers your local winters and summers</li>
@@ -163,7 +179,9 @@ export function CountertopGuideBody() {
         <li><i />Fabricator has told you whether a granite slab is resin-treated</li>
       </ul>
 
-      <h2 id="m"><span className="n">13</span>Sources</h2>
+      <FindBuilder slug="outdoor-kitchen-countertop-materials" cities={cities} number="14" />
+
+      <h2 id="m"><span className="n">15</span>Sources</h2>
       <p>Checked Dec 10, 2026. Manufacturer pages and warranties change, so confirm current terms before you buy.</p>
       <ol className="srcs">
         <li>Cosentino, <A href="https://assetstools.cosentino.com/api/v1/bynder/doc/221CDFBE-BDF0-4AD3-97C0F4C88210F87D/dekton-technical-datasheet-en.pdf">Dekton Technical Data Sheet</A> (rev. 26, Nov 2023): absorption, freeze-thaw, thermal shock, staining, weights and thicknesses.</li>

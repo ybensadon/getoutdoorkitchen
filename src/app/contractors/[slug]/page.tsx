@@ -4,9 +4,13 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 import { Icon, Arrow } from "@/components/Icon";
+import { PlanCards } from "@/components/PlanCards";
 import type { IconName } from "@/lib/icons";
 import { cityPath, STATE_NAMES } from "@/lib/cities";
-import { getCityPage, type ContractorCard } from "@/lib/contractors";
+import { getCityPage, indexableCityStatuses, type ContractorCard } from "@/lib/contractors";
+import { laborSentence } from "@/lib/labor-facts";
+import { loadPrices } from "@/lib/calculator";
+import { getLinkGate } from "@/lib/link-gate.server";
 import { categoryLabel, formatDate, formatPhone, licenseBoardName, milesFrom } from "@/lib/contractor-format";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
@@ -206,6 +210,10 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
   const p = await load(slug);
   if (!p || !p.eligibility.rendered) notFound();
   const { city, contractors } = p;
+  const indexable = await indexableCityStatuses();
+  const gate = await getLinkGate();
+  const { prices } = await loadPrices();
+  const labor = laborSentence(prices, city.slug, STATE_NAMES[city.state] ?? city.state);
 
   const crumbs = [
     { name: "Home", path: "/" },
@@ -249,7 +257,11 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
         <div className="wrap g g12">
           <div className="list">
             <div className="count">
-              <span><b>{contractors.length} builders</b>{p.lastVerified ? <> · last checked {formatDate(p.lastVerified)}</> : null}</span>
+              <span>
+                <b>{contractors.length} builders</b>
+                {p.lastVerified ? <> · last checked {formatDate(p.lastVerified)}</> : null}
+                {indexable.length > 0 && <> · <Link href="/contractors">All {indexable.length} cities</Link></>}
+              </span>
               {!p.eligibility.indexable && <span className="tag">Short list</span>}
             </div>
             {contractors.map((c, i) => (
@@ -270,6 +282,19 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
               <Link className="link" href="/contractors/how-we-choose">How we choose builders <Arrow /></Link>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="l">
+              <p className="eyebrow">Before you call</p>
+              <h2 className="h2">Before you call a builder.</h2>
+              <p className="lede" style={{ marginTop: 16 }}>A few minutes with these makes quotes easier to compare.</p>
+            </div>
+          </div>
+          <PlanCards city={{ slug: city.slug, name: city.name }} showCalculator={gate.calculator} hasWages={!!labor} cardClass="crit" />
         </div>
       </section>
 
@@ -297,10 +322,10 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
         </div>
       </section>
 
-      {(paragraphs.length > 0 || p.facts.length > 0 || p.nearby.length > 0) && (
+      {(paragraphs.length > 0 || p.facts.length > 0 || p.related.length > 0 || labor) && (
         <section className="sec local">
           <div className="wrap">
-            {(paragraphs.length > 0 || p.facts.length > 0) && (
+            {(paragraphs.length > 0 || p.facts.length > 0 || labor) && (
               <div className="sec-head">
                 <div className="l">
                   <p className="eyebrow">About this list</p>
@@ -308,13 +333,24 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
                 </div>
               </div>
             )}
-            {paragraphs.length > 0 && (
+            {(paragraphs.length > 0 || labor) && (
               <div className="g g12">
                 <div className="ctext">
                   {paragraphs.map((t, i) => (
                     <p key={i}>{t}</p>
                   ))}
-                  {p.writeup.disclosure && <p><small>{p.writeup.disclosure}</small></p>}
+                  {labor && (
+                    <p>
+                      {labor}{" "}
+                      <a href={prices.wages.sourceUrl} rel="noopener">{prices.wages.source}</a>. Checked {prices.wages.checkedAt}.
+                      {gate.calculator && (
+                        <> The calculator uses these wages: <Link href={"/cost-calculator?city=" + city.slug}>price an outdoor kitchen with {city.name} labor wages</Link>.</>
+                      )}
+                    </p>
+                  )}
+                  {(p.writeup.disclosure || paragraphs.length > 0) && (
+                    <p><small>{p.writeup.disclosure ? <>{p.writeup.disclosure} </> : null}<Link href="/about">How we use AI</Link></small></p>
+                  )}
                 </div>
               </div>
             )}
@@ -332,13 +368,13 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
                 ))}
               </div>
             )}
-            {p.nearby.length > 0 && (
+            {p.related.length > 0 && (
               <>
-                <h3 className="h4" style={{ margin: "56px 0 16px" }}>Nearby cities</h3>
+                <h3 className="h4" style={{ margin: "56px 0 16px" }}>More outdoor kitchen builders nearby</h3>
                 <div className="near">
-                  {p.nearby.map((n) => (
+                  {p.related.map((n) => (
                     <Link key={n.slug} href={cityPath(n)}>
-                      Outdoor kitchen builders in {n.name} <Arrow />
+                      Outdoor kitchen builders in {n.name}, {n.state} <Arrow />
                     </Link>
                   ))}
                 </div>

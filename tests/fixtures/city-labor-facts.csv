@@ -1,0 +1,69 @@
+slug,city,state,bls_area,level,electrician_p25,electrician_median,electrician_p75,brickmason_p25,brickmason_median,brickmason_p75,release,checked_at
+new-york-ny,New York,NY,"New York-Newark-Jersey City, NY-NJ",metro,29.81,37.99,60.59,36.2,44.37,57,May 2025,2026-12-12
+los-angeles-ca,Los Angeles,CA,"Los Angeles-Long Beach-Anaheim, CA",metro,28.29,35.49,49.01,27.98,30.51,37.59,May 2025,2026-12-12
+chicago-il,Chicago,IL,"Chicago-Naperville-Elgin, IL-IN",metro,35.77,49.21,57.05,29.78,43.26,49.31,May 2025,2026-12-12
+houston-tx,Houston,TX,"Houston-Pasadena-The Woodlands, TX",metro,22.71,28.45,35.44,24.15,27.12,27.9,May 2025,2026-12-12
+phoenix-az,Phoenix,AZ,"Phoenix-Mesa-Chandler, AZ",metro,23.51,29.43,37.05,27.31,28.55,33.48,May 2025,2026-12-12
+philadelphia-pa,Philadelphia,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",metro,27.84,35.86,50.11,29.34,36.52,47.31,May 2025,2026-12-12
+san-antonio-tx,San Antonio,TX,"San Antonio-New Braunfels, TX",metro,21.78,27.41,31.61,23.65,27.2,27.65,May 2025,2026-12-12
+san-diego-ca,San Diego,CA,"San Diego-Chula Vista-Carlsbad, CA",metro,28.9,36.62,48.92,23.98,30.43,36.94,May 2025,2026-12-12
+dallas-tx,Dallas,TX,"Dallas-Fort Worth-Arlington, TX",metro,22.85,28.37,34.32,24.04,28.56,28.72,May 2025,2026-12-12
+austin-tx,Austin,TX,"Austin-Round Rock-San Marcos, TX",metro,22.97,29.03,35.25,24.39,28.98,29.32,May 2025,2026-12-12
+jacksonville-fl,Jacksonville,FL,"Jacksonville, FL",metro,22.9,28.02,29.54,22.84,28.12,41.21,May 2025,2026-12-12
+fort-worth-tx,Fort Worth,TX,"Dallas-Fort Worth-Arlington, TX",metro,22.85,28.37,34.32,24.04,28.56,28.72,May 2025,2026-12-12
+columbus-oh,Columbus,OH,"Columbus, OH",metro,24.19,31.11,38.45,29.01,35.36,39.76,May 2025,2026-12-12
+charlotte-nc,Charlotte,NC,"Charlotte-Concord-Gastonia, NC-SC",metro,23.5,28.41,30.95,23.2,25.24,27.96,May 2025,2026-12-12
+san-francisco-ca,San Francisco,CA,"San Francisco-Oakland-Fremont, CA",metro,33.7,44.63,62.63,30.88,37.19,51.96,May 2025,2026-12-12
+indianapolis-in,Indianapolis,IN,"Indianapolis-Carmel-Greenwood, IN",metro,23.16,31.31,41.97,29.71,34.99,38.64,May 2025,2026-12-12
+seattle-wa,Seattle,WA,"Seattle-Tacoma-Bellevue, WA",metro,36.35,48.93,60.55,38.99,47.04,51.76,May 2025,2026-12-12
+denver-co,Denver,CO,"Denver-Aurora-Centennial, CO",metro,23.52,30.36,38.28,31.29,36.12,37.06,May 2025,2026-12-12
+washington-dc,Washington,DC,"Washington-Arlington-Alexandria, DC-VA-MD-WV",metro,28.4,36.5,49.65,23.92,29.17,30.98,May 2025,2026-12-12
+boston-ma,Boston,MA,"Boston-Cambridge-Newton, MA-NH",metro,28.03,38.42,49.11,37.16,46.62,65.44,May 2025,2026-12-12
+nashville-tn,Nashville,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN",metro,25.1,30.45,37.95,29.65,31.91,35.19,May 2025,2026-12-12
+oklahoma-city-ok,Oklahoma City,OK,"Oklahoma City, OK",metro,22.51,29.33,36.89,21.85,24.62,27.9,May 2025,2026-12-12
+las-vegas-nv,Las Vegas,NV,"Las Vegas-Henderson-North Las Vegas, NV",metro,23.26,34.08,46.72,24.07,26.72,29.54,May 2025,2026-12-12
+detroit-mi,Detroit,MI,"Detroit-Warren-Dearborn, MI",metro,28.96,39.42,45.36,26.99,30.21,39.25,May 2025,2026-12-12
+portland-or,Portland,OR,"Portland-Vancouver-Hillsboro, OR-WA",metro,37.95,50.53,60.26,36.1,39.28,48.93,May 2025,2026-12-12
+memphis-tn,Memphis,TN,"Memphis, TN-MS-AR",metro,23.23,29.27,36.87,25.37,31.42,33.44,May 2025,2026-12-12
+louisville-ky,Louisville,KY,"Louisville/Jefferson County, KY-IN",metro,23.33,30.02,38.92,25.15,29.38,33.87,May 2025,2026-12-12
+baltimore-md,Baltimore,MD,"Baltimore-Columbia-Towson, MD",metro,26.96,31.54,44.2,22.54,27.89,30.08,May 2025,2026-12-12
+milwaukee-wi,Milwaukee,WI,"Milwaukee-Waukesha, WI",metro,27.48,37.41,47.39,31.34,46.16,47.7,May 2025,2026-12-12
+albuquerque-nm,Albuquerque,NM,"Albuquerque, NM",metro,22.37,28.43,35.04,17.39,21.11,23.26,May 2025,2026-12-12
+tucson-az,Tucson,AZ,"Tucson, AZ",metro,22.34,28.6,35.3,23.15,26.59,29.02,May 2025,2026-12-12
+fresno-ca,Fresno,CA,"Fresno, CA",metro,27.48,34.48,45.69,29.01,33.2,43,May 2025,2026-12-12
+sacramento-ca,Sacramento,CA,"Sacramento-Roseville-Folsom, CA",metro,25.35,35.98,47.18,29.45,35.49,40.79,May 2025,2026-12-12
+kansas-city-mo,Kansas City,MO,"Kansas City, MO-KS",metro,25.41,36.95,46.85,28.36,34.8,39.77,May 2025,2026-12-12
+atlanta-ga,Atlanta,GA,"Atlanta-Sandy Springs-Roswell, GA",metro,22.51,28.2,37.94,18,27.21,35.79,May 2025,2026-12-12
+omaha-ne,Omaha,NE,"Omaha, NE-IA",metro,23.5,30.02,38.68,26.95,30.71,32.37,May 2025,2026-12-12
+colorado-springs-co,Colorado Springs,CO,"Colorado Springs, CO",metro,22.99,28.47,35.56,30.09,31.5,34.68,May 2025,2026-12-12
+raleigh-nc,Raleigh,NC,"Raleigh-Cary, NC",metro,23.44,27.31,29.72,22.21,24,29.61,May 2025,2026-12-12
+miami-fl,Miami,FL,"Miami-Fort Lauderdale-West Palm Beach, FL",metro,23.59,28.19,30.4,21.87,27.16,31.55,May 2025,2026-12-12
+virginia-beach-va,Virginia Beach,VA,"Virginia Beach-Chesapeake-Norfolk, VA-NC",metro,23.76,29.98,35.42,22.43,24.22,27.4,May 2025,2026-12-12
+oakland-ca,Oakland,CA,"San Francisco-Oakland-Fremont, CA",metro,33.7,44.63,62.63,30.88,37.19,51.96,May 2025,2026-12-12
+minneapolis-mn,Minneapolis,MN,"Minneapolis-St. Paul-Bloomington, MN-WI",metro,28.52,39.37,50.43,44.37,47.1,47.68,May 2025,2026-12-12
+tulsa-ok,Tulsa,OK,"Tulsa, OK",metro,23.4,29.94,37.18,21.88,27.92,29.24,May 2025,2026-12-12
+tampa-fl,Tampa,FL,"Tampa-St. Petersburg-Clearwater, FL",metro,23.23,27.62,29.72,22.4,27.64,30,May 2025,2026-12-12
+new-orleans-la,New Orleans,LA,"New Orleans-Metairie, LA",metro,23.35,30.04,35.56,23.05,27.62,29.23,May 2025,2026-12-12
+wichita-ks,Wichita,KS,"Wichita, KS",metro,25.07,31.57,38.48,23.31,28.47,37.43,May 2025,2026-12-12
+cleveland-oh,Cleveland,OH,"Cleveland, OH",metro,24.21,34.07,41.47,28.55,37.76,39.98,May 2025,2026-12-12
+pittsburgh-pa,Pittsburgh,PA,"Pittsburgh, PA",metro,27.39,33.34,47.62,29.13,36.99,40.7,May 2025,2026-12-12
+cincinnati-oh,Cincinnati,OH,"Cincinnati, OH-KY-IN",metro,23.7,30.53,38.23,28.17,34.02,39.3,May 2025,2026-12-12
+st-louis-mo,St. Louis,MO,"St. Louis, MO-IL",metro,26.13,37.1,47.45,28.55,37.26,39.48,May 2025,2026-12-12
+orlando-fl,Orlando,FL,"Orlando-Kissimmee-Sanford, FL",metro,22.75,24.43,28.78,18.82,24.26,29.73,May 2025,2026-12-12
+salt-lake-city-ut,Salt Lake City,UT,"Salt Lake City-Murray, UT",metro,23.56,30.11,38.55,23.05,29.06,30.46,May 2025,2026-12-12
+richmond-va,Richmond,VA,"Richmond, VA",metro,23.12,29.5,36.78,22.04,24.9,28.18,May 2025,2026-12-12
+boise-id,Boise,ID,"Boise City, ID",metro,23.58,29.62,39.44,28.3,30.06,37.48,May 2025,2026-12-12
+birmingham-al,Birmingham,AL,"Birmingham, AL",metro,22.84,27.23,30.69,19.82,24.06,28.06,May 2025,2026-12-12
+buffalo-ny,Buffalo,NY,"Buffalo-Cheektowaga, NY",metro,27.73,37.47,44.8,30.82,36.92,39.23,May 2025,2026-12-12
+rochester-ny,Rochester,NY,"Rochester, NY",metro,27.91,37.17,46.49,30.43,35.51,44.76,May 2025,2026-12-12
+hartford-ct,Hartford,CT,"Hartford-West Hartford-East Hartford, CT",metro,28.18,37.34,45.2,31.6,42.08,42.09,May 2025,2026-12-12
+providence-ri,Providence,RI,"Providence-Warwick, RI-MA",metro,26.62,35.57,45.42,36.79,41.82,53.45,May 2025,2026-12-12
+charleston-sc,Charleston,SC,"Charleston-North Charleston, SC",metro,23.54,28.37,31.81,22.04,23.41,29.19,May 2025,2026-12-12
+savannah-ga,Savannah,GA,"Savannah, GA",metro,22.84,28.09,31.63,18,24.35,32.9,May 2025,2026-12-12
+des-moines-ia,Des Moines,IA,"Des Moines-West Des Moines, IA",metro,22.53,30.21,38.67,27.92,36.45,36.45,May 2025,2026-12-12
+madison-wi,Madison,WI,"Madison, WI",metro,27.92,37.71,48.32,29.34,39.62,46.79,May 2025,2026-12-12
+knoxville-tn,Knoxville,TN,"Knoxville, TN",metro,22.79,28.19,34.73,23.35,30.81,36.36,May 2025,2026-12-12
+greenville-sc,Greenville,SC,"Greenville-Anderson-Greer, SC",metro,23.34,28.95,34.16,21.18,23.91,29.87,May 2025,2026-12-12
+el-paso-tx,El Paso,TX,"El Paso, TX",metro,18.95,23.14,29.01,18.29,23.53,24.02,May 2025,2026-12-12
+baton-rouge-la,Baton Rouge,LA,"Baton Rouge, LA",metro,28.11,31.41,37.4,23.05,27.62,29.23,May 2025,2026-12-12
+grand-rapids-mi,Grand Rapids,MI,"Grand Rapids-Wyoming-Kentwood, MI",metro,23.05,29.92,38.18,25.86,31.77,38.31,May 2025,2026-12-12

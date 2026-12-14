@@ -1,13 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Calculator } from "@/components/Calculator";
 import { Arrow, Icon } from "@/components/Icon";
 import { CATALOG, UTILITY_IDS, loadPrices } from "@/lib/calculator";
 import { MAIN_CITIES } from "@/lib/cities";
 import { checkedLabel, toPriceTable } from "@/lib/price-data";
+import { wageTableRows } from "@/lib/labor-facts";
+import type { PriceFile } from "@/lib/price-data";
 import { usd } from "@/lib/estimate";
 import { SITE_URL } from "@/lib/site";
 import { CALCULATOR_INDEXABLE } from "@/lib/link-gate";
+import { indexableCityStatuses } from "@/lib/contractors";
+import { renderableGuides } from "@/content/guides";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "./calculator.css";
 
@@ -19,8 +25,46 @@ export const metadata: Metadata = pageMetadata({
   index: CALCULATOR_INDEXABLE,
 });
 
+async function WagesByCity({ prices }: { prices: PriceFile }) {
+  await connection();
+  const rows = wageTableRows(prices, await indexableCityStatuses());
+  if (!rows.length) return null;
+  return (
+    <>
+      <h3>Wages by city</h3>
+      <p>The calculator uses your metro&apos;s BLS wages when BLS publishes them, then the state, then the US figure. These are the metros behind our city pages.</p>
+      <div className="wage-wrap">
+        <table className="wage">
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>BLS area</th>
+              <th>Electrician median ($/hr)</th>
+              <th>Brickmason median ($/hr)</th>
+              <th>Builders</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.slug}>
+                <td>{r.name}</td>
+                <td>{r.area}</td>
+                <td>{r.electrician}</td>
+                <td>{r.brickmason}</td>
+                <td><Link href={"/contractors/" + r.slug}>Builders in {r.name}</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p><a href={prices.wages.sourceUrl} rel="noopener">{prices.wages.source}</a>. {prices.wages.release}, checked {prices.wages.checkedAt}.</p>
+    </>
+  );
+}
+
 export default async function CalculatorPage() {
   const { prices } = await loadPrices();
+  const guides = renderableGuides();
   const table = toPriceTable(prices);
   const cities = [...MAIN_CITIES].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ slug: c.slug, name: c.name, state: c.state }));
   const names = Object.fromEntries(CATALOG.rows.flatMap((r) => r.items.map((i) => [i.id, i.name])));
@@ -75,6 +119,9 @@ export default async function CalculatorPage() {
                 <li>Wages: <a href={prices.wages.sourceUrl} rel="noopener">{prices.wages.source}</a>. The low end uses the 25th percentile and the high end the 75th. Your metro is used when BLS publishes it, then the state, then the US figure. {prices.wages.note}</li>
                 <li>Gas, plumbing, countertop install, finishes, appliance setup, and permits and design show &quot;Get a quote&quot;: we found no public source for those hours or fees.</li>
               </ul>
+              <Suspense fallback={null}>
+                <WagesByCity prices={prices} />
+              </Suspense>
               <h3>Materials and assumptions</h3>
               <ul>
                 {Object.entries(prices.materials).map(([id, m]) => (
@@ -97,6 +144,16 @@ export default async function CalculatorPage() {
               <p className="small muted">Get a quote (fewer than three matching products found): {Object.keys(prices.unpriced).map((id) => names[id] || id).join(", ")}.</p>
             </div>
           </div>
+          {guides.length > 0 && (
+            <>
+              <h3>Guides</h3>
+              <ul>
+                {guides.map((g) => (
+                  <li key={g.slug}><Link href={"/guides/" + g.slug}>{g.title}</Link>. {g.summary}</li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
     </div>

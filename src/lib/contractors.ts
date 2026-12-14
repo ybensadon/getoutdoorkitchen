@@ -1,6 +1,7 @@
 import { db } from "./db";
 import { CITY_GATES, cityEligibility, type CityEligibility, type CitySignals } from "./indexing";
-import { MAIN_CITIES, STATE_NAMES, getMainCity, nearbyCandidates, type MainCity } from "./cities";
+import { MAIN_CITIES, STATE_NAMES, getMainCity, type MainCity } from "./cities";
+import { relatedFor } from "./related-cities";
 import { cityWriteup, type WriteupInput } from "./city-writeup";
 import { formatDate, licenseBoardName } from "./contractor-format";
 
@@ -53,7 +54,8 @@ export type CityPage = {
   signals: CitySignals;
   eligibility: CityEligibility;
   lastVerified: Date | null;
-  nearby: { slug: string; name: string; state: string }[];
+  /** Related indexable cities (same Census division, reciprocal). Not the old 100-mile list. */
+  related: { slug: string; name: string; state: string }[];
 };
 
 export function countWords(text: string | null | undefined): number {
@@ -259,6 +261,6 @@ export async function getCityPage(slug: string): Promise<CityPage | null> {
     signals,
     eligibility: cityEligibility(signals),
     lastVerified,
-    nearby: nearbyCandidates(main, indexable),
+    related: relatedFor(main, indexable),
   };
 }

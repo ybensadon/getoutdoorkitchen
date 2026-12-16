@@ -6,7 +6,7 @@ import type { PILLARS } from "@/lib/site";
 import { Icon } from "./Icon";
 import { LogoMark, Wordmark } from "./Logo";
 
-/** Only sections that are indexable are linked (src/lib/link-gate.ts); the layout passes the filtered list. */
+/** The layout passes the sections to show. Recipes are always included; cities and the calculator follow src/lib/link-gate.ts. */
 export function Header({ pillars, findBuilder }: { pillars: (typeof PILLARS)[number][]; findBuilder: boolean }) {
   const path = usePathname() || "/";
   const isOn = (href: string) => path === href || path.startsWith(href + "/");

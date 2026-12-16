@@ -10,10 +10,10 @@ import { HERO_SLIDES } from "@/lib/hero";
 import { Icon, Arrow } from "@/components/Icon";
 import { Embers } from "@/components/Embers";
 import { SlotPhoto } from "@/components/SlotPhoto";
-import { isLinkable } from "@/lib/link-gate";
+import { isNavLinked } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
-import { getMethod, getRecipe, isMethodIndexable, isRecipeIndexable, methodPath, recipePath, type Recipe } from "@/lib/recipes";
+import { getMethod, getRecipe, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { indexableCityStatuses } from "@/lib/contractors";
 import { GUIDE_CATEGORIES, guideCardLayout, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
@@ -70,9 +70,10 @@ async function HomeContent() {
     new URLSearchParams({ layout: example.layout, ft: String(example.ft), cover: example.cover, top: example.top, base: example.base, dist: example.dist, fuel: example.fuel, items: example.items.join(",") })
       .toString()
       .replace(/%2C/g, ",");
-  // Links go only to indexable sections (src/lib/link-gate.ts); the rest are plain, unlinked content.
+  // Cities and the calculator follow the indexability gate. Recipe pages stay noindex until reviewed,
+  // and the homepage still links to them.
   const gate = await getLinkGate();
-  const pillarCards = PILLAR_CARDS.filter((c) => isLinkable(gate, c.href));
+  const pillarCards = PILLAR_CARDS.filter((c) => isNavLinked(gate, c.href));
   const pillarCols = pillarCards.length >= 5 ? "" : pillarCards.length === 4 ? " pillars-four" : " pillars-few";
   const featured = FEATURED_RECIPES.map((f) => ({ ...f, r: getRecipe(f.slug) })).filter((f): f is { slug: string; alt: string; r: Recipe } => !!f.r);
   // Home guide cards are the same published guides /guides lists. Unpublished entries are not rendered.
@@ -168,32 +169,23 @@ async function HomeContent() {
               </h2>
             </div>
             <div className="r">
-              {gate.recipes && <Link className="link" href="/recipes">All recipes <Arrow /></Link>}
+              <Link className="link" href="/recipes">All recipes <Arrow /></Link>
             </div>
           </div>
           <div className="methods" style={{ marginBottom: 36 }}>
-            {RECIPE_METHODS.map((m, i) =>
-              isMethodIndexable(m.slug) ? (
-                <Link key={m.slug} className={"method" + (i === 0 ? " on" : "")} href={methodPath(m)}>
-                  <Icon name={m.icon} />
-                  <b>{m.name}</b>
-                  <small>{m.note}</small>
-                </Link>
-              ) : (
-                <div key={m.slug} className={"method" + (i === 0 ? " on" : "")}>
-                  <Icon name={m.icon} />
-                  <b>{m.name}</b>
-                  <small>{m.note}</small>
-                </div>
-              ),
-            )}
+            {RECIPE_METHODS.map((m, i) => (
+              <Link key={m.slug} className={"method" + (i === 0 ? " on" : "")} href={methodPath(m)}>
+                <Icon name={m.icon} />
+                <b>{m.name}</b>
+                <small>{m.note}</small>
+              </Link>
+            ))}
           </div>
           <div className="g g4 rec4">
             {featured.map(({ r, alt }) => {
               const m = getMethod(r.method)!;
-              // Same card either way. A link only when the recipe is reviewed and indexable, matching the method chips above.
-              const card = (
-                <>
+              return (
+                <Link key={r.slug} className="rcard zoom" href={recipePath(r)}>
                   <SlotPhoto slot={"recipe:" + r.slug} fallback={r.fallbackPhoto} alt={alt} sizes="(max-width: 760px) 50vw, 25vw">
                     <span className="mtag"><Icon name={m.icon} />{m.short}</span>
                   </SlotPhoto>
@@ -202,12 +194,7 @@ async function HomeContent() {
                     <span><Icon name="thermo" />{r.card[0]}</span>
                     <span><Icon name="clock" />{r.card[1]}</span>
                   </div>
-                </>
-              );
-              return isRecipeIndexable(r) ? (
-                <Link key={r.slug} className="rcard zoom" href={recipePath(r)}>{card}</Link>
-              ) : (
-                <div key={r.slug} className="rcard zoom">{card}</div>
+                </Link>
               );
             })}
           </div>
@@ -350,9 +337,8 @@ async function HomeContent() {
               No outdoor kitchen yet? Plenty of fire cooking starts with a kettle grill and a bag of charcoal.
             </p>
             <div className="btns">
-              {gate.recipes && <Link className="btn btn-clay" href="/recipes">Find a recipe</Link>}
+              <Link className="btn btn-clay" href="/recipes">Find a recipe</Link>
               {gate.calculator && <Link className="btn btn-line-light" href="/cost-calculator">Build my kitchen</Link>}
-              {!gate.recipes && !gate.calculator && <Link className="btn btn-clay" href="/guides">Read the guides</Link>}
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { getLinkGate } from "@/lib/link-gate.server";
-import { computeLinkGate, isLinkable } from "@/lib/link-gate";
+import { computeLinkGate, isNavLinked } from "@/lib/link-gate";
 import { gaMeasurementId } from "@/lib/ga";
 import { isRecipesHubIndexable } from "@/lib/recipes";
 import "./globals.css";
@@ -39,17 +39,18 @@ export const viewport: Viewport = {
 
 // The header and footer link to sections based on the database (which cities are indexable). They are
 // rendered per request (after connection()), so a deploy, whose build has no database, never bakes in a
-// header or footer without the city links. The fallback is the same header with no gated links.
+// header or footer without the city links. The fallback header has no city links. Recipes stay in the
+// header even while /recipes is noindex.
 async function SiteHeader() {
   await connection();
   const gate = await getLinkGate();
-  const pillars = PILLARS.filter((p) => isLinkable(gate, p.href));
+  const pillars = PILLARS.filter((p) => isNavLinked(gate, p.href));
   return <Header pillars={pillars} findBuilder={gate.contractors} />;
 }
 
 function BuildHeader() {
   const gate = computeLinkGate({ indexableCities: 0, recipesHubIndexable: isRecipesHubIndexable() });
-  return <Header pillars={PILLARS.filter((p) => isLinkable(gate, p.href))} findBuilder={false} />;
+  return <Header pillars={PILLARS.filter((p) => isNavLinked(gate, p.href))} findBuilder={false} />;
 }
 
 async function SiteFooter() {

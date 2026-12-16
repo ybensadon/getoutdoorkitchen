@@ -3,7 +3,7 @@ import { LogoMark, Wordmark } from "./Logo";
 import { unsplashUrl } from "@/lib/photos";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
-import { isMethodIndexable, isRecipesHubIndexable, methodPath } from "@/lib/recipes";
+import { isRecipesHubIndexable, methodPath } from "@/lib/recipes";
 import { AI_NOTE_SHORT, RECIPE_METHODS } from "@/lib/site";
 import { computeLinkGate } from "@/lib/link-gate";
 
@@ -25,8 +25,9 @@ function columnSpans(count: number): number[] {
 }
 
 /**
- * Footer links only to pages that are indexable (src/lib/link-gate.ts): no placeholder anchors, no noindex
- * pages and no filtered /ideas URLs (removed). A column with no live link is left out.
+ * Footer links only to indexable pages (src/lib/link-gate.ts), except the Recipes column, which links to
+ * the live method pages and /recipes even while those pages are noindex. No placeholder anchors and no
+ * filtered /ideas URLs. A column with no live link is left out.
  */
 export async function Footer() {
   // Top live cities come from the shared eligibility gate (cached; none at build time).
@@ -38,8 +39,8 @@ export async function Footer() {
   if (gate.calculator) cost.push(["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"]);
 
 
-  const recipes: [string, string][] = RECIPE_METHODS.filter((m) => isMethodIndexable(m.slug)).slice(0, 4).map((m): [string, string] => [m.short, methodPath(m)]);
-  if (gate.recipes) recipes.push(["All methods", "/recipes"]);
+  const recipes: [string, string][] = RECIPE_METHODS.slice(0, 4).map((m): [string, string] => [m.short, methodPath(m)]);
+  recipes.push(["All methods", "/recipes"]);
 
   const guides: [string, string][] = [["Layout planning", "/guides/planning-your-outdoor-kitchen-layout"], ["Choosing a builder", "/contractors/how-we-choose"], ["All guides", "/guides"]];
   const about: [string, string][] = [["About us", "/about"], ["Privacy", "/privacy"]];

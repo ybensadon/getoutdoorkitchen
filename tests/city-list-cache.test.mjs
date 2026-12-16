@@ -51,3 +51,11 @@ test("header and footer links are rendered per request", () => {
   assert.equal((src.match(/await connection\(\)/g) || []).length, 3, "header, footer, and analytics");
   assert.match(src, /<Suspense/);
 });
+
+test("city list cache clock does not read Date.now() (throws during prerender/revalidation)", () => {
+  const src = read("src/lib/contractors.ts");
+  const fn = src.slice(src.indexOf("export async function cityStatuses"));
+  const body = fn.slice(0, fn.indexOf("\n}\n")).replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(body, /Date\.now\(/);
+  assert.match(body, /performance\.now\(\)/);
+});

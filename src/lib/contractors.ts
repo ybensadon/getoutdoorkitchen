@@ -137,7 +137,11 @@ const g = globalThis as unknown as { __gokCityStatuses?: CityStatusCache };
 export async function cityStatuses(now?: number): Promise<CityStatus[]> {
   const prisma = db();
   if (!prisma) return [];
-  now ??= Date.now();
+  // Monotonic clock, not Date.now(): this list is also read while Next.js prerenders or revalidates a
+  // page's static shell (header, footer, recipe pages), and Date.now() there throws
+  // "encountered the unstable value Date.now() while prerendering" (logged on every route).
+  // Only the age of the cached list matters, so elapsed process time is enough.
+  now ??= performance.now();
   const hit = g.__gokCityStatuses;
   if (hit && now - hit.at < CITY_STATUS_TTL_MS) return hit.value;
   try {

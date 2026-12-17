@@ -11,6 +11,17 @@ import { fileURLToPath } from "node:url";
 
 const JOB = fileURLToPath(new URL("./contractors-job.mjs", import.meta.url));
 
+// After the job, tell IndexNow about new, changed or removed indexable pages (scripts/indexnow-sync.mjs).
+// Runs in this launcher, after the memory-capped child has exited. Off outside Render; never fails the job.
+async function indexNow() {
+  try {
+    const { runIndexNowAfterJob } = await import("../indexnow-sync.mjs");
+    await runIndexNowAfterJob("contractors");
+  } catch (e) {
+    console.error("[indexnow] contractors: " + (e?.message || e));
+  }
+}
+
 if (process.env.GOK_INGEST_CHILD === "1") {
   await import("./contractors-job.mjs");
 } else {
@@ -24,8 +35,9 @@ if (process.env.GOK_INGEST_CHILD === "1") {
     console.error("[ingest:contractors] could not start the job: " + e.message);
     process.exit(1);
   });
-  child.on("exit", (code, signal) => {
+  child.on("exit", async (code, signal) => {
     if (signal) console.error("[ingest:contractors] job process ended by " + signal);
+    await indexNow();
     process.exit(code ?? 137);
   });
 }

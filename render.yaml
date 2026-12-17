@@ -27,6 +27,11 @@ services:
     # failure is logged but never blocks a deploy.
     preDeployCommand: npx prisma migrate deploy && (node scripts/seed-appliances.mjs || echo "appliance seed failed; continuing")
     startCommand: npm run start
+    # IndexNow runs on production boot on Render (src/instrumentation.ts), like BuildItCost: it diffs the
+    # sitemap (indexable pages only) against the IndexNowSnapshot table and POSTs only new, changed or removed
+    # URLs to api.indexnow.org. A first boot with no snapshot pings a small seed list. The public key is
+    # public/<key>.txt. The cron jobs run the same sync after they finish (scripts/indexnow-sync.mjs).
+    # No key or env var is needed. Set INDEXNOW_DISABLE=1 (or INDEXNOW_ENABLED=0) to turn it off.
     envVars:
       - key: NODE_VERSION
         value: "22"

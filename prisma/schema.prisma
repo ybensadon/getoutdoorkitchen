@@ -334,3 +334,11 @@ model CityRequest {
 
   @@index([status, requestCount])
 }
+
+// Last sitemap URL set and lastmod values submitted to IndexNow (src/lib/indexnow-sync.ts). Singleton row id
+// "current". A missing row is a first run, which pings only a small seed list.
+model IndexNowSnapshot {
+  id        String   @id
+  urlsJson  String
+  updatedAt DateTime @updatedAt
+}

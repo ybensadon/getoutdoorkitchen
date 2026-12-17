@@ -14,14 +14,19 @@ import { SITE_URL } from "@/lib/site";
 import { CALCULATOR_INDEXABLE } from "@/lib/link-gate";
 import { indexableCityStatuses } from "@/lib/contractors";
 import { renderableGuides } from "@/content/guides";
-import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { PAGE_UPDATED } from "@/content/page-dates";
 import "./calculator.css";
+
+const CALCULATOR_TITLE = "Outdoor kitchen cost calculator";
+const CALCULATOR_DESCRIPTION =
+  "Plan an outdoor kitchen by layout, size, countertop, base, 79 appliances and extras, and utilities, with planning ranges from current retailer prices and BLS wages. Every price links to its source.";
 
 // Indexing follows CALCULATOR_INDEXABLE (src/lib/link-gate.ts), which also turns links to this page on and off.
 export const metadata: Metadata = pageMetadata({
   path: "/cost-calculator",
-  title: "Outdoor kitchen cost calculator",
-  description: "Plan an outdoor kitchen by layout, size, countertop, base, 79 appliances and extras, and utilities, with planning ranges from current retailer prices and BLS wages. Every price links to its source.",
+  title: CALCULATOR_TITLE,
+  description: CALCULATOR_DESCRIPTION,
   index: CALCULATOR_INDEXABLE,
 });
 
@@ -62,6 +67,21 @@ async function WagesByCity({ prices }: { prices: PriceFile }) {
   );
 }
 
+/**
+ * dateModified: the newest of the page's content date (src/content/page-dates.ts, the sitemap lastmod) and the
+ * date the prices shown were checked (prices.checkedAt, which follows the monthly price refresh).
+ */
+function calculatorArticleLd(prices: PriceFile) {
+  const dates = [PAGE_UPDATED["/cost-calculator"], prices.checkedAt].filter((d): d is string => !!d && /^\d{4}-\d{2}-\d{2}/.test(d)).sort();
+  return articleJsonLd({
+    siteUrl: SITE_URL,
+    path: "/cost-calculator",
+    headline: CALCULATOR_TITLE,
+    description: CALCULATOR_DESCRIPTION,
+    dateModified: dates.length ? dates[dates.length - 1] : null,
+  });
+}
+
 export default async function CalculatorPage() {
   const { prices } = await loadPrices();
   const guides = renderableGuides();
@@ -73,6 +93,7 @@ export default async function CalculatorPage() {
   const total = CATALOG.rows.reduce((a, r) => a + r.items.length, 0);
   return (
     <div className="pg-calc">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(calculatorArticleLd(prices))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Cost calculator", path: "/cost-calculator" }]))} />
       <section className="top">
         <div className="wrap">

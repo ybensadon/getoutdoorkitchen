@@ -10,3 +10,12 @@ try {
   console.error("[prices] refresh failed:", String(err?.message || err));
   process.exitCode = 1;
 }
+
+// Tell IndexNow if the monthly price refresh changed the calculator (or anything else in the sitemap).
+// Off outside Render; never fails the job.
+try {
+  const { runIndexNowAfterJob } = await import("../indexnow-sync.mjs");
+  await runIndexNowAfterJob("recipes-support");
+} catch (err) {
+  console.error("[indexnow] recipes-support: " + (err?.message || err));
+}

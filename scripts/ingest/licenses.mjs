@@ -139,8 +139,15 @@ if (process.env.GOK_INGEST_CHILD === "1") {
     console.error("[ingest:licenses] could not start the job: " + e.message);
     process.exit(1);
   });
-  child.on("exit", (code, signal) => {
+  child.on("exit", async (code, signal) => {
     if (signal) console.error("[ingest:licenses] job process ended by " + signal);
+    // Tell IndexNow about pages whose license checks or gates changed. Off outside Render; never fails the job.
+    try {
+      const { runIndexNowAfterJob } = await import("../indexnow-sync.mjs");
+      await runIndexNowAfterJob("licenses");
+    } catch (e) {
+      console.error("[indexnow] licenses: " + (e?.message || e));
+    }
     process.exit(code ?? 137);
   });
 }

@@ -4,6 +4,7 @@ import { LAYOUT_TOC, LayoutGuideBody } from "./LayoutGuide";
 import { COUNTERTOP_TOC, CountertopGuideBody } from "./outdoor-kitchen-countertop-materials";
 import { DECK_TOC, DeckGuideBody } from "./outdoor-kitchen-on-a-deck";
 import { DIMENSIONS_TOC, DimensionsGuideBody } from "./outdoor-kitchen-counter-height-and-depth";
+import { WOOD_FIRED_TOC, WoodFiredGuideBody } from "./wood-fired-outdoor-kitchen";
 import type { PhotoKey } from "@/lib/photos";
 
 export type TocItem = { id: string; label: string };
@@ -32,9 +33,9 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
         Planning your outdoor kitchen <i>layout.</i>
       </>
     ),
-    lede: "Where the fire goes, where the food lands, and how guests move around it. Get this right and every cook feels easy.",
+    lede: "Where the fire goes, where the food lands, what is stored where, and how guests move around it. Get this right and every cook feels easy.",
     crumbLabel: "Layout",
-    readTime: "5 minutes",
+    readTime: "7 minutes",
     level: "Beginner",
     photo: "ok_island",
     photoAlt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof",
@@ -89,4 +90,21 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
     toc: DIMENSIONS_TOC,
     Body: DimensionsGuideBody,
   },
+  "wood-fired-outdoor-kitchen": {
+    eyebrow: "Guide · Planning",
+    h1: (
+      <>
+        Planning a wood-fired outdoor <i>kitchen.</i>
+      </>
+    ),
+    lede: "A pizza oven, a parrilla or a smoker changes the plan: the manual sets the clearances, the base and enclosure must not burn, and the smoke needs somewhere to go. Here is what two oven makers require, with sources.",
+    crumbLabel: "Wood-fired kitchen",
+    readTime: "9 minutes",
+    level: "Intermediate",
+    photo: "pizza_oven",
+    photoAlt: "Pizza baking in a wood-fired oven",
+    toc: WOOD_FIRED_TOC,
+    Body: WoodFiredGuideBody,
+  },
 };
+

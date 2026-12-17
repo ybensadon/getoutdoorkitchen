@@ -24,16 +24,17 @@ export type GuideEntry = {
   publishedAt?: string;
   updated?: string;
   /** Which 1200x630 share crop to use for og:image and Article image (SHARE_IMAGES in src/lib/photos.ts). Defaults to the layout crop. */
-  share?: "guideLayout" | "guideCountertops" | "guideDeck" | "guideDimensions";
+  share?: "guideLayout" | "guideCountertops" | "guideDeck" | "guideDimensions" | "guideWoodFired";
 };
 
 /** Only published guides get a route and a sitemap entry. Unpublished ones are not shown. */
 export const GUIDES: GuideEntry[] = [
-  { slug: "planning-your-outdoor-kitchen-layout", category: "planning", title: "Planning your outdoor kitchen layout", summary: "Zones, landing space, and the five layouts that work.", description: "Where the fire goes, where the food lands, and how guests move around it: zones, the five layouts that work, landing space, wind and utilities.", seoTitle: "Outdoor Kitchen Layout: 5 Layouts, Zones & Clearances", seoDescription: "How to plan an outdoor kitchen: choose from 5 layouts, set up four zones, size aisles and landing space, and check wind, smoke and utilities.", published: true, publishedAt: "2026-12-09", updated: "2026-12-14" },
+  { slug: "planning-your-outdoor-kitchen-layout", category: "planning", title: "Planning your outdoor kitchen layout", summary: "Zones, storage, landing space, and the five layouts that work.", description: "Where the fire goes, where the food lands, what is stored where, and how guests move around it: zones, the five layouts, landing space, wind and utilities.", seoTitle: "Outdoor Kitchen Layout: How to Plan and Organize It", seoDescription: "How to plan and organize an outdoor kitchen: 5 layouts, four zones, what to store in each, aisles, landing space, wind, smoke and utilities.", published: true, publishedAt: "2026-12-09", updated: "2026-12-17" },
   { slug: "gas-electric-and-water-outside", category: "utilities", title: "Gas, electric and water outside", summary: "What to run where, and who you need to hire for it.", published: false },
   { slug: "outdoor-kitchen-countertop-materials", category: "materials", title: "Outdoor kitchen countertop materials", summary: "Granite, porcelain, concrete, tile and stainless, compared by sun, frost and salt.", description: "Compare granite, porcelain, concrete, tile and stainless outdoor kitchen countertops by climate: sun, freeze-thaw and salt air, with every source linked.", seoTitle: "Outdoor Kitchen Countertop Materials by Climate", seoDescription: "Granite, porcelain, concrete, tile or stainless outdoor kitchen countertops, compared by climate: sun, freeze-thaw and salt air. Sources linked.", published: true, publishedAt: "2026-12-10", updated: "2026-12-14", share: "guideCountertops" },
   { slug: "outdoor-kitchen-on-a-deck", category: "planning", title: "Outdoor kitchen on a deck: what to check", summary: "Weight, heat, gas, power and permits, before you set an island on the boards.", description: "Can you build an outdoor kitchen on a deck? Yes, if the framing is checked for the weight. Load, fire safety, gas, power and permits, with sources.", seoTitle: "Can You Build an Outdoor Kitchen on a Deck? What to Check", seoDescription: "Can you build an outdoor kitchen on a deck? Yes, if the framing is checked. Wood, composite and raised decks: load, fire safety, gas, power, permits.", published: true, publishedAt: "2026-12-10", updated: "2026-12-14", share: "guideDeck" },
   { slug: "outdoor-kitchen-counter-height-and-depth", category: "planning", title: "Outdoor kitchen counter height and depth", summary: "Cabinet, counter, bar and aisle dimensions, with the source for each number.", description: "Outdoor kitchen counter height, depth and dimensions: cabinet specs, grill cut-outs, bar seating and aisle clearances, each number linked to its source.", seoTitle: "Outdoor Kitchen Counter Height, Depth & Dimensions", seoDescription: "Outdoor kitchen counter height, depth and island dimensions from maker specs and NKBA: cabinets, grill cut-outs, bar knee space, backsplash, aisles.", published: true, publishedAt: "2026-12-10", updated: "2026-12-14", share: "guideDimensions" },
+  { slug: "wood-fired-outdoor-kitchen", category: "planning", title: "Wood-fired outdoor kitchen: ovens, grills and clearances", summary: "Clearances, base, chimney, smoke and firewood for a wood-burning oven or grill.", description: "Planning a wood-fired outdoor kitchen: oven and grill clearances from two makers' manuals, the noncombustible base, chimney, smoke, firewood, ash and burn rules.", seoTitle: "Wood-Fired Outdoor Kitchen: Ovens, Grills & Clearances", seoDescription: "Plan a wood-fired outdoor kitchen: pizza oven and wood grill clearances from maker manuals, a noncombustible base, chimney, smoke, firewood and burn rules.", published: true, publishedAt: "2026-12-17", updated: "2026-12-17", share: "guideWoodFired" },
   { slug: "outdoor-kitchen-permits", category: "permits", title: "Permits and inspections", summary: "What usually needs a permit, and who pulls it.", published: false },
   { slug: "choosing-an-outdoor-kitchen-builder", category: "hiring", title: "Choosing a builder", summary: "Questions to ask, and what a good quote includes.", published: false },
 ];
@@ -50,6 +51,7 @@ export const GUIDE_BODY_SLUGS = [
   "outdoor-kitchen-countertop-materials",
   "outdoor-kitchen-on-a-deck",
   "outdoor-kitchen-counter-height-and-depth",
+  "wood-fired-outdoor-kitchen",
 ] as const;
 
 export function getRenderableGuide(slug: string): GuideEntry | undefined {
@@ -73,3 +75,4 @@ export function guideCardLayout(count: number): { className: string; cols: 2 | 3
   }
   return { className: "g g2", cols: 2 };
 }
+

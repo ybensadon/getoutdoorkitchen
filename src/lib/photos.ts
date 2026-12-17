@@ -65,4 +65,5 @@ export const SHARE_IMAGES = {
   guideCountertops: { url: "/photos/og-guide-countertops.jpg", width: 1200, height: 630, alt: "Stainless steel built-in grill with cabinets in a backyard outdoor kitchen" },
   guideDeck: { url: "/photos/og-guide-deck.jpg", width: 1200, height: 630, alt: "Modern outdoor kitchen and pool area" },
   guideDimensions: { url: "/photos/og-guide-dimensions.jpg", width: 1200, height: 630, alt: "An outdoor kitchen with a bar and stools" },
+  guideWoodFired: { url: "/photos/og-guide-wood-fired.jpg", width: 1200, height: 630, alt: "Pizza baking in a wood-fired oven" },
 } as const;

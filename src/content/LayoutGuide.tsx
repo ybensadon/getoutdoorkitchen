@@ -9,6 +9,7 @@ export const LAYOUT_TOC = [
   { id: "plan", label: "How to plan, step by step" },
   { id: "b", label: "Think in four zones" },
   { id: "triangle", label: "Work triangle" },
+  { id: "organize", label: "How to organize each zone" },
   { id: "c", label: "Pick a layout" },
   { id: "plans", label: "Layout plans with measurements" },
   { id: "d", label: "Landing space & clearances" },
@@ -41,6 +42,7 @@ const CHECKLIST: [string, boolean][] = [
   ["Main cooking method and anchor appliance chosen", true],
   ["Zones run cold → wet → prep → hot", true],
   ["Landing counter beside every hot appliance", false],
+  ["Storage planned for each zone, with raw and cooked kept apart", false],
   ["Hot zone downwind of seating", false],
   ["Shade or cover planned for your climate", false],
   ["Gas, power and water runs measured from the house", false],
@@ -60,7 +62,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Start with how you cook</h2>
       <p className="big">The best layout follows the cooking, not the catalog. Before you sketch anything, write down the three meals you&apos;ll make most.</p>
-      <p>A family that grills burgers on weeknights needs a different kitchen from one that hosts a Saturday asado or fires up a pizza oven for twenty. Your main cooking method decides the anchor appliance. Everything else is arranged around it.</p>
+      <p>A family that grills burgers on weeknights needs a different kitchen from one that hosts a Saturday asado or fires up a pizza oven for twenty. Your main cooking method decides the anchor appliance. Everything else is arranged around it. If that anchor is a wood-burning oven, grill or smoker, read <GuideLink slug="wood-fired-outdoor-kitchen">planning a wood-fired outdoor kitchen</GuideLink> before you fix its spot, because its clearances and chimney change the layout.</p>
 
       <h2 id="plan"><span className="n">02</span>How to plan an outdoor kitchen, step by step</h2>
       <ol className="steps">
@@ -68,6 +70,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
         <li><b>Walk the site at dinner time.</b> Note the wind, the glare, the view, and which doors and windows the smoke would drift toward.</li>
         <li><b>Pick a layout</b> from the five shapes below.</li>
         <li><b>Size the run.</b> Take each appliance&apos;s opening from its manual and add the cabinet widths. The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions guide</GuideLink> has the published numbers.</li>
+        <li><b>Plan storage by zone.</b> Decide what lives in each cabinet before you order them; the <a className="link" href="#organize">organizing table</a> below lists what goes where.</li>
         <li><b>Add the aisles.</b> NKBA&apos;s checklist asks for a 42 in work aisle for one cook, 48 in for two, and a walkway of at least 36 in.</li>
         <li><b>Check clearances and permits.</b> Each appliance manual sets its own clearances to anything that can burn. Gas, electrical and plumbing work usually needs a permit; ask your building department. If the kitchen is on a deck, read <GuideLink slug="outdoor-kitchen-on-a-deck">building on a deck</GuideLink> first.</li>
         <li><b>Price it and get quotes.</b> Try your layout in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>, then ask two or three builders for an itemized written quote that covers structure, utilities, appliances and permits.</li>
@@ -107,7 +110,33 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <h3 id="triangle">The work triangle</h3>
       <p>Designers also borrow the kitchen work triangle. NKBA&apos;s indoor checklist asks for work centers (sink, cooking surface, refrigerator) whose three legs total 26 ft or less, with no leg shorter than 4 ft or longer than 9 ft. Outdoors it is a sanity check rather than a rule. If your sink, grill and fridge are far apart, the cook will do the walking.</p>
 
-      <h2 id="c"><span className="n">04</span>Pick a layout</h2>
+      <h2 id="organize"><span className="n">04</span>How to organize an outdoor kitchen</h2>
+      <p>Organizing an outdoor kitchen is mostly about keeping every item in the zone where you use it, so the cook is not walking into the house mid-cook. Use the four zones above as storage zones too.</p>
+      <div className="cmp-wrap">
+        <table className="cmp">
+          <thead>
+            <tr><th>Zone</th><th>What to keep there</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cold: fridge, ice</td><td>Drinks, marinated meat, ingredients that must stay cold</td><td>USDA&apos;s food safety service says to keep meat and poultry refrigerated until it is ready to grill, and to hold cold food at 40 °F or below</td></tr>
+            <tr><td>Wet: sink, trash</td><td>Soap, cloths, trash and recycling</td><td>Cleanup stays away from the food you are about to cook or serve</td></tr>
+            <tr><td>Prep: counter</td><td>Cutting boards, knives, bowls, platters. Keep one board and platter for raw meat and a separate one for cooked food</td><td>USDA says not to use the same platter and utensils for raw and cooked meat and poultry</td></tr>
+            <tr><td>Hot: grill, oven, smoker</td><td>Long-handled tongs, a food thermometer, a peel or brush by a pizza oven, heat-proof gloves</td><td>NFPA advises long-handled grilling tools, and keeping anything that can burn, such as a towel, oven mitt or food wrappers, at least 3 ft from open flames and the grill. Store mitts and towels in a drawer, not on the grill shelf</td></tr>
+            <tr><td>Fuel and ash</td><td>Firewood, pellets or charcoal, and a metal can with a tight-fitting lid for cold coals and ash</td><td>NFPA says to empty coals into a metal container with a tight-fitting lid, never a trash can. Keep firewood out of every clearance zone: see <GuideLink slug="wood-fired-outdoor-kitchen">where firewood can go near a wood oven</GuideLink></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>How to organize outdoor kitchen cabinets</h3>
+      <ol className="steps">
+        <li><b>Group by zone, not by item type.</b> Store the items in the table above in the cabinet under or next to where they are used.</li>
+        <li><b>Keep raw and cooked separate.</b> Give raw-meat tools their own drawer so a clean platter never shares space with a used one.</li>
+        <li><b>Put tall and heavy items low</b> in the base cabinets, and keep the counter clear as landing space for food coming off the grill.</li>
+        <li><b>Plan for waste and fuel.</b> A trash pull-out in the wet zone, and a dry, covered spot for firewood, keep both out of the cook&apos;s way.</li>
+        <li><b>Leave air vents clear.</b> Built-in gas grills can need cabinet ventilation. Napoleon&apos;s Prestige Pro 665 manual, for example, requires a minimum of 10 sq in of ventilation on each end of the cabinet, and says a propane tank cannot be stored below the gas grill.</li>
+      </ol>
+      <p>Cold food needs a cold place. USDA&apos;s food safety service says perishable food should be refrigerated within 2 hours, or within 1 hour above 90 °F. In hot weather, a fridge in the outdoor kitchen means the food never sits on a sunny counter while you cook.</p>
+
+      <h2 id="c"><span className="n">05</span>Pick a layout</h2>
       <p>Almost every outdoor kitchen is a version of one of five shapes. Choose by space, budget and how social you want the cook to be.</p>
       <div className="los">
         {LAYOUTS.map((l) => (
@@ -122,7 +151,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
         ))}
       </div>
 
-      <h2 id="plans"><span className="n">05</span>Outdoor kitchen layout plans with measurements</h2>
+      <h2 id="plans"><span className="n">06</span>Outdoor kitchen layout plans with measurements</h2>
       <p>The five layouts differ most in the floor space they need. Use the published figures below and your own cabinet depth.</p>
       <div className="cmp-wrap">
         <table className="cmp">
@@ -139,7 +168,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
         </table>
       </div>
 
-      <h2 id="d"><span className="n">06</span>Landing space &amp; clearances</h2>
+      <h2 id="d"><span className="n">07</span>Landing space &amp; clearances</h2>
       <p>Every appliance needs somewhere to put things down. A platter of raw steaks has to land next to the grill, and a pizza needs a spot by the oven mouth.</p>
       <div className="rules">
         {RULES.map((r) => (
@@ -155,24 +184,24 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
         <span>Clearances vary by appliance and by local code. Treat the numbers above as starting points and confirm them with your builder and the manufacturer&apos;s manual.</span>
       </div>
 
-      <h2 id="e"><span className="n">07</span>Wind, smoke &amp; sun</h2>
+      <h2 id="e"><span className="n">08</span>Wind, smoke &amp; sun</h2>
       <p>Watch where the wind usually blows on summer evenings and put the hot zone downwind of seating, so smoke drifts away from guests and the house. Check where the sun sets: the cook shouldn&apos;t stare into it for an hour.</p>
       <div className="callout herb">
         <Icon name="leaf" />
         <span><b>Try this:</b> stand where the grill will go at dinner time for a few evenings. Note the breeze, the glare and the view.</span>
       </div>
 
-      <h2 id="distance"><span className="n">08</span>How far should an outdoor kitchen be from the house?</h2>
+      <h2 id="distance"><span className="n">09</span>How far should an outdoor kitchen be from the house?</h2>
       <p>There is no single distance. NFPA says to place a grill well away from the home and deck railings, and out from under eaves and overhanging branches. Built-in grill makers add their own clearances to anything that can burn. Traeger&apos;s build-in instructions, for example, say not to install a grill on or near combustibles, including combustible floors, countertops, cabinets, railings, home siding, window frames, furniture and trees, and never in a garage, breezeway, shed or other enclosed space. Local fire code can add more. Read your grill&apos;s manual, then ask your building department.</p>
 
-      <h2 id="f"><span className="n">09</span>Plan the utilities</h2>
+      <h2 id="f"><span className="n">10</span>Plan the utilities</h2>
       <p>Gas, power and water are where budgets swell. The closer the kitchen sits to the house, the shorter and cheaper every run. Decide early whether you&apos;ll use natural gas or propane, how many outlets and lights you want, and whether a sink is worth a drain line.</p>
       <p>Utility work usually needs licensed trades and permits. Ask your builder who pulls them and who schedules the inspections.</p>
 
-      <h2 id="planner"><span className="n">10</span>Try your layout in the calculator</h2>
+      <h2 id="planner"><span className="n">11</span>Try your layout in the calculator</h2>
       <p>The <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> lets you pick one of the same five layouts, set the run length in feet, and add appliances and extras. Each price shows its source and the date it was checked. These are planning ranges, not quotes. Pick your metro for local labor wages (BLS), and anything we couldn&apos;t source shows &quot;Get a quote&quot;.</p>
 
-      <h2 id="faq"><span className="n">11</span>Layout questions</h2>
+      <h2 id="faq"><span className="n">12</span>Layout questions</h2>
       <h3>How do I plan an outdoor kitchen?</h3>
       <p>Start with what you cook, walk the site at dinner time, choose one of the five layouts, size the run from your appliance manuals, add aisles, and check clearances and permits. The step-by-step list above walks through each.</p>
       <h3>What is the best layout for a small outdoor kitchen?</h3>
@@ -181,24 +210,30 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <p>NKBA&apos;s checklist asks for 42 in for one cook, 48 in for two, and at least 36 in for a walkway.</p>
       <h3>Where should the grill go relative to seating?</h3>
       <p>Downwind of seating, so smoke drifts away from guests and the house.</p>
+      <h3>How do I organize an outdoor kitchen?</h3>
+      <p>Store everything in the zone where you use it: cold items by the fridge, cleanup by the sink, boards and platters in the prep area, and grilling tools beside the grill. Keep separate boards, utensils and platters for raw and cooked meat. The table above maps each zone.</p>
+      <h3>How should I organize outdoor kitchen cabinets?</h3>
+      <p>Group by zone, keep raw-meat tools apart from clean platters, keep landing space on the counter clear, and leave any cabinet vents your grill&apos;s manual requires unobstructed.</p>
       <h3>Do I need a permit for an outdoor kitchen?</h3>
       <p>Possibly. The cabinets are the least likely trigger. Gas, electrical and plumbing work and any structure usually are. Your building department decides, and the <GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink> explains the model-code basis.</p>
 
-      <h2 id="g"><span className="n">12</span>Your layout checklist</h2>
+      <h2 id="g"><span className="n">13</span>Your layout checklist</h2>
       <ul className="check">
         {CHECKLIST.map(([t, ok]) => (
           <li key={t} className={ok ? "ok" : undefined}><i />{t}</li>
         ))}
       </ul>
 
-      <FindBuilder slug="planning-your-outdoor-kitchen-layout" cities={cities} number="13" />
+      <FindBuilder slug="planning-your-outdoor-kitchen-layout" cities={cities} number="14" />
 
-      <h2 id="sources"><span className="n">14</span>Sources</h2>
-      <p>Checked Dec 14, 2026. The indoor NKBA figures are a planning checklist, not a building code. Confirm clearances with your grill&apos;s manual and your building department.</p>
+      <h2 id="sources"><span className="n">15</span>Sources</h2>
+      <p>Checked Dec 14, 2026; organizing section sources checked Dec 17, 2026. The indoor NKBA figures are a planning checklist, not a building code. Confirm clearances with your grill&apos;s manual and your building department.</p>
       <ol className="srcs">
         <li>NKBA, <A href="https://d1nt1hxve4jn1b.cloudfront.net/clients/nkba-cal-cap/contests/design-competition-2024/downloadable/KITCHEN-PLANNINGGUIDELINESWACCESSSTANDARDS.pdf">Kitchen Planning Guidelines checklist</A> (a summary of the indoor guidelines): work triangle, aisles, walkway and landing counter.</li>
-        <li>NFPA, <A href="https://www.nfpa.org/education-and-research/home-fire-safety/grilling">Grilling safety</A>: place a grill well away from the home, deck railings, eaves and overhanging branches.</li>
+        <li>NFPA, <A href="https://www.nfpa.org/education-and-research/home-fire-safety/grilling">Grilling safety</A>: place a grill well away from the home, deck railings, eaves and overhanging branches; long-handled tools; keep towels, mitts and wrappers 3 ft from flames; put cold coals in a lidded metal container.</li>
         <li>Traeger, <A href={TRAEGER_BUILD_IN}>Timberline &amp; Timberline XL build-in instructions</A>: do not install on or near combustibles, and never in an enclosed space. Read Dec 14, 2026. Model-specific.</li>
+        <li>USDA Food Safety and Inspection Service, <A href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/grilling-and-food-safety">Grilling and food safety</A>: keep cold food at 40 °F or below, separate platters and utensils for raw and cooked, the 2-hour and 1-hour rules.</li>
+        <li>Napoleon, <A href="https://www.manualshelf.com/manual/napoleon/bipro665rbnss3/2-1-manual-english-french/page-18.html">Prestige Pro 665 built-in manual</A>, page 18: cabinet ventilation and propane tank storage. Model-specific.</li>
         <li>Blue Sky Outdoor Living, <A href="https://www.blueskyoutdoorliving.com/pages/specifications-outdoorkitchen-cabinets">Specifications for outdoor kitchen cabinets</A>: 26 in cabinet depth used in the aisle arithmetic above.</li>
       </ol>
     </div>

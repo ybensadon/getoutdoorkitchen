@@ -53,6 +53,10 @@ export const GUIDE_BUILDER_BLOCKS: Record<string, { intro: string; slugs: readon
     intro: "Ask each builder which slab or tile they have installed in your climate, and ask for the maker's written outdoor data.",
     slugs: ["salt-lake-city-ut", "milwaukee-wi", "indianapolis-in"],
   },
+  "wood-fired-outdoor-kitchen": {
+    intro: "Ask each builder whether they have built around a wood-fired oven or grill before, and ask them to show the clearances and chimney from your appliance's manual on the drawing.",
+    slugs: ["knoxville-tn", "colorado-springs-co", "boise-id", "pittsburgh-pa"],
+  },
 };
 
 /** Indexable cities for one guide's builder block. Drops any slug that is not in `indexable`, then backfills in impression order. */
@@ -86,3 +90,4 @@ export const BEFORE_YOU_CALL = [
   { slug: "outdoor-kitchen-on-a-deck", title: "Building on a deck?", body: "What to check on weight, heat, gas and permits." },
   { slug: "outdoor-kitchen-countertop-materials", title: "Choose a top for your climate", body: "Sun, freezing winters and salt air each favor a different surface." },
 ] as const;
+

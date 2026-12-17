@@ -9,15 +9,16 @@ const PUBLISHED = [
   "outdoor-kitchen-countertop-materials",
   "outdoor-kitchen-on-a-deck",
   "outdoor-kitchen-counter-height-and-depth",
+  "wood-fired-outdoor-kitchen",
 ];
 
-test("the four published guides share a 2 by 2 grid", () => {
+test("the five published guides fill a 3-column grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
   const layout = guideCardLayout(guides.length);
-  assert.equal(layout.className, "g g2");
-  assert.equal(layout.cols, 2);
+  assert.equal(layout.className, "g g3");
+  assert.equal(layout.cols, 3);
   assert.notEqual(guides.length % layout.cols, 1);
 });
 
@@ -41,13 +42,15 @@ test("published guide seo titles and descriptions fit the result limits", () => 
   assert.match(page, /absoluteTitle: !!g\.seoTitle/);
   assert.match(page, /description: g\.seoDescription \?\? g\.description \?\? g\.summary/);
   const expected = {
-    "planning-your-outdoor-kitchen-layout": ["Outdoor Kitchen Layout: 5 Layouts, Zones & Clearances", "How to plan an outdoor kitchen: choose from 5 layouts, set up four zones, size aisles and landing space, and check wind, smoke and utilities."],
+    "planning-your-outdoor-kitchen-layout": ["Outdoor Kitchen Layout: How to Plan and Organize It", "How to plan and organize an outdoor kitchen: 5 layouts, four zones, what to store in each, aisles, landing space, wind, smoke and utilities."],
+    "wood-fired-outdoor-kitchen": ["Wood-Fired Outdoor Kitchen: Ovens, Grills & Clearances", "Plan a wood-fired outdoor kitchen: pizza oven and wood grill clearances from maker manuals, a noncombustible base, chimney, smoke, firewood and burn rules."],
     "outdoor-kitchen-counter-height-and-depth": ["Outdoor Kitchen Counter Height, Depth & Dimensions", "Outdoor kitchen counter height, depth and island dimensions from maker specs and NKBA: cabinets, grill cut-outs, bar knee space, backsplash, aisles."],
     "outdoor-kitchen-on-a-deck": ["Can You Build an Outdoor Kitchen on a Deck? What to Check", "Can you build an outdoor kitchen on a deck? Yes, if the framing is checked. Wood, composite and raised decks: load, fire safety, gas, power, permits."],
     "outdoor-kitchen-countertop-materials": ["Outdoor Kitchen Countertop Materials by Climate", "Granite, porcelain, concrete, tile or stainless outdoor kitchen countertops, compared by climate: sun, freeze-thaw and salt air. Sources linked."],
   };
   for (const g of renderableGuides()) {
-    assert.equal(g.updated, "2026-12-14", g.slug);
+    const updated = { "planning-your-outdoor-kitchen-layout": "2026-12-17", "wood-fired-outdoor-kitchen": "2026-12-17" };
+    assert.equal(g.updated, updated[g.slug] ?? "2026-12-14", g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);
     assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);

@@ -124,7 +124,7 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <p>Sealers can be the weak link. For concrete, the Concrete Countertop Institute warns that many sealers yellow or degrade in sunlight within months.</p>
       <div className="callout">
         <Icon name="flame" />
-        <span><b>Next to the grill:</b> the countertop must also be noncombustible. Weber&apos;s <A href="https://www.manualslib.com/manual/188904/Weber-S-460tm.html?page=3">built-in grill manual</A> says all countertop finished surfaces must be a noncombustible material, and Napoleon&apos;s <A href="https://www.manualshelf.com/manual/napoleon/bipro665rbnss3/2-1-manual-english-french/page-18.html">Prestige Pro 665 manual</A> says the cabinet frame, cabinet and countertop must be noncombustible. Check your own appliance manual.</span>
+        <span><b>Next to the grill:</b> the countertop must also be noncombustible. Weber&apos;s <A href="https://www.manualslib.com/manual/188904/Weber-S-460tm.html?page=3">built-in grill manual</A> says all countertop finished surfaces must be a noncombustible material, and Napoleon&apos;s <A href="https://www.manualshelf.com/manual/napoleon/bipro665rbnss3/2-1-manual-english-french/page-18.html">Prestige Pro 665 manual</A> says the cabinet frame, cabinet and countertop must be noncombustible. Check your own appliance manual. A wood-burning oven also needs a smooth, cleanable, noncombustible face around its mouth; see <GuideLink slug="wood-fired-outdoor-kitchen">building around a wood-fired oven</GuideLink>.</span>
       </div>
 
       <h2 id="e"><span className="n">05</span>Salt air and the coast</h2>

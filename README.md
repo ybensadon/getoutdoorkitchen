@@ -94,3 +94,22 @@ cp .env.example .env.local   # fill in locally; never commit values
 npm run dev
 npm run build && npm run lint && npm run typecheck && npm test
 ```
+
+## IndexNow
+
+Same setup as BuildItCost and TripAssembler. The key is public by design: it is the file
+`public/7baff4770111b6386eca347a72458837.txt`, served at `/7baff4770111b6386eca347a72458837.txt`.
+
+- **Deploys:** on a production start on Render (`src/instrumentation.ts`), the server diffs the sitemap
+  (URL + lastmod; only indexable pages are listed there) against the `IndexNowSnapshot` table and submits only
+  new, changed or removed URLs to `api.indexnow.org`. A first run with no snapshot submits only a small seed
+  list (`/`, `/cost-calculator`, `/contractors`, `/guides`), once the public key file is live.
+- **Cron jobs:** the contractors, licenses and recipes-support (monthly price refresh) jobs run the same sync
+  after they finish (`scripts/indexnow-sync.mjs`), so city pages added or changed between deploys are submitted
+  too. The calculator is stamped with the price snapshot's check date, so a price refresh counts as an update.
+- **Gating:** automatic pings run only on Render (`RENDER=true`), or with `INDEXNOW_AUTO=1` / `INDEXNOW_ENABLED=1`.
+  `INDEXNOW_DISABLE=1` or `INDEXNOW_ENABLED=0` turns them off. Local runs, builds and tests never ping.
+  No key or env var needs to be added in Render.
+- **Manual:** `npm run indexnow -- --dry-run` shows what a sync would submit (reads the live sitemap and the
+  snapshot, sends nothing, writes nothing). `npm run indexnow -- --dry-run /cost-calculator` prints the URLs for
+  specific paths.

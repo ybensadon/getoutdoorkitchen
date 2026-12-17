@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
+    "indexnow": "node scripts/indexnow-sync.mjs",
     "seed:appliances": "node scripts/seed-appliances.mjs",
     "ingest:contractors": "node scripts/ingest/contractors.mjs",
     "ingest:licenses": "node scripts/ingest/licenses.mjs",

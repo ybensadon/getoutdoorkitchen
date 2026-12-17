@@ -77,3 +77,47 @@ export function publisherJsonLd(siteUrl: string) {
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
+
+/**
+ * Article JSON-LD with the same shape as the guide pages: headline, description, dateModified (only when a real
+ * date is known), author and publisher (the site Organization with its logo), and mainEntityOfPage.
+ * datePublished is left out unless a real publish date is stored for the page.
+ */
+export function articleJsonLd({
+  siteUrl,
+  path,
+  headline,
+  description,
+  dateModified,
+  datePublished,
+  image,
+}: {
+  siteUrl: string;
+  path: string;
+  headline: string;
+  description?: string;
+  dateModified?: string | Date | null;
+  datePublished?: string | null;
+  image?: string[];
+}) {
+  const day = (d: string | Date | null | undefined): string | null => {
+    if (!d) return null;
+    if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    const t = d instanceof Date ? d : new Date(d);
+    return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(0, 10);
+  };
+  const modified = day(dateModified);
+  const published = day(datePublished);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    ...(description ? { description } : {}),
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    ...(image && image.length ? { image } : {}),
+    author: publisherJsonLd(siteUrl),
+    publisher: publisherJsonLd(siteUrl),
+    mainEntityOfPage: `${siteUrl}${path}`,
+  };
+}

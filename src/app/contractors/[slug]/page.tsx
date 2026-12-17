@@ -13,13 +13,21 @@ import { loadPrices } from "@/lib/calculator";
 import { getLinkGate } from "@/lib/link-gate.server";
 import { categoryLabel, formatDate, formatPhone, licenseBoardName, milesFrom } from "@/lib/contractor-format";
 import { SITE_URL } from "@/lib/site";
-import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "../city.css";
 
 // City pages read the database at request time (the build has no database). The proxy
 // (src/proxy.ts) returns a real 404 for cities with fewer than 3 qualifying builders (or hidden by
 // an admin) before streaming starts, so this page only renders cities that pass the render gate.
 export const instant = false;
+
+/** The city page meta description (also the Article description). */
+function cityDescription(p: NonNullable<Awaited<ReturnType<typeof getCityPage>>>) {
+  const { city } = p;
+  const board = p.contractors.find((c) => c.licenseStatus === "active");
+  const check = board ? `checked against ${licenseBoardName(board.licenseSource)} records` : city.state === "TX" ? "checked against Texas licensing rules" : "checked against state records";
+  return `${p.contractors.length} outdoor kitchen builders around ${city.name}, ${city.state}, ${check} and their own websites. License numbers, check dates and direct contact. No lead forms.`;
+}
 
 const load = cache(async (slug: string) => {
   await connection();
@@ -31,12 +39,10 @@ export async function generateMetadata({ params }: PageProps<"/contractors/[slug
   const p = await load(slug);
   if (!p || !p.eligibility.rendered) return { robots: { index: false, follow: false } };
   const { city } = p;
-  const board = p.contractors.find((c) => c.licenseStatus === "active");
-  const check = board ? `checked against ${licenseBoardName(board.licenseSource)} records` : city.state === "TX" ? "checked against Texas licensing rules" : "checked against state records";
   return pageMetadata({
     path: cityPath(city),
     title: `Outdoor Kitchen Builders in ${city.name}, ${city.state}`,
-    description: `${p.contractors.length} outdoor kitchen builders around ${city.name}, ${city.state}, ${check} and their own websites. License numbers, check dates and direct contact. No lead forms.`,
+    description: cityDescription(p),
     index: p.eligibility.indexable,
   });
 }
@@ -230,6 +236,19 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
 
   return (
     <div className="pg-city">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScript(
+          articleJsonLd({
+            siteUrl: SITE_URL,
+            path: cityPath(city),
+            headline: `Outdoor kitchen builders in ${city.name}, ${city.state}`,
+            description: cityDescription(p),
+            // Same date the page shows as "last checked" and the sitemap uses as lastmod.
+            dateModified: p.lastVerified,
+          }),
+        )}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, crumbs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(itemList)} />
       <section className="top">

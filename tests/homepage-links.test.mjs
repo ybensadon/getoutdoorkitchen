@@ -67,10 +67,10 @@ test("homepage links to the 7 method pages and 4 recipe pages", () => {
   assert.match(src, /href: "\/recipes"[\s\S]*title: "Fire recipes"/);
   assert.match(src, /PILLAR_CARDS\.filter\(\(c\) => isNavLinked\(gate, c\.href\)\)/);
   assert.match(src, /<Link className="link" href="\/recipes">All recipes <Arrow \/><\/Link>/);
-  assert.match(src, /<Link className="btn btn-clay" href="\/recipes">Find a recipe<\/Link>/);
-  assert.match(src, /gate\.calculator && <Link className="mini-link" href=\{exampleHref\}>Price your own kitchen/);
-  assert.match(src, /gate\.calculator && <Link className="mini-link" href="\/cost-calculator">Open the calculator/);
-  assert.match(src, /gate\.calculator && <Link className="btn btn-line-light" href="\/cost-calculator">Build my kitchen/);
+  // The redesign (Dec 19, 2026) ends the homepage with the slim builders strip, so the old closing band is gone.
+  assert.match(src, /href="\/recipes">All recipes/);
+  // The calculator teaser and closing band were replaced by the hero designer, whose cost bar links to /cost-calculator.
+  assert.match(read("src/components/Designer.tsx"), /id="openCalc" href=\{preview\.calcHref\}/);
 });
 
 test("header and footer link to recipes; other indexable pages still gate them", () => {

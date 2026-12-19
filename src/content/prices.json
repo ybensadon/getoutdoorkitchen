@@ -3047,7 +3047,9 @@
   "grill-cart-base": "Fewer than 3 matching products found at major retailers on 2026-12-12.",
   "kamado-table": "Fewer than 3 matching products found at major retailers on 2026-12-12.",
   "outdoor-freezer": "Fewer than 3 matching products found at major retailers on 2026-12-12.",
-  "prep-station": "Fewer than 3 matching products found at major retailers on 2026-12-12."
+  "prep-station": "Fewer than 3 matching products found at major retailers on 2026-12-12.",
+  "power-burner": "No sourced price range in the price file yet; shown as Get a quote.",
+  "paper-towel-drawer": "No sourced price range in the price file yet; shown as Get a quote."
  },
  "materials": {
   "cmu-block": {

@@ -5,42 +5,41 @@ import { ScrollTopOnNavigate } from "@/components/ScrollTopOnNavigate";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
-import { HeroRotator } from "@/components/HeroRotator";
-import { HERO_SLIDES } from "@/lib/hero";
 import { Icon, Arrow } from "@/components/Icon";
-import { Embers } from "@/components/Embers";
 import { SlotPhoto } from "@/components/SlotPhoto";
+import { Designer, DesignerDock } from "@/components/Designer";
 import { isNavLinked } from "@/lib/link-gate";
 import { RECIPE_METHODS } from "@/lib/site";
 import { getLinkGate } from "@/lib/link-gate.server";
 import { getMethod, getRecipe, methodPath, recipePath, type Recipe } from "@/lib/recipes";
 import { indexableCityStatuses } from "@/lib/contractors";
+import { cityPath } from "@/lib/cities";
 import { GUIDE_CATEGORIES, guideCardLayout, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
-import { CATALOG, UTILITY_IDS, loadPrices } from "@/lib/calculator";
+import { loadPrices } from "@/lib/calculator";
 import { toPriceTable } from "@/lib/price-data";
-import { estimate, usd } from "@/lib/estimate";
+import { designerDefaults } from "@/lib/designer/preview";
 import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
-import "./home.css";
+// Old home hero/teaser styles are not imported: the redesign uses ./designer.css (approved mock styles).
+import "./designer.css";
 import { LOGO_PATH, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "GetOutdoorKitchen: build an outdoor kitchen, cook outside",
+  title: "Design Your Own Outdoor Kitchen: Layout, Style & Cost | GetOutdoorKitchen",
   image: SHARE_IMAGES.home,
   description:
-    "Design an outdoor kitchen, see what it could cost, find builders near you, then cook under the open sky with recipes for every kind of fire.",
+    "Design your own outdoor kitchen: plan the layout, choose finishes and appliances in a live 2.5D preview, and see a live cost range from dated, sourced prices.",
   absoluteTitle: true,
 });
 
 const PILLAR_CARDS: { href: string; k: PhotoKey; alt: string; icon: IconName; num: string; title: string; body: string; cta: string }[] = [
   { href: "/cost-calculator", k: "ok_island", alt: "Outdoor kitchen island with bar stools", icon: "calc", num: "01", title: "Cost calculator", body: "Layout, materials and appliances to a low–high range.", cta: "Estimate" },
   { href: "/guides", k: "ok_pergola", alt: "Outdoor grill counter under a wooden pergola", icon: "book", num: "02", title: "How-to guides", body: "Layout, utilities, materials and permits, plainly explained.", cta: "Learn" },
-  { href: "/contractors", k: "ok_steel", alt: "Stainless outdoor grill with built-in cabinets", icon: "pin", num: "03", title: "Local builders", body: "Recommended outdoor kitchen pros, city by city.", cta: "Find builders" },
-  { href: "/recipes", k: "pizza_oven", alt: "Pizza baking in a wood-fired oven", icon: "recipe", num: "04", title: "Fire recipes", body: "Wood oven, smoker, asado, shawarma and more.", cta: "Start cooking" },
+  { href: "/recipes", k: "pizza_oven", alt: "Pizza baking in a wood-fired oven", icon: "recipe", num: "03", title: "Fire recipes", body: "Wood oven, smoker, asado, shawarma and more.", cta: "Start cooking" },
 ];
 
 // One real recipe per method, read from src/content/recipes.json (title, temperature/time card, photo).
@@ -51,85 +50,49 @@ const FEATURED_RECIPES: { slug: string; alt: string }[] = [
   { slug: "chicken-shawarma-spit", alt: "Shawarma wrap cut in half on a board" },
 ];
 
-const MINI_APPS: [IconName, string, boolean][] = [
-  ["grill", "Built-in grill", true], ["oven", "Wood-fire oven", true], ["smoker", "Smoker", false], ["fridge", "Fridge", true], ["sink", "Sink", true],
-  ["kamado", "Kamado", false], ["asado", "Asado grill", false], ["shawarma", "Shawarma spit", false], ["burner", "Side burner", false], ["hood", "Vent hood", false],
-];
-
 async function HomeContent() {
   await connection();
   const liveCities = await indexableCityStatuses();
-  // Calculator preview card: the calculator's default plan (L-shape, 14 ft, porcelain), priced with the same
-  // price data (PriceSnapshot table, else src/content/prices.json) and the same estimate() math as /cost-calculator.
+  // Designer prices: the same price data (PriceSnapshot table, else src/content/prices.json) and the same
+  // estimate math as /cost-calculator. Parts without a sourced price show "Get a quote".
   const { prices } = await loadPrices();
   const priceTable = toPriceTable(prices);
-  const example = { ...CATALOG.defaults, city: "" };
-  const exampleTotal = estimate(priceTable, example, UTILITY_IDS).total;
-  const exampleHref =
-    "/cost-calculator?" +
-    new URLSearchParams({ layout: example.layout, ft: String(example.ft), cover: example.cover, top: example.top, base: example.base, dist: example.dist, fuel: example.fuel, items: example.items.join(",") })
-      .toString()
-      .replace(/%2C/g, ",");
+  const { preview } = designerDefaults(priceTable);
   // Cities and the calculator follow the indexability gate. Recipe pages stay noindex until reviewed,
   // and the homepage still links to them.
   const gate = await getLinkGate();
   const pillarCards = PILLAR_CARDS.filter((c) => isNavLinked(gate, c.href));
-  const pillarCols = pillarCards.length >= 5 ? "" : pillarCards.length === 4 ? " pillars-four" : " pillars-few";
   const featured = FEATURED_RECIPES.map((f) => ({ ...f, r: getRecipe(f.slug) })).filter((f): f is { slug: string; alt: string; r: Recipe } => !!f.r);
   // Home guide cards are the same published guides /guides lists. Unpublished entries are not rendered.
   const guides = renderableGuides();
   const guideLayout = guideCardLayout(guides.length);
+  const stripCities = liveCities.slice(0, 4);
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    logo: `${SITE_URL}${LOGO_PATH}`,
+    url: SITE_URL + "/",
+    logo: SITE_URL + LOGO_PATH,
   };
   const siteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    url: `${SITE_URL}/`,
+    url: SITE_URL + "/",
   };
 
   return (
     <div className="pg-home">
       <ScrollTopOnNavigate />
+      <a className="home-skip" href="#designer">Skip to the designer</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(orgLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteLd)} />
-      <HeroRotator slides={HERO_SLIDES}>
-        <div style={{ position: "absolute", inset: 0, zIndex: 2 }}>
-          <Embers n={16} />
-        </div>
-        <div className="wrap">
-          <div className="copy">
-            <p className="eyebrow light">Outdoor kitchens · ideas · costs · builders · recipes</p>
-            <h1 className="display" style={{ marginTop: 20 }}>
-              Build an <i>outdoor kitchen</i>
-            </h1>
-            <p className="lede">
-              Design it, see what it could cost, find builders near you, then cook under the open sky with recipes for every kind of fire.
-            </p>
-            <form className="search hero-search" action="/contractors" method="get" role="search">
-              <label className="input">
-                <Icon name="pin" />
-                <span className="sr-only">Your city</span>
-                <input name="city" type="text" placeholder="Your city, e.g. Austin, TX" autoComplete="address-level2" />
-                <button className="btn btn-clay" type="submit">Find builders</button>
-              </label>
-            </form>
-            {gate.calculator && (
-              <div className="row">
-                <span>or</span>
-                <Link className="c" href="/cost-calculator">Price my kitchen →</Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </HeroRotator>
 
-      <section className="sec">
+      {/* 1. Hero: Design your own outdoor kitchen (designer widget) + 2. Priced example designs */}
+      <Designer prices={priceTable} preview={preview} />
+
+      {/* 3. Pillar cards */}
+      <section className="sec pillars" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head">
             <div className="l">
@@ -137,13 +100,13 @@ async function HomeContent() {
               <h2 className="h2">Plan an outdoor kitchen, from first sketch to first fire.</h2>
             </div>
             <div className="r">
-              <p className="muted small" style={{ maxWidth: 300 }}>{pillarCards.length >= 5 ? "Five ways in. Start wherever you are." : "Start wherever you are."}</p>
+              <p className="muted small" style={{ maxWidth: 300 }}>Start wherever you are.</p>
             </div>
           </div>
-          <div className={"g g5" + pillarCols}>
+          <div className="pil-grid">
             {pillarCards.map((c) => (
               <Link key={c.href} className="pillar zoom" href={c.href}>
-                <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 118px, 20vw" />
+                <Photo k={c.k} alt={c.alt} sizes="(max-width: 760px) 118px, 33vw" />
                 <div className="b">
                   <div className="n">
                     <Icon name={c.icon} />
@@ -159,6 +122,7 @@ async function HomeContent() {
         </div>
       </section>
 
+      {/* 4. Recipes */}
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head">
@@ -181,7 +145,7 @@ async function HomeContent() {
               </Link>
             ))}
           </div>
-          <div className="g g4 rec4">
+          <div className="g g4 rec4 rec-grid">
             {featured.map(({ r, alt }) => {
               const m = getMethod(r.method)!;
               return (
@@ -201,100 +165,7 @@ async function HomeContent() {
         </div>
       </section>
 
-      <section className="teaser sec">
-        <div className="wrap g g12">
-          <div className="l">
-            <p className="eyebrow light">Cost calculator</p>
-            <h2 className="h2" style={{ marginTop: 14 }}>What would <i>your outdoor kitchen</i> cost?</h2>
-            <p className="lede" style={{ color: "#CFC6B8", marginTop: 16 }}>
-              Pick a layout, size, countertop and the appliances you dream about, from pizza ovens to tandoors. Get a low and high planning range, split into structure, counters, appliances, utilities, labor and permits.
-            </p>
-            <ul>
-              <li><Icon name="check" />Appliance choices in nine rows, from wood ovens and tandoors to kegerators</li>
-              <li><Icon name="check" />Gas, power and water picked separately, each as its own utility item</li>
-              <li><Icon name="check" />A sources section on the calculator shows where the prices come from</li>
-            </ul>
-            {gate.calculator && <Link className="btn btn-light" href="/cost-calculator">See the calculator plan <Arrow /></Link>}
-          </div>
-          <div className="r">
-            <div className="mini">
-              <div className="top">
-                <b style={{ font: "650 15px/1 var(--sans)" }}>L-shape · 14 ft · porcelain</b>
-                {exampleTotal && <span className="tag">Example plan</span>}
-              </div>
-              <div className="apps">
-                {MINI_APPS.map(([ic, label, on]) => (
-                  <div key={label} className={`app${on ? " on" : ""}`}>
-                    <Icon name={ic} />
-                    {label}
-                  </div>
-                ))}
-              </div>
-              {exampleTotal ? (
-                <>
-                  <div className="range">
-                    <div><small>Low</small><b>{usd(exampleTotal.low)}</b></div>
-                    <div className="mid"><small>High</small><b>{usd(exampleTotal.high)}</b></div>
-                  </div>
-                  <div className="bar"><i /></div>
-                  <p className="small muted mini-note">
-                    A planning range, not a quote, for the priced parts of this example plan. Prices checked {priceTable.checked}.{" "}
-                    {gate.calculator && <Link className="mini-link" href={exampleHref}>Price your own kitchen <Arrow /></Link>}
-                  </p>
-                </>
-              ) : (
-                <p className="small muted mini-note">
-                  Pick a layout, size, countertop and appliances in the calculator.{" "}
-                  {gate.calculator && <Link className="mini-link" href="/cost-calculator">Open the calculator <Arrow /></Link>}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec cities">
-        <div className="wrap g g12">
-          <div className="l">
-            <p className="eyebrow">Local builders</p>
-            <h2 className="h2" style={{ marginTop: 14 }}>Find outdoor kitchen builders near you.</h2>
-            <p className="lede" style={{ marginTop: 16 }}>
-              A short, explained list of outdoor kitchen builders for each city. No lead forms: you contact them directly, and we never pass on your details.
-            </p>
-            <form action="/contractors" method="get" role="search" style={{ marginTop: 28 }}>
-              <label className="input">
-                <Icon name="search" />
-                <span className="sr-only">City or ZIP</span>
-                <input name="city" type="text" placeholder="City or ZIP" />
-                <button className="btn btn-clay" type="submit">Search</button>
-              </label>
-            </form>
-          </div>
-          <div className="r">
-            <div className="howcard">
-              <p className="eyebrow">How we pick builders</p>
-              <div className="how">
-                <div><b>Website evidence</b><span>A builder is listed when its own website shows outdoor kitchen or BBQ island work. We link the pages and show the date we checked.</span></div>
-                <div><b>License check</b><span>Where a state board publishes contractor licenses, we match the builder to its record and show the check date.</span></div>
-                <div><b>Distance</b><span>Builders that pass those checks are ordered by distance from the city center.</span></div>
-              </div>
-              <Link className="link" href="/contractors/how-we-choose" style={{ marginTop: 22 }}>The full method <Arrow /></Link>
-            </div>
-          </div>
-        </div>
-        {liveCities.length > 0 && (
-          <div className="wrap">
-            {/* Same HTML for every visitor: filled in from GET /api/nearby in the browser. No full city list here. */}
-            <NearYou listHref="/contractors#cities" />
-            <p className="ny-all">
-              <Link className="link" href="/contractors">
-                Outdoor kitchen builders by city <Arrow />
-              </Link>
-            </p>
-          </div>
-        )}
-      </section>
-
+      {/* 5. Guides */}
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head">
@@ -307,14 +178,14 @@ async function HomeContent() {
               <Link className="link" href="/contractors/how-we-choose">How we choose builders <Arrow /></Link>
             </div>
           </div>
-          <div className={guideLayout.className}>
+          <div className={guideLayout.className + " guide-grid"}>
             {guides.map((g) => {
               const body = GUIDE_BODIES[g.slug];
               if (!g.published || !body) return null;
               const category = GUIDE_CATEGORIES.find((c) => c.id === g.category)?.label;
               return (
-                <Link key={g.slug} className="gcard zoom" href={`/guides/${g.slug}`}>
-                  <Photo k={body.photo} alt={body.photoAlt} sizes={`(max-width: 760px) 100vw, ${Math.round(100 / guideLayout.cols)}vw`} />
+                <Link key={g.slug} className="gcard zoom" href={"/guides/" + g.slug}>
+                  <Photo k={body.photo} alt={body.photoAlt} sizes={"(max-width: 760px) 100vw, " + Math.round(100 / guideLayout.cols) + "vw"} />
                   <h3>{g.title}</h3>
                   <p>{g.summary}</p>
                   {category ? <div className="meta">{category}</div> : null}
@@ -325,24 +196,34 @@ async function HomeContent() {
         </div>
       </section>
 
-      <section className="closer">
-        <Photo k="grill_garden" alt="Fire burning under a grill grate in a green yard" pos="50% 70%" sizes="100vw" />
-        <div style={{ position: "absolute", inset: 0, zIndex: 2 }}>
-          <Embers n={10} />
+      {/* 6. Slim builders strip (lowest tier) */}
+      <aside className="builders" aria-label="Local builders">
+        <div className="wrap builders-in">
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg>
+            Already have a design and want someone to build it? <Link href="/contractors">Browse local builders</Link>
+          </p>
+          <nav aria-label="Builders by city">
+            {stripCities.map((c) => (
+              <Link key={c.slug} href={cityPath(c)}>{c.name}, {c.state}</Link>
+            ))}
+            <Link href="/contractors">All cities</Link>
+          </nav>
         </div>
-        <div className="wrap">
-          <div className="c">
-            <h2 className="h1">Tonight, <i>cook outside</i> over live fire.</h2>
-            <p className="lede" style={{ color: "#E3DACB", marginTop: 16 }}>
-              No outdoor kitchen yet? Plenty of fire cooking starts with a kettle grill and a bag of charcoal.
+        {liveCities.length > 0 && (
+          <div className="ny-keep" hidden>
+            {/* Same HTML for every visitor: filled in from GET /api/nearby in the browser. No full city list here. */}
+            <NearYou listHref="/contractors#cities" />
+            <p className="ny-all">
+              <Link className="link" href="/contractors">
+                Outdoor kitchen builders by city <Arrow />
+              </Link>
             </p>
-            <div className="btns">
-              <Link className="btn btn-clay" href="/recipes">Find a recipe</Link>
-              {gate.calculator && <Link className="btn btn-line-light" href="/cost-calculator">Build my kitchen</Link>}
-            </div>
           </div>
-        </div>
-      </section>
+        )}
+      </aside>
+
+      <DesignerDock preview={preview} />
     </div>
   );
 }

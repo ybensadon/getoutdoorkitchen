@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Upserts the calculator catalog (src/content/calculator.json: 9 rows, 79 items) into Appliance.
+// Upserts the calculator catalog (src/content/calculator.json: 9 rows, 81 items) into Appliance.
 // Only names, rows, order and icons are written. Cost fields (lowCost, likelyCost, highCost, unit,
 // costSource, costSourceUrl, costUpdatedAt) are never touched: they are filled only from a
 // dated, cited source. Items removed from the catalog are marked inactive, not deleted.

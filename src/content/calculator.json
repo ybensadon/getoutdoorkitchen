@@ -1,5 +1,5 @@
 {
- "$comment": "Cost calculator catalog from the calculator mock: 9 appliance rows, 79 items. Item ids are stable (recipes link to them). No prices live here: dollar ranges come from src/content/prices.json (or its monthly PriceSnapshot copy), where every number has a source URL and a checked date.",
+ "$comment": "Cost calculator catalog from the calculator mock: 9 appliance rows, 81 items. Item ids are stable (recipes link to them). No prices live here: dollar ranges come from src/content/prices.json (or its monthly PriceSnapshot copy), where every number has a source URL and a checked date.",
  "layouts": [
   {
    "id": "straight",
@@ -243,6 +243,7 @@
   ]},
   {"name": "Burners & ranges", "icon": "burner", "items": [
    {"id":"side-burner","name":"Side burner","subtitle":"Single or double","icon":"burner"},
+   {"id":"power-burner","name":"Power burner","subtitle":"High-BTU, wok & boil","icon":"burner"},
    {"id":"wok-burner","name":"Wok burner","subtitle":"High output","icon":"wok"},
    {"id":"paella-burner","name":"Paella burner","subtitle":"Wide ring, low flame","icon":"paella"},
    {"id":"stock-pot-boil-burner","name":"Stock-pot / boil burner","subtitle":"Crawfish, lobster","icon":"boilpot"},
@@ -278,6 +279,7 @@
    {"id":"storage-drawers-and-doors","name":"Storage drawers & doors","subtitle":"Stainless, sealed","icon":"drawers"},
    {"id":"access-doors","name":"Access doors","subtitle":"Single or double","icon":"accessdoor"},
    {"id":"propane-tank-drawer","name":"Propane tank drawer","subtitle":"Hidden tank","icon":"tankdrawer"},
+   {"id":"paper-towel-drawer","name":"Paper-towel / utensil drawer","subtitle":"Built-in storage","icon":"drawers"},
    {"id":"prep-station","name":"Prep station","subtitle":"Cutting board, rail","icon":"cutboard"}
   ]},
   {"name": "Tools & accessories", "icon": "tools", "items": [

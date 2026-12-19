@@ -48,12 +48,13 @@ export async function Footer() {
   const contractors: [string, string][] = live.map((c): [string, string] => [c.name + ", " + c.state, cityPath(c)]);
   if (gate.contractors) contractors.push(["All cities", "/contractors"]);
 
+  // Contractors column last (redesign, Dec 19, 2026).
   const cols: Col[] = [
-    { title: "Contractors", links: contractors },
     { title: "Cost", links: cost },
     { title: "Recipes", links: recipes },
     { title: "Guides", links: guides },
     { title: "About", links: about },
+    { title: "Contractors", links: contractors },
   ].filter((c) => c.links.length > 0);
   // Brand is span 4 of the 12-column footer. The link columns share the other 8, each span 2–4, so the row fills the width.
   const spans = columnSpans(cols.length);
@@ -67,7 +68,7 @@ export async function Footer() {
               <Wordmark />
             </Link>
             <p style={{ marginTop: 18, maxWidth: 340, color: "#CFC6B8", fontSize: 15.5 }}>
-              Build it, price it, find the builder, then cook in it. Ideas, cost ranges, local builders and fire-cooking recipes for kitchens under the open sky.
+              Design it, price it, then cook in it. A free outdoor kitchen designer, cost ranges, fire-cooking recipes and how-to guides for kitchens under the open sky.
             </p>
           </div>
           <div className="cols">

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import type { CalcCatalog, CalcOption, CalcRow } from "@/lib/calculator";
 import { estimate, usd, usdShort, type LineKey, type PriceTable, type Range } from "@/lib/estimate";
+import { designHref } from "@/lib/designer/back-link";
 
 type State = { layout: string; ft: number; cover: string; top: string; base: string; dist: string; fuel: string; items: string[]; city: string };
 export type CityChoice = { slug: string; name: string; state: string };
@@ -120,10 +121,15 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
   const [s, setS] = useState<State>(() => sanitize(catalog, {}, cities));
   const [saved, setSaved] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [design, setDesign] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   // Restore from the URL (shared link or a recipe's "Open calculator"), else from this device.
   useEffect(() => {
-    const q = fromQuery(new URLSearchParams(window.location.search));
+    const params = new URLSearchParams(window.location.search);
+    const q = fromQuery(params);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read after hydration
+    setDesign(params.get("design"));
     let initial: Partial<State> | null = q;
     if (!initial) {
       try {
@@ -140,8 +146,8 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
 
   // Keep the URL shareable. Nothing leaves the browser.
   useEffect(() => {
-    if (ready) window.history.replaceState(null, "", "?" + toQuery(s));
-  }, [s, ready]);
+    if (ready) window.history.replaceState(null, "", "?" + toQuery(s) + (design ? "&design=" + encodeURIComponent(design) : ""));
+  }, [s, ready, design]);
 
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((p) => ({ ...p, [k]: v }));
   const selected = useMemo(() => new Set(s.items), [s.items]);
@@ -262,9 +268,28 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
               </div>
             )}
             <div className="acts">
-              <Link className="btn btn-clay" href="/contractors">Find builders</Link>
+              <Link className="btn btn-clay" href={designHref(s, design)}>Back to my design →</Link>
               <button type="button" className="btn btn-line-light" onClick={save}>Save plan</button>
             </div>
+            <p className="fine">
+              <button
+                type="button"
+                className="lnk" style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer" }}
+                onClick={() => {
+                  const url = window.location.origin + "/cost-calculator?" + toQuery(s) + (design ? "&design=" + encodeURIComponent(design) : "");
+                  const done = () => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1800);
+                  };
+                  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done);
+                  else done();
+                }}
+              >
+                {copied ? "Link copied" : "Copy shareable link"}
+              </button>
+              {" · "}
+              <Link href="/contractors">Ready to build? Browse local builders</Link>
+            </p>
             <p className="fine" aria-live="polite">
               {saved ? saved + " " : ""}Saved on this device only, no account or email. The link in your address bar also keeps your choices.
               Ranges use current retailer list prices and BLS wages, each with its source. Tax, delivery and the parts listed above aren&apos;t included.

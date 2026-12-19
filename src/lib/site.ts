@@ -1,11 +1,13 @@
 export const SITE_NAME = "GetOutdoorKitchen";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.getoutdoorkitchen.com").replace(/\/$/, "");
 
+/** Header nav order (redesign, Dec 19, 2026): Design your kitchen first, Contractors last. */
 export const PILLARS = [
-  { href: "/contractors", label: "Contractors", icon: "pin" },
+  { href: "/", label: "Design your kitchen", icon: "design" },
   { href: "/cost-calculator", label: "Cost calculator", icon: "calc" },
   { href: "/recipes", label: "Recipes", icon: "recipe" },
   { href: "/guides", label: "Guides", icon: "book" },
+  { href: "/contractors", label: "Contractors", icon: "pin" },
 ] as const;
 
 /** The 7 cooking methods from the recipes hub mock (URL scheme /recipes/method/{method}). */

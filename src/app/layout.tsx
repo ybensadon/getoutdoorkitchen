@@ -45,12 +45,12 @@ async function SiteHeader() {
   await connection();
   const gate = await getLinkGate();
   const pillars = PILLARS.filter((p) => isNavLinked(gate, p.href));
-  return <Header pillars={pillars} findBuilder={gate.contractors} />;
+  return <Header pillars={pillars} />;
 }
 
 function BuildHeader() {
   const gate = computeLinkGate({ indexableCities: 0, recipesHubIndexable: isRecipesHubIndexable() });
-  return <Header pillars={PILLARS.filter((p) => isNavLinked(gate, p.href))} findBuilder={false} />;
+  return <Header pillars={PILLARS.filter((p) => isNavLinked(gate, p.href))} />;
 }
 
 async function SiteFooter() {

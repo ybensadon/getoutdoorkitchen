@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import { FindBuilder, GuideLink, MaybeCalc } from "@/components/FindBuilder";
@@ -167,6 +168,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
           </tbody>
         </table>
       </div>
+      <p>To see what a given length holds, read <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what a 14 ft straight or L-shaped run fits</GuideLink>. For a U-shape with room for guests, see <Link className="link" href="/designs/u-shaped-outdoor-kitchen-with-bar">a U-shaped bar design</Link>.</p>
 
       <h2 id="d"><span className="n">07</span>Landing space &amp; clearances</h2>
       <p>Every appliance needs somewhere to put things down. A platter of raw steaks has to land next to the grill, and a pizza needs a spot by the oven mouth.</p>

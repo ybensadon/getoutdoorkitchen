@@ -38,6 +38,7 @@ export const GUIDES: GuideEntry[] = [
   { slug: "what-fits-in-an-8-ft-outdoor-kitchen", category: "planning", title: "What fits in an 8 ft outdoor kitchen", summary: "What an 8 ft straight run holds, what crowds it, and the clearances to check.", description: "What fits in an 8 ft outdoor kitchen: one grill, landing space and a compact cold or storage piece, what crowds the run, and clearance and power checks.", seoTitle: "What Fits in an 8-Ft Outdoor Kitchen?", seoDescription: "What fits in an 8 ft outdoor kitchen: one grill, landing space and a compact fridge or ice bin, what crowds the run, clearances and power.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22", share: "guideDimensions" },
   { slug: "what-fits-in-a-10-ft-outdoor-kitchen", category: "planning", title: "What fits in a 10 ft outdoor kitchen", summary: "Grill, fridge, sink and bar seating on a 10 ft run, with the utilities to plan.", description: "What fits in a 10 ft outdoor kitchen: grill, fridge or ice bin, sink and bar seating, plus utility rough-ins.", seoTitle: "What Fits in a 10-Ft Outdoor Kitchen?", seoDescription: "What fits in a 10 ft outdoor kitchen: a built-in grill, fridge or ice bin, an optional bar sink, bar seating and utility rough-ins.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22", share: "guideDimensions" },
   { slug: "what-fits-in-a-12-ft-outdoor-kitchen", category: "planning", title: "What fits in a 12 ft outdoor kitchen", summary: "12 ft straight vs L-shaped: grill, second cooker, sink, fridge and seating.", description: "What fits in a 12 ft outdoor kitchen, straight or L-shaped: grill, second cooker, sink, fridge and bar seating, with hot and cold zones and walkways.", seoTitle: "What Fits in a 12-Ft Outdoor Kitchen?", seoDescription: "What fits in a 12 ft outdoor kitchen, straight or L-shaped: grill, pizza oven or griddle, sink, fridge and bar seating, zones and walkways.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22", share: "guideLayout" },
+  { slug: "what-fits-in-a-14-ft-outdoor-kitchen", category: "planning", title: "What fits in a 14 ft outdoor kitchen", summary: "Grill, second cooker, sink and fridge on a 14 ft run, straight or L-shaped.", description: "What fits in a 14 ft outdoor kitchen: grill, second cooker, sink and fridge on a 168 in run, straight or L-shaped with bar seating, and utilities.", seoTitle: "What Fits in a 14-Ft Outdoor Kitchen?", seoDescription: "What fits in a 14 ft outdoor kitchen: grill, griddle or side burner, sink and fridge on 168 in, straight or L-shaped with bar seating, and utilities.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22", share: "guideDimensions" },
   { slug: "outdoor-kitchen-distance-from-house-and-clearances", category: "planning", title: "Outdoor kitchen clearances and distance from the house", summary: "Distance from the house, walls, decks, covers and seating space, from NFPA and maker manuals.", description: "How far an outdoor kitchen should be from the house, and clearances to walls, decks, roofs and pergolas, plus bar and walkway space.", seoTitle: "Outdoor Kitchen Clearances & Distance From House", seoDescription: "How far should an outdoor kitchen be from the house? Clearances to siding, decks, roofs and pergolas from NFPA and grill manuals, plus walkway space.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22", share: "guideWoodFired" },
   { slug: "outdoor-kitchen-electrical-requirements", category: "utilities", title: "Outdoor kitchen electrical and GFCI requirements", summary: "Power for fridges, kegerators, TVs and lights: GFCI, outdoor outlets, cable and permits.", description: "Outdoor kitchen electrical requirements: what needs power, GFCI protection, outdoor outlets and covers, running cable, rough-in and permits.", seoTitle: "Outdoor Kitchen Electrical & GFCI Requirements", seoDescription: "Outdoor kitchen electrical requirements: what needs power, GFCI protection, outdoor outlets and covers, underground cable, rough-in and permits.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22" },
   { slug: "outdoor-kitchen-plumbing-and-sink-guide", category: "utilities", title: "Outdoor kitchen plumbing, sinks and drainage", summary: "Three ways to handle water and drainage, shutoffs, winter and fitting a sink.", description: "Outdoor kitchen plumbing and sinks: full supply and drain, cold water only, or no plumbing, plus shutoffs, winter and fitting a sink.", seoTitle: "Outdoor Kitchen Plumbing, Sinks & Drainage Guide", seoDescription: "Outdoor kitchen plumbing and sink guide: full supply and sanitary drain, cold water only, or a no-plumbing ice bin, plus shutoffs, winter and sink space.", published: true, publishedAt: "2026-12-22", updated: "2026-12-22" },
@@ -62,6 +63,7 @@ export const GUIDE_BODY_SLUGS = [
   "what-fits-in-an-8-ft-outdoor-kitchen",
   "what-fits-in-a-10-ft-outdoor-kitchen",
   "what-fits-in-a-12-ft-outdoor-kitchen",
+  "what-fits-in-a-14-ft-outdoor-kitchen",
   "outdoor-kitchen-distance-from-house-and-clearances",
   "outdoor-kitchen-electrical-requirements",
   "outdoor-kitchen-plumbing-and-sink-guide",
@@ -88,5 +90,13 @@ export function guideCardLayout(count: number): { className: string; cols: 2 | 3
     if (count > cols && count % cols !== 1) return { className: `g g${cols}`, cols };
   }
   return { className: "g g2", cols: 2 };
+}
+
+/**
+ * Class for the /guides hub grid. The hub keeps its 3-column look; when the card count leaves one card
+ * alone on the last row (13 guides), "g-fill" lets that last card span the full row instead.
+ */
+export function guidesHubGridClass(count: number): string {
+  return count > 3 && count % 3 === 1 ? "g g3 g-fill" : "g g3";
 }
 

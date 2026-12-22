@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { GUIDES, guideCardLayout, renderableGuides } from "../src/content/guides.ts";
+import { GUIDES, guideCardLayout, guidesHubGridClass, renderableGuides } from "../src/content/guides.ts";
 import { TITLE_MAX, fullTitleLength } from "../src/lib/title.ts";
 
 const PUBLISHED = [
@@ -13,6 +13,7 @@ const PUBLISHED = [
   "what-fits-in-an-8-ft-outdoor-kitchen",
   "what-fits-in-a-10-ft-outdoor-kitchen",
   "what-fits-in-a-12-ft-outdoor-kitchen",
+  "what-fits-in-a-14-ft-outdoor-kitchen",
   "outdoor-kitchen-distance-from-house-and-clearances",
   "outdoor-kitchen-electrical-requirements",
   "outdoor-kitchen-plumbing-and-sink-guide",
@@ -23,10 +24,14 @@ test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  const layout = guideCardLayout(guides.length);
-  assert.equal(layout.className, "g g4");
-  assert.equal(layout.cols, 4);
-  assert.notEqual(guides.length % layout.cols, 1);
+  // /guides hub: stays 3 columns; 13 cards leave one on the last row, so the last card spans the row (g-fill).
+  const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
+  assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
+  assert.equal(guidesHubGridClass(12), "g g3");
+  assert.equal(guidesHubGridClass(guides.length), "g g3 g-fill");
+  assert.equal(guides.length % 3, 1);
+  const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
+  assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
 
 test("unpublished guides are never renderable", () => {
@@ -57,6 +62,7 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "what-fits-in-an-8-ft-outdoor-kitchen": ["What Fits in an 8-Ft Outdoor Kitchen?", "What fits in an 8 ft outdoor kitchen: one grill, landing space and a compact fridge or ice bin, what crowds the run, clearances and power."],
     "what-fits-in-a-10-ft-outdoor-kitchen": ["What Fits in a 10-Ft Outdoor Kitchen?", "What fits in a 10 ft outdoor kitchen: a built-in grill, fridge or ice bin, an optional bar sink, bar seating and utility rough-ins."],
     "what-fits-in-a-12-ft-outdoor-kitchen": ["What Fits in a 12-Ft Outdoor Kitchen?", "What fits in a 12 ft outdoor kitchen, straight or L-shaped: grill, pizza oven or griddle, sink, fridge and bar seating, zones and walkways."],
+    "what-fits-in-a-14-ft-outdoor-kitchen": ["What Fits in a 14-Ft Outdoor Kitchen?", "What fits in a 14 ft outdoor kitchen: grill, griddle or side burner, sink and fridge on 168 in, straight or L-shaped with bar seating, and utilities."],
     "outdoor-kitchen-distance-from-house-and-clearances": ["Outdoor Kitchen Clearances & Distance From House", "How far should an outdoor kitchen be from the house? Clearances to siding, decks, roofs and pergolas from NFPA and grill manuals, plus walkway space."],
     "outdoor-kitchen-electrical-requirements": ["Outdoor Kitchen Electrical & GFCI Requirements", "Outdoor kitchen electrical requirements: what needs power, GFCI protection, outdoor outlets and covers, underground cable, rough-in and permits."],
     "outdoor-kitchen-plumbing-and-sink-guide": ["Outdoor Kitchen Plumbing, Sinks & Drainage Guide", "Outdoor kitchen plumbing and sink guide: full supply and sanitary drain, cold water only, or a no-plumbing ice bin, plus shutoffs, winter and sink space."],

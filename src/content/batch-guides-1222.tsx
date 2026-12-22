@@ -280,7 +280,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="zones"><span className="n">03</span>Hot and cold zones</h2>
       <p>Group the hot appliances together and keep fridges, kegerators and ice away from them where you can, with prep or storage between. Give each hot appliance landing counter: NKBA asks for at least 15 in on one side of a cooking surface and 12 in on the other, and a prep section at least 36 in wide next to a sink.</p>
       <p>A pizza oven adds its own clearances and a landing spot by the mouth; see the <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
-      <p>Stepping down a size? See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>.</p>
+      <p>Stepping down a size? See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. Going bigger? See <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what fits in a 14 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="clear"><span className="n">04</span>Walkways and seating</h2>
       <p>NKBA&apos;s checklist asks for a walkway of at least 36 in, a work aisle of 42 in for one cook and 48 in for two, and 32 to 44 in behind seats depending on whether anyone passes. Each seat needs 24 in of width. Distance from the house and overhead clearances are covered in the <GuideLink slug="outdoor-kitchen-distance-from-house-and-clearances">clearances guide</GuideLink>.</p>

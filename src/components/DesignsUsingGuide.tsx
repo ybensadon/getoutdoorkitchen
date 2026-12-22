@@ -9,6 +9,7 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
   "planning-your-outdoor-kitchen-layout": [
     { href: "/guides/what-fits-in-an-8-ft-outdoor-kitchen", label: "What fits in an 8 ft outdoor kitchen" },
     { href: "/guides/what-fits-in-a-12-ft-outdoor-kitchen", label: "What fits in a 12 ft outdoor kitchen" },
+    { href: "/guides/what-fits-in-a-14-ft-outdoor-kitchen", label: "What fits in a 14 ft outdoor kitchen" },
     { href: "/guides/outdoor-kitchen-electrical-requirements", label: "Outdoor kitchen electrical and GFCI requirements" },
   ],
   "wood-fired-outdoor-kitchen": [

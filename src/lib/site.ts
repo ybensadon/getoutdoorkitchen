@@ -4,6 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.getout
 /** Header nav order (redesign, Dec 19, 2026): Design your kitchen first, Contractors last. */
 export const PILLARS = [
   { href: "/", label: "Design your kitchen", icon: "design" },
+  { href: "/designs", label: "Browse kitchens", icon: "idea" },
   { href: "/cost-calculator", label: "Cost calculator", icon: "calc" },
   { href: "/recipes", label: "Recipes", icon: "recipe" },
   { href: "/guides", label: "Guides", icon: "book" },

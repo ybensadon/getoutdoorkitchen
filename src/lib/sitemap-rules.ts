@@ -33,6 +33,8 @@ export type SitemapInput = {
   /** Static pages with the date their content last changed, e.g. { "/about": "2026-12-10" }. */
   pages: Record<string, string>;
   guides: { slug: string; updated?: string }[];
+  /** Published curated designs (/designs hub and /designs/<slug>). */
+  designs?: { slug: string; updated: string }[];
   /** Indexable (reviewed) recipes only. */
   recipes: { slug: string; method: string; reviewedAt: string | null; publishedAt: string }[];
   /** Methods that pass the indexing threshold. */
@@ -53,6 +55,10 @@ export function buildSitemap(i: SitemapInput): SitemapEntry[] {
   for (const [path, date] of Object.entries(i.pages)) add(path, isoDate(date));
 
   for (const g of i.guides) add("/guides/" + g.slug, isoDate(g.updated));
+
+  const designs = i.designs ?? [];
+  if (designs.length > 0) add("/designs", newest(designs.map((d) => d.updated)));
+  for (const d of designs) add("/designs/" + d.slug, isoDate(d.updated));
 
   const cityDates = i.cities.map((c) => c.lastVerified);
   if (i.cities.length > 0) add("/contractors", newest(cityDates));

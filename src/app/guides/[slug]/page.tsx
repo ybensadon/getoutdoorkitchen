@@ -15,6 +15,9 @@ import { breadcrumbJsonLd, jsonLdScript, pageMetadata, publisherJsonLd } from "@
 import { getLinkGate } from "@/lib/link-gate.server";
 import { indexableCityStatuses } from "@/lib/contractors";
 import "../guide.css";
+import "../../designer.css";
+import "../../designs/designs.css";
+import { DesignsUsingGuide } from "@/components/DesignsUsingGuide";
 
 // City links in the builder block are read at request time (the build has no database).
 export const instant = false;
@@ -136,6 +139,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </aside>
         </article>
       </div>
+
+      <DesignsUsingGuide slug={g.slug} />
 
       <section className="sec next">
         <div className="wrap">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { renderableGuides } from "@/content/guides";
+import { publishedDesigns } from "@/content/designs";
 import { PAGE_UPDATED } from "@/content/page-dates";
 import { cityPath } from "@/lib/cities";
 import { indexableCityStatuses } from "@/lib/contractors";
@@ -27,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     siteUrl: SITE_URL,
     pages,
     guides: renderableGuides().map((g) => ({ slug: g.slug, updated: g.updated })),
+    designs: publishedDesigns().map((d) => ({ slug: d.slug, updated: d.updatedAt })),
     recipes: RECIPES.filter(isRecipeIndexable).map((r) => ({ slug: r.slug, method: r.method, reviewedAt: r.reviewedAt, publishedAt: r.publishedAt })),
     indexableMethods: RECIPE_METHODS.filter((m) => isMethodIndexable(m.slug)).map((m) => m.slug),
     recipesHubIndexable: isRecipesHubIndexable(),

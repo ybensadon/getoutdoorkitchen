@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
 import { Arrow } from "@/components/Icon";
-import { GUIDE_CATEGORIES, renderableGuides } from "@/content/guides";
+import { GUIDE_CATEGORIES, guidesHubGridClass, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
 import "./guide.css";
 import { pageMetadata } from "@/lib/seo";
@@ -54,7 +54,7 @@ export default function GuidesIndex() {
 
       <section className="sec tight">
         <div className="wrap">
-          <div className="g g3">
+          <div className={guidesHubGridClass(published.length)}>
             {published.map((g) => (
               <Link key={g.slug} id={g.category} className="gcard-x zoom" href={`/guides/${g.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
                 <Photo k={GUIDE_BODIES[g.slug]?.photo ?? "ok_island"} alt={GUIDE_BODIES[g.slug]?.photoAlt ?? "Outdoor kitchen island"} sizes="(max-width: 760px) 100vw, 33vw" className="gi-ph" />

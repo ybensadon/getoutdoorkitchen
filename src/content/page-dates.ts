@@ -4,7 +4,7 @@
  */
 export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-17",
-  "/guides": "2026-12-17",
+  "/guides": "2026-12-22",
   "/about": "2026-12-10",
   "/contractors/how-we-choose": "2026-12-10",
   // Same day as src/content/prices.json checkedAt. Listed only while CALCULATOR_INDEXABLE is on.

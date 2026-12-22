@@ -92,3 +92,10 @@
 .prose .cmp td:first-child{font-weight:650;color:var(--ink);white-space:nowrap}
 .prose .cmp tr:last-child td{border-bottom:0}
 .prose .srcs{padding-left:20px;margin:0 0 16px}.prose .srcs li{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin-bottom:8px}
+
+/* /guides hub: with a lone card on the last row of the 3-column grid, the last card spans the full row as a wide card. */
+.g3.g-fill > .gcard-x:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:28px;align-items:center}
+.g3.g-fill > .gcard-x:last-child > .gi-ph{grid-row:1/span 3}
+@media (max-width:760px){.g3.g-fill > .gcard-x:last-child{display:block}.g3.g-fill > .gcard-x:last-child > .gi-ph{grid-row:auto}}
+/* 14 ft guide plan drawings: on phones keep them at a readable width and let the figure scroll sideways. */
+@media (max-width:760px){.plan14{overflow-x:auto;-webkit-overflow-scrolling:touch}.plan14 svg{min-width:600px}}

@@ -10,15 +10,22 @@ const PUBLISHED = [
   "outdoor-kitchen-on-a-deck",
   "outdoor-kitchen-counter-height-and-depth",
   "wood-fired-outdoor-kitchen",
+  "what-fits-in-an-8-ft-outdoor-kitchen",
+  "what-fits-in-a-10-ft-outdoor-kitchen",
+  "what-fits-in-a-12-ft-outdoor-kitchen",
+  "outdoor-kitchen-distance-from-house-and-clearances",
+  "outdoor-kitchen-electrical-requirements",
+  "outdoor-kitchen-plumbing-and-sink-guide",
+  "outdoor-kitchen-gas-line-and-fuel-guide",
 ];
 
-test("the five published guides fill a 3-column grid without a lone card", () => {
+test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
   const layout = guideCardLayout(guides.length);
-  assert.equal(layout.className, "g g3");
-  assert.equal(layout.cols, 3);
+  assert.equal(layout.className, "g g4");
+  assert.equal(layout.cols, 4);
   assert.notEqual(guides.length % layout.cols, 1);
 });
 
@@ -47,10 +54,18 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-kitchen-counter-height-and-depth": ["Outdoor Kitchen Counter Height, Depth & Dimensions", "Outdoor kitchen counter height, depth and island dimensions from maker specs and NKBA: cabinets, grill cut-outs, bar knee space, backsplash, aisles."],
     "outdoor-kitchen-on-a-deck": ["Can You Build an Outdoor Kitchen on a Deck? What to Check", "Can you build an outdoor kitchen on a deck? Yes, if the framing is checked. Wood, composite and raised decks: load, fire safety, gas, power, permits."],
     "outdoor-kitchen-countertop-materials": ["Outdoor Kitchen Countertop Materials by Climate", "Granite, porcelain, concrete, tile or stainless outdoor kitchen countertops, compared by climate: sun, freeze-thaw and salt air. Sources linked."],
+    "what-fits-in-an-8-ft-outdoor-kitchen": ["What Fits in an 8-Ft Outdoor Kitchen?", "What fits in an 8 ft outdoor kitchen: one grill, landing space and a compact fridge or ice bin, what crowds the run, clearances and power."],
+    "what-fits-in-a-10-ft-outdoor-kitchen": ["What Fits in a 10-Ft Outdoor Kitchen?", "What fits in a 10 ft outdoor kitchen: a built-in grill, fridge or ice bin, an optional bar sink, bar seating and utility rough-ins."],
+    "what-fits-in-a-12-ft-outdoor-kitchen": ["What Fits in a 12-Ft Outdoor Kitchen?", "What fits in a 12 ft outdoor kitchen, straight or L-shaped: grill, pizza oven or griddle, sink, fridge and bar seating, zones and walkways."],
+    "outdoor-kitchen-distance-from-house-and-clearances": ["Outdoor Kitchen Clearances & Distance From House", "How far should an outdoor kitchen be from the house? Clearances to siding, decks, roofs and pergolas from NFPA and grill manuals, plus walkway space."],
+    "outdoor-kitchen-electrical-requirements": ["Outdoor Kitchen Electrical & GFCI Requirements", "Outdoor kitchen electrical requirements: what needs power, GFCI protection, outdoor outlets and covers, underground cable, rough-in and permits."],
+    "outdoor-kitchen-plumbing-and-sink-guide": ["Outdoor Kitchen Plumbing, Sinks & Drainage Guide", "Outdoor kitchen plumbing and sink guide: full supply and sanitary drain, cold water only, or a no-plumbing ice bin, plus shutoffs, winter and sink space."],
+    "outdoor-kitchen-gas-line-and-fuel-guide": ["Outdoor Kitchen Gas Line: Natural Gas vs Propane", "Outdoor kitchen gas line guide: natural gas vs propane, sizing for a grill plus side burner or heater, island ventilation, shutoff valve and permits."],
   };
   for (const g of renderableGuides()) {
     const updated = { "planning-your-outdoor-kitchen-layout": "2026-12-17", "wood-fired-outdoor-kitchen": "2026-12-17" };
-    assert.equal(g.updated, updated[g.slug] ?? "2026-12-14", g.slug);
+    const batch = PUBLISHED.slice(5);
+    assert.equal(g.updated, batch.includes(g.slug) ? "2026-12-22" : (updated[g.slug] ?? "2026-12-14"), g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);
     assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);

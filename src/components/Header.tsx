@@ -34,7 +34,7 @@ export function Header({ pillars }: { pillars: (typeof PILLARS)[number][]; findB
         {pillars.map((p) => (
           <Link key={p.href} href={p.href} className={isOn(p.href) ? "on" : undefined}>
             <Icon name={p.icon} />
-            {p.href === "/" ? "Design" : p.label}
+            {p.href === "/" ? "Design" : p.href === "/designs" ? "Kitchens" : p.label}
           </Link>
         ))}
       </nav>

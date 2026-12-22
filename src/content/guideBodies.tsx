@@ -5,6 +5,10 @@ import { COUNTERTOP_TOC, CountertopGuideBody } from "./outdoor-kitchen-counterto
 import { DECK_TOC, DeckGuideBody } from "./outdoor-kitchen-on-a-deck";
 import { DIMENSIONS_TOC, DimensionsGuideBody } from "./outdoor-kitchen-counter-height-and-depth";
 import { WOOD_FIRED_TOC, WoodFiredGuideBody } from "./wood-fired-outdoor-kitchen";
+import {
+  CLEARANCE_TOC, ClearanceGuideBody, ELECTRICAL_TOC, ElectricalGuideBody, FIT_8_TOC, Fit8GuideBody, FIT_10_TOC, Fit10GuideBody,
+  FIT_12_TOC, Fit12GuideBody, GAS_TOC, GasGuideBody, PLUMBING_TOC, PlumbingGuideBody,
+} from "./batch-guides-1222";
 import type { PhotoKey } from "@/lib/photos";
 
 export type TocItem = { id: string; label: string };
@@ -106,5 +110,12 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
     toc: WOOD_FIRED_TOC,
     Body: WoodFiredGuideBody,
   },
+  "what-fits-in-an-8-ft-outdoor-kitchen": { eyebrow: "Guide · Planning", h1: <>What fits in an <i>8 ft</i> outdoor kitchen?</>, lede: "An 8 ft run is 96 in of counter. Here is what it holds, what crowds it, and what to check before you build.", crumbLabel: "8 ft kitchen", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill in an outdoor kitchen island", toc: FIT_8_TOC, Body: Fit8GuideBody },
+  "what-fits-in-a-10-ft-outdoor-kitchen": { eyebrow: "Guide · Planning", h1: <>What fits in a <i>10 ft</i> outdoor kitchen?</>, lede: "A 10 ft run is 120 in of counter: room for a grill, cold storage, landing space and often bar seating. Here is how to add it up.", crumbLabel: "10 ft kitchen", readTime: "5 minutes", level: "Beginner", photo: "ok_bar", photoAlt: "Outdoor kitchen with a bar counter and wooden stools", toc: FIT_10_TOC, Body: Fit10GuideBody },
+  "what-fits-in-a-12-ft-outdoor-kitchen": { eyebrow: "Guide · Planning", h1: <>What fits in a <i>12 ft</i> outdoor kitchen?</>, lede: "A 12 ft run is 144 in of counter, straight or L-shaped. Here is what fits, how to split hot and cold zones, and the walkways to leave.", crumbLabel: "12 ft kitchen", readTime: "5 minutes", level: "Beginner", photo: "ok_island", photoAlt: "Outdoor kitchen with a long island, bar stools and built-in grill", toc: FIT_12_TOC, Body: Fit12GuideBody },
+  "outdoor-kitchen-distance-from-house-and-clearances": { eyebrow: "Guide · Planning", h1: <>Outdoor kitchen clearances and distance from your <i>house.</i></>, lede: "There is no single distance. NFPA, grill manuals and local code each have a say. Here is what they say, with sources.", crumbLabel: "Clearances", readTime: "6 minutes", level: "Beginner", photo: "ok_covered", photoAlt: "A covered patio with a grill and a table", toc: CLEARANCE_TOC, Body: ClearanceGuideBody },
+  "outdoor-kitchen-electrical-requirements": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen electrical and <i>GFCI</i> requirements.</>, lede: "Fridges, kegerators, TVs and lights all need power. Plan GFCI protection, outdoor outlets and the cable run before the island is finished.", crumbLabel: "Electrical", readTime: "5 minutes", level: "Beginner", photo: "ok_plants", photoAlt: "A grill outside with plants in the back", toc: ELECTRICAL_TOC, Body: ElectricalGuideBody },
+  "outdoor-kitchen-plumbing-and-sink-guide": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen plumbing, sinks and <i>drainage.</i></>, lede: "A sink needs water and somewhere for it to go. Here are three ways to handle it, from a full drain to no plumbing at all.", crumbLabel: "Plumbing and sinks", readTime: "5 minutes", level: "Beginner", photo: "ok_pool", photoAlt: "Outdoor kitchen with a stone counter beside a pool", toc: PLUMBING_TOC, Body: PlumbingGuideBody },
+  "outdoor-kitchen-gas-line-and-fuel-guide": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen gas line: natural gas vs <i>propane.</i></>, lede: "Choose the fuel, add up the appliances, plan vents and a shutoff, and know when a permit is needed.", crumbLabel: "Gas line", readTime: "5 minutes", level: "Beginner", photo: "grill_garden", photoAlt: "Fire burning under a grill grate in a green yard", toc: GAS_TOC, Body: GasGuideBody },
 };
 

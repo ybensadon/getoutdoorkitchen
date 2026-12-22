@@ -27,14 +27,24 @@ import { LOGO_PATH, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
 
-export const metadata: Metadata = pageMetadata({
+const HOME_META = {
   path: "/",
   title: "Design Your Own Outdoor Kitchen: Layout, Style & Cost | GetOutdoorKitchen",
   image: SHARE_IMAGES.home,
   description:
     "Design your own outdoor kitchen: plan the layout, choose finishes and appliances in a live 2.5D preview, and see a live cost range from dated, sourced prices.",
   absoluteTitle: true,
-});
+};
+
+/**
+ * The homepage itself is indexable. Shared or curated designs opened in the designer (/?layout=...&arr=...,
+ * /?from=<slug>#designer) are for people, not the index: noindex, follow, canonical / (Browse kitchens spec 10.3).
+ */
+export async function generateMetadata({ searchParams }: PageProps<"/">): Promise<Metadata> {
+  const q = await searchParams;
+  const shared = Object.keys(q ?? {}).length > 0;
+  return pageMetadata({ ...HOME_META, index: !shared });
+}
 
 const PILLAR_CARDS: { href: string; k: PhotoKey; alt: string; icon: IconName; num: string; title: string; body: string; cta: string }[] = [
   { href: "/cost-calculator", k: "ok_island", alt: "Outdoor kitchen island with bar stools", icon: "calc", num: "01", title: "Cost calculator", body: "Layout, materials and appliances to a low–high range.", cta: "Estimate" },

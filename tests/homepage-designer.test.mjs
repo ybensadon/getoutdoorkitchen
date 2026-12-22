@@ -58,7 +58,7 @@ test("contractors demoted: no header 'Find a builder' button, nav starts with De
   const site = read("src/lib/site.ts");
   const pillars = site.slice(site.indexOf("export const PILLARS"), site.indexOf("] as const;", site.indexOf("export const PILLARS")));
   const hrefs = [...pillars.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ["/", "/cost-calculator", "/recipes", "/guides", "/contractors"]);
+  assert.deepEqual(hrefs, ["/", "/designs", "/cost-calculator", "/recipes", "/guides", "/contractors"]);
   assert.match(pillars, /label: "Design your kitchen"/);
   const footer = read("src/components/Footer.tsx");
   const cols = footer.slice(footer.indexOf("const cols: Col[] = ["), footer.indexOf("].filter", footer.indexOf("const cols: Col[] = [")));

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { publishedDesigns } from "@/content/designs";
 import { renderableGuides } from "@/content/guides";
 import { RECIPE_METHODS, SITE_URL } from "@/lib/site";
 import recipes from "@/content/recipes.json";
@@ -19,6 +20,7 @@ import { canonicalRedirect } from "@/lib/canonical-host";
  * decides robots, sitemap and internal links.
  */
 async function isKnown(prefix: string, slug: string): Promise<boolean> {
+  if (prefix === "/designs/") return publishedDesigns().some((d) => d.slug === slug);
   if (prefix === "/guides/") return renderableGuides().some((g) => g.slug === slug);
   if (prefix === "/recipes/method/") return RECIPE_METHODS.some((m) => m.slug === slug);
   if (prefix === "/recipes/") return recipes.recipes.some((r) => r.slug === slug);
@@ -30,7 +32,7 @@ async function isKnown(prefix: string, slug: string): Promise<boolean> {
 }
 
 // Longest first: "/recipes/method/x" must not be read as recipe "method".
-const PREFIXES = ["/guides/", "/contractors/", "/recipes/method/", "/recipes/"];
+const PREFIXES = ["/designs/", "/guides/", "/contractors/", "/recipes/method/", "/recipes/"];
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

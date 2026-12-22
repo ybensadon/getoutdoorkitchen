@@ -14,6 +14,7 @@ import { SITE_URL } from "@/lib/site";
 import { CALCULATOR_INDEXABLE } from "@/lib/link-gate";
 import { indexableCityStatuses } from "@/lib/contractors";
 import { renderableGuides } from "@/content/guides";
+import { publishedDesigns } from "@/content/designs";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { PAGE_UPDATED } from "@/content/page-dates";
 import "./calculator.css";
@@ -175,6 +176,13 @@ export default async function CalculatorPage() {
               </ul>
             </>
           )}
+          <h3>Kitchen designs</h3>
+          <ul>
+            <li><Link href="/designs">Browse all kitchen designs</Link>. Curated layouts with a live preview and a sourced planning range.</li>
+            {publishedDesigns().map((d) => (
+              <li key={d.slug}><Link href={"/designs/" + d.slug}>{d.title}</Link>. {d.subtitle}.</li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

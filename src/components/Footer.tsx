@@ -35,7 +35,7 @@ export async function Footer() {
   const live = cities.slice(0, 4);
   const gate = computeLinkGate({ indexableCities: cities.length, recipesHubIndexable: isRecipesHubIndexable() });
 
-  const cost: [string, string][] = [];
+  const cost: [string, string][] = [["Browse kitchens", "/designs"]];
   if (gate.calculator) cost.push(["Cost calculator", "/cost-calculator"], ["Appliances & extras", "/cost-calculator#appliances"]);
 
 
@@ -50,7 +50,7 @@ export async function Footer() {
 
   // Contractors column last (redesign, Dec 19, 2026).
   const cols: Col[] = [
-    { title: "Cost", links: cost },
+    { title: "Design & cost", links: cost },
     { title: "Recipes", links: recipes },
     { title: "Guides", links: guides },
     { title: "About", links: about },

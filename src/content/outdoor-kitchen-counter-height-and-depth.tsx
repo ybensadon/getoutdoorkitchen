@@ -62,7 +62,7 @@ export function DimensionsGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <p className="big">There is no single standard outdoor kitchen counter height or depth, but the published specs cluster closely. In the maker specs we link below, outdoor base cabinets stand 33⅝ to 36 in high before the countertop (Danver), or 37 in with the top on (Blue Sky), and are 24.88 to 27.88 in deep (Danver) or 26 in deep (Blue Sky). Bar seating sits higher: NKBA pairs a 42 in counter with 12 in of knee space. Grill openings vary by model, so size the cabinet to your grill&apos;s manual, not to a generic number.</p>
       <p>Here is the quick reference. Everything in the table comes from a published document, so you can check it yourself.</p>
       <div className="cmp-wrap">
-        <table className="cmp">
+        <table className="cmp qa">
           <thead><tr><th>Question</th><th>Short answer</th><th>Where it is explained</th></tr></thead>
           <tbody>
             <tr><td>How tall should an outdoor kitchen counter be?</td><td>33⅝ to 36 in before the top (Danver), or 37 in with the top on (Blue Sky); the leg setting and top thickness change the finished height</td><td><a className="link" href="#a">Section 01</a></td></tr>

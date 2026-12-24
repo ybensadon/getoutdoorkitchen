@@ -130,44 +130,45 @@ export const U_SHAPE_TOC = [
  */
 function UPlan() {
   const s = 26;
-  const x = 70, y = 44;
+  const x = 118, y = 44;
   const back = 9.24, side = 8.88, d = 2.5;
   return (
-    <svg viewBox="0 0 640 350" role="img" aria-label="Top view of a U-shaped outdoor kitchen of 22 linear ft: back run about 9.2 ft with grill and side burner, left leg about 8.9 ft with sink and trash pull-out, right leg about 8.9 ft with fridge and storage, a gap of about 51 in between the legs, and bar seats on the outside of both legs">
-      <text x={x} y={24} fontSize={14} fontWeight={650}>U-shaped · 22 linear ft · open end at the top</text>
+    <svg viewBox="0 0 480 356" role="img" aria-label="Top view of a U-shaped outdoor kitchen of 22 linear ft: back run about 9.2 ft with grill and side burner, left leg about 8.9 ft with sink and trash pull-out, right leg about 8.9 ft with fridge and storage, a gap of about 51 in between the legs, and bar seats on the outside of both legs">
+      <text x={x} y={24} fontSize={16} fontWeight={650}>U-shaped · 22 linear ft · open end at the top</text>
       {/* left leg */}
       <rect x={x} y={y} width={d * s} height={side * s} fill="#F6F1E8" stroke="#8A7B66" strokeWidth={1.5} />
-      <text x={x + (d * s) / 2} y={y + 2.6 * s} fontSize={11} textAnchor="middle">Sink</text>
-      <text x={x + (d * s) / 2} y={y + 4.6 * s} fontSize={11} textAnchor="middle">Trash</text>
+      <text x={x + (d * s) / 2} y={y + 2.6 * s} fontSize={13} textAnchor="middle">Sink</text>
+      <text x={x + (d * s) / 2} y={y + 4.6 * s} fontSize={13} textAnchor="middle">Trash</text>
       {/* right leg */}
       <rect x={x + (back - d) * s} y={y} width={d * s} height={side * s} fill="#F6F1E8" stroke="#8A7B66" strokeWidth={1.5} />
-      <text x={x + (back - d / 2) * s} y={y + 2.6 * s} fontSize={11} textAnchor="middle">Fridge</text>
-      <text x={x + (back - d / 2) * s} y={y + 4.6 * s} fontSize={11} textAnchor="middle">Storage</text>
+      <text x={x + (back - d / 2) * s} y={y + 2.6 * s} fontSize={13} textAnchor="middle">Fridge</text>
+      <text x={x + (back - d / 2) * s} y={y + 4.6 * s} fontSize={13} textAnchor="middle">Storage</text>
       {/* back run */}
       <rect x={x} y={y + (side - d) * s} width={back * s} height={d * s} fill="#E8D9C4" stroke="#8A7B66" strokeWidth={1.5} />
-      <text x={x + (back / 2) * s} y={y + (side - d / 2) * s - 2} fontSize={11} textAnchor="middle">36 in gas grill + side burner</text>
+      <text x={x + (back / 2) * s} y={y + (side - d / 2) * s - 2} fontSize={13} textAnchor="middle">36 in gas grill + side burner</text>
       {/* aisle */}
       <rect x={x + d * s + 3} y={y + 4} width={(back - 2 * d) * s - 6} height={(side - d) * s - 8} fill="none" stroke="#8A7B66" strokeDasharray="5 4" />
-      <text x={x + (back / 2) * s} y={y + 2.4 * s} fontSize={11} textAnchor="middle">Gap ≈ 51 in</text>
-      <text x={x + (back / 2) * s} y={y + 2.4 * s + 15} fontSize={10} textAnchor="middle">NKBA work aisle:</text>
-      <text x={x + (back / 2) * s} y={y + 2.4 * s + 28} fontSize={10} textAnchor="middle">42 in one cook,</text>
-      <text x={x + (back / 2) * s} y={y + 2.4 * s + 41} fontSize={10} textAnchor="middle">48 in two</text>
+      <text x={x + (back / 2) * s} y={y + 2.4 * s} fontSize={13} textAnchor="middle">Gap ≈ 51 in</text>
+      <text x={x + (back / 2) * s} y={y + 2.4 * s + 16} fontSize={12} textAnchor="middle">NKBA work aisle:</text>
+      <text x={x + (back / 2) * s} y={y + 2.4 * s + 30} fontSize={12} textAnchor="middle">42 in one cook,</text>
+      <text x={x + (back / 2) * s} y={y + 2.4 * s + 44} fontSize={12} textAnchor="middle">48 in two</text>
       {/* leg labels */}
-      <text x={x - 12} y={y + (side / 2) * s} fontSize={11} textAnchor="middle" transform={"rotate(-90 " + (x - 12) + " " + (y + (side / 2) * s) + ")"}>Left leg ≈ 8.9 ft</text>
-      <text x={x + back * s + 14} y={y + (side / 2) * s} fontSize={11} textAnchor="middle" transform={"rotate(90 " + (x + back * s + 14) + " " + (y + (side / 2) * s) + ")"}>Right leg ≈ 8.9 ft</text>
-      <text x={x + (back / 2) * s} y={y + side * s + 20} fontSize={11} textAnchor="middle">Back run ≈ 9.2 ft (outside width of the U)</text>
+      <text x={x - 12} y={y + (side / 2) * s} fontSize={13} textAnchor="middle" transform={"rotate(-90 " + (x - 12) + " " + (y + (side / 2) * s) + ")"}>Left leg ≈ 8.9 ft</text>
+      <text x={x + back * s + 14} y={y + (side / 2) * s} fontSize={13} textAnchor="middle" transform={"rotate(90 " + (x + back * s + 14) + " " + (y + (side / 2) * s) + ")"}>Right leg ≈ 8.9 ft</text>
+      <text x={x + (back / 2) * s} y={y + side * s + 20} fontSize={13} textAnchor="middle">Back run ≈ 9.2 ft (outside width of the U)</text>
       {/* bar seats */}
       {[1.4, 3.2].map((f) => (
-        <circle key={"l" + f} cx={x + back * s + 40} cy={y + f * s} r={10} fill="#E8D9C4" stroke="#8A7B66" />
+        <circle key={"l" + f} cx={x + back * s + 40} cy={y + f * s} r={11} fill="#E8D9C4" stroke="#8A7B66" />
       ))}
       {[1.4, 3.2].map((f) => (
-        <circle key={"r" + f} cx={x - 40} cy={y + f * s} r={10} fill="#E8D9C4" stroke="#8A7B66" />
+        <circle key={"r" + f} cx={x - 40} cy={y + f * s} r={11} fill="#E8D9C4" stroke="#8A7B66" />
       ))}
-      <text x={x + back * s + 34} y={y + 4.8 * s} fontSize={10}>Bar seats</text>
-      <text x={x + back * s + 34} y={y + 4.8 * s + 13} fontSize={10}>outside</text>
-      <text x={x - 62} y={y + 4.8 * s} fontSize={10}>Bar seats</text>
-      <text x={x - 62} y={y + 4.8 * s + 13} fontSize={10}>outside</text>
-      <text x={20} y={340} fontSize={11}>Lengths are how the homepage designer splits 22 linear ft (corners counted once). Draw yours from your cabinet widths.</text>
+      <text x={x + back * s + 34} y={y + 4.8 * s} fontSize={12}>Bar seats</text>
+      <text x={x + back * s + 34} y={y + 4.8 * s + 14} fontSize={12}>outside</text>
+      <text x={6} y={y + 2.3 * s} fontSize={12}>Bar seats</text>
+      <text x={6} y={y + 2.3 * s + 14} fontSize={12}>outside</text>
+      <text x={16} y={332} fontSize={12}>Lengths are the homepage designer&apos;s split of 22 linear ft</text>
+      <text x={16} y={348} fontSize={12}>(corners counted once). Draw yours from your cabinet widths.</text>
     </svg>
   );
 }

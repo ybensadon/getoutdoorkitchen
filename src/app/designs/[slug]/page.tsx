@@ -54,6 +54,13 @@ const ITEM_NAMES: Record<string, string> = {
   "outdoor-tv": "Outdoor TV",
   "vent-hood": "Vent hood",
   "patio-heater": "Patio heater",
+  "cocktail-station": "Cocktail station",
+  "ice-maker": "Ice maker",
+  "beverage-center": "Beverage center",
+  "wine-fridge": "Wine fridge",
+  "ceiling-fans": "Ceiling fan",
+  lighting: "Lighting",
+  "fire-pit-cooking-table": "Fire pit table",
 };
 
 function ItemRange({ id }: { id: string }) {

@@ -12,6 +12,7 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
     { href: "/guides/what-fits-in-a-14-ft-outdoor-kitchen", label: "What fits in a 14 ft outdoor kitchen" },
     { href: "/guides/what-fits-in-a-16-ft-outdoor-kitchen", label: "What fits in a 16 ft outdoor kitchen" },
     { href: "/guides/l-shaped-outdoor-kitchen-dimensions", label: "L-shaped outdoor kitchen dimensions" },
+    { href: "/guides/u-shaped-outdoor-kitchen-dimensions", label: "U-shaped outdoor kitchen dimensions" },
     { href: "/guides/outdoor-kitchen-electrical-requirements", label: "Outdoor kitchen electrical and GFCI requirements" },
   ],
   "wood-fired-outdoor-kitchen": [
@@ -65,6 +66,8 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
   ],
   "outdoor-kitchen-counter-height-and-depth": [
     { href: "/guides/l-shaped-outdoor-kitchen-dimensions", label: "L-shaped outdoor kitchen dimensions" },
+    { href: "/guides/u-shaped-outdoor-kitchen-dimensions", label: "U-shaped outdoor kitchen dimensions" },
+    { href: "/designs/outdoor-kitchen-island-with-seating", label: "Freestanding island with bar seating" },
   ],
 };
 

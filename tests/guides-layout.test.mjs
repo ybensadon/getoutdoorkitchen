@@ -18,18 +18,26 @@ const PUBLISHED = [
   "outdoor-kitchen-electrical-requirements",
   "outdoor-kitchen-plumbing-and-sink-guide",
   "outdoor-kitchen-gas-line-and-fuel-guide",
+  "what-fits-in-a-16-ft-outdoor-kitchen",
+  "l-shaped-outdoor-kitchen-dimensions",
+  "do-you-need-a-permit-for-an-outdoor-kitchen",
+  "outdoor-kitchen-vent-hood-and-cover-guide",
+  "outdoor-fridge-for-outdoor-kitchen",
+  "winterizing-an-outdoor-kitchen-for-cold-climates",
+  "cinder-block-and-cement-board-outdoor-kitchen-framing",
 ];
 
 test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 13 cards leave one on the last row, so the last card spans the row (g-fill).
+  // /guides hub: stays 3 columns; 20 cards fill the last row, so g-fill is not needed.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
-  assert.equal(guidesHubGridClass(guides.length), "g g3 g-fill");
-  assert.equal(guides.length % 3, 1);
+  assert.equal(guidesHubGridClass(13), "g g3 g-fill");
+  assert.equal(guidesHubGridClass(guides.length), "g g3");
+  assert.equal(guides.length % 3, 2);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -67,11 +75,16 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-kitchen-electrical-requirements": ["Outdoor Kitchen Electrical & GFCI Requirements", "Outdoor kitchen electrical requirements: what needs power, GFCI protection, outdoor outlets and covers, underground cable, rough-in and permits."],
     "outdoor-kitchen-plumbing-and-sink-guide": ["Outdoor Kitchen Plumbing, Sinks & Drainage Guide", "Outdoor kitchen plumbing and sink guide: full supply and sanitary drain, cold water only, or a no-plumbing ice bin, plus shutoffs, winter and sink space."],
     "outdoor-kitchen-gas-line-and-fuel-guide": ["Outdoor Kitchen Gas Line: Natural Gas vs Propane", "Outdoor kitchen gas line guide: natural gas vs propane, sizing for a grill plus side burner or heater, island ventilation, shutoff valve and permits."],
+    "what-fits-in-a-16-ft-outdoor-kitchen": ["What Fits in a 16-Ft Outdoor Kitchen?", "What fits in a 16 ft outdoor kitchen: grill, pizza oven or griddle, sink, fridge and trash on 192 in, straight or L-shaped, and utilities."],
+    "l-shaped-outdoor-kitchen-dimensions": ["L-Shaped Outdoor Kitchen Dimensions & Clearances", "L-shaped outdoor kitchen dimensions: 8x8, 10x8 and 12x8 ft vs straight runs, corner math, bar clearance, and when to upgrade to U or galley."],
+    "do-you-need-a-permit-for-an-outdoor-kitchen": ["Do You Need a Permit for an Outdoor Kitchen?", "Do you need a permit for an outdoor kitchen? Gas, electrical, plumbing, roofs and setbacks, what often skips a permit, HOA approval and 811."],
+    "outdoor-kitchen-vent-hood-and-cover-guide": ["Outdoor Kitchen Vent Hoods & Covered Patios", "Outdoor kitchen vent hoods: when a cover needs a hood, sizing from grill and hood manuals, ducting vs open sides, and insulated jackets."],
+    "outdoor-fridge-for-outdoor-kitchen": ["Outdoor Kitchen Refrigerators: Ratings & Sizing", "Outdoor fridge for an outdoor kitchen: why indoor mini-fridges fail, 24 in cut-outs, front venting, GFCI circuits, and when a drop-in cooler is enough."],
+    "winterizing-an-outdoor-kitchen-for-cold-climates": ["Winterizing an Outdoor Kitchen for Cold Climates", "Winterize an outdoor kitchen: drain sinks and ice makers, shut gas, choose covers, and pick freeze-thaw counters and 304 vs 316 stainless."],
+    "cinder-block-and-cement-board-outdoor-kitchen-framing": ["Cinder Block vs Cement Board Outdoor Framing", "Cinder block vs steel stud and cement board outdoor kitchen framing, plus modular kits: deck weight, vents, fire resistance, stucco and stone."],
   };
   for (const g of renderableGuides()) {
-    const updated = { "planning-your-outdoor-kitchen-layout": "2026-12-17", "wood-fired-outdoor-kitchen": "2026-12-17" };
-    const batch = PUBLISHED.slice(5);
-    assert.equal(g.updated, batch.includes(g.slug) ? "2026-12-22" : (updated[g.slug] ?? "2026-12-14"), g.slug);
+    assert.equal(g.updated, "2026-12-24", g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);
     assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);

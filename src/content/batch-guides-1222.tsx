@@ -157,6 +157,7 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
       <ul className="srcs">
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: 8 ft straight run, grill and drop-in cooler.</li>
+        <li><DesignLink slug="small-deck-grill-and-prep-station" />: 8 ft modular grill station for a deck.</li>
         <li><DesignLink slug="small-10-ft-grill-bar" />: 10 ft straight run with bar seating, if you have a little more room.</li>
       </ul>
       <p>Open either one in the designer with “Start from this layout”, or see <Link className="link" href="/designs">all kitchen designs</Link>.</p>
@@ -209,7 +210,7 @@ export function Fit10GuideBody({ showCalculator }: GuideBodyProps) {
         <li><i />An outdoor fridge, or a drop-in ice bin if you want no wiring or plumbing</li>
         <li><i />Optionally a bar sink, with a prep section; NKBA asks for a continuous prep section at least 36 in wide next to a sink</li>
       </ul>
-      <p>Compare with <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">8 ft</GuideLink> and <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink>.</p>
+      <p>Compare with <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">8 ft</GuideLink> and <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink>. For fridge cut-outs, see the <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink>.</p>
 
       <h2 id="bar"><span className="n">03</span>Bar seating on a 10 ft run</h2>
       <p>NKBA gives 24 in of width for each seat, so a 10 ft (120 in) counter is wide enough for several stools. Leave knee space under the overhang: NKBA asks for 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in. Behind the seats, it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway.</p>
@@ -220,6 +221,8 @@ export function Fit10GuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
       <ul className="srcs">
         <li><DesignLink slug="small-10-ft-grill-bar" />: 10 ft straight run with a 30 in grill, ice bin, fridge and three bar seats.</li>
+        <li><DesignLink slug="built-in-griddle-and-breakfast-bar" />: 10 ft run built around a flat-top griddle and breakfast bar.</li>
+        <li><DesignLink slug="backyard-grill-and-fire-pit-lounge" />: 10 ft grill island with a nearby fire-pit seating zone.</li>
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: a simpler 8 ft island.</li>
       </ul>
       <p>See <Link className="link" href="/designs">all kitchen designs</Link>.</p>
@@ -280,7 +283,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="zones"><span className="n">03</span>Hot and cold zones</h2>
       <p>Group the hot appliances together and keep fridges, kegerators and ice away from them where you can, with prep or storage between. Give each hot appliance landing counter: NKBA asks for at least 15 in on one side of a cooking surface and 12 in on the other, and a prep section at least 36 in wide next to a sink.</p>
       <p>A pizza oven adds its own clearances and a landing spot by the mouth; see the <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
-      <p>Stepping down a size? See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. Going bigger? See <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what fits in a 14 ft outdoor kitchen</GuideLink>.</p>
+      <p>Stepping down a size? See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. Going bigger? See <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what fits in a 14 ft outdoor kitchen</GuideLink> and <GuideLink slug="what-fits-in-a-16-ft-outdoor-kitchen">16 ft</GuideLink>.</p>
 
       <h2 id="clear"><span className="n">04</span>Walkways and seating</h2>
       <p>NKBA&apos;s checklist asks for a walkway of at least 36 in, a work aisle of 42 in for one cook and 48 in for two, and 32 to 44 in behind seats depending on whether anyone passes. Each seat needs 24 in of width. Distance from the house and overhead clearances are covered in the <GuideLink slug="outdoor-kitchen-distance-from-house-and-clearances">clearances guide</GuideLink>.</p>
@@ -289,6 +292,9 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
       <ul className="srcs">
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: L-shaped, grill and side burner on one leg, sink, fridge and bar seating on the other.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: 12 ft straight run with a wood-fired pizza oven and grill.</li>
+        <li><DesignLink slug="kamado-charcoal-grill-and-prep-station" />: 12 ft run with a kamado and a gas grill.</li>
+        <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: 12 ft covered lanai with a vent hood.</li>
+        <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: galley with a 12 ft cook wall and a serving island.</li>
         <li><DesignLink slug="game-day-tv-kegerator-bar" />: L-shaped bar with a kegerator and outdoor TV.</li>
       </ul>
       <p>See <Link className="link" href="/designs">all kitchen designs</Link>.</p>
@@ -348,7 +354,8 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
 
       <h2 id="cover"><span className="n">04</span>Roofs, pergolas and vent hoods</h2>
       <p>NFPA says to keep a grill out from under eaves. Traeger says to use its built-in grills only in a well-ventilated area and never in an enclosed space. Whether a pergola or patio roof counts, and how high it must be, comes from your grill&apos;s manual and your building department.</p>
-      <p>A vent hood helps move smoke out from under a cover. Choose and size it to the grill maker&apos;s guidance. A wood-fired oven under a cover needs its chimney planned with the manual; see the <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
+      <p>A vent hood helps move smoke out from under a cover. Choose and size it to the grill maker&apos;s guidance. See the <GuideLink slug="outdoor-kitchen-vent-hood-and-cover-guide">vent hood and cover guide</GuideLink>. A wood-fired oven under a cover needs its chimney planned with the manual; see the <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
+      <p>Permits for a cover, gas or power are covered in <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">do you need a permit for an outdoor kitchen</GuideLink>.</p>
 
       <h2 id="seats"><span className="n">05</span>Bar overhang and walk-behind space</h2>
       <p>NKBA&apos;s checklist gives knee space of 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in, and 24 in of width per seat. Behind seats it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway. Walkways elsewhere should be at least 36 in, and work aisles 42 in for one cook or 48 in for two. See the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink>.</p>
@@ -359,8 +366,10 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
       <h2 id="designs"><span className="n">07</span>Designs where clearances matter most</h2>
       <ul className="srcs">
         <li><DesignLink slug="covered-pergola-grill-and-fireplace" />: a grill under a pergola, with a fireplace and patio heater.</li>
+        <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: a grill under a solid cover on a screened porch or lanai.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: a wood-fired oven and grill in one run.</li>
         <li><DesignLink slug="pitmaster-smoker-and-griddle-station" />: kamado, griddle and grill on a long cooking wall.</li>
+        <li><DesignLink slug="small-deck-grill-and-prep-station" />: a compact grill station on a deck.</li>
       </ul>
 
       <h2 id="check"><span className="n">08</span>Clearance checklist</h2>
@@ -421,8 +430,10 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
       <ul className="srcs">
         <li><DesignLink slug="game-day-tv-kegerator-bar" />: kegerator and outdoor TV.</li>
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: fridge and sink.</li>
+        <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: fridge, cocktail station and lighting on a pool deck.</li>
+        <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: hood, fan, lights and fridge under a cover.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink> and <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">08</span>What the electrical parts and appliances cost</h2>
       <CostTable rows={[
@@ -483,9 +494,11 @@ export function PlumbingGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="designs"><span className="n">06</span>Designs with and without a sink</h2>
       <ul className="srcs">
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: sink on the bar leg.</li>
+        <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: sink and cocktail station on a pool-deck bar.</li>
+        <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: sink on the cook wall, ice maker on the serving island.</li>
         <li><DesignLink slug="small-10-ft-grill-bar" />: drop-in ice bin instead of a sink.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink> and <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">07</span>What sinks and coolers cost</h2>
       <p>Sourced ranges from the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. Plumbing installation is by quote.</p>
@@ -543,10 +556,12 @@ export function GasGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="designs"><span className="n">06</span>Designs with gas appliances</h2>
       <ul className="srcs">
         <li><DesignLink slug="covered-pergola-grill-and-fireplace" />: grill, patio heater and fireplace.</li>
+        <li><DesignLink slug="built-in-griddle-and-breakfast-bar" />: flat-top griddle and side burner.</li>
+        <li><DesignLink slug="backyard-grill-and-fire-pit-lounge" />: grill and patio heater beside a fire-pit zone.</li>
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: one grill, propane or natural gas.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: gas grill beside a wood-fired oven.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink> and <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">07</span>What fuel parts cost</h2>
       <p>Sourced ranges from the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. Gas line installation is by quote.</p>

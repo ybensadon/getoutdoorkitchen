@@ -10,6 +10,7 @@
  * Links: external sources use className="link" (same class the About page uses for in-text links).
  */
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { FindBuilder, GuideLink, MaybeCalc } from "@/components/FindBuilder";
 import { TRAEGER_BUILD_IN, type GuideBodyProps } from "./guide-links";
@@ -119,7 +120,7 @@ export function DeckGuideBody({ cities, showCalculator }: GuideBodyProps) {
 
       <h2 id="g"><span className="n">10</span>Outdoor kitchen ideas for a small deck</h2>
       <p>On a small deck, clearances decide what fits. Start with the footprint of the cabinets (see <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions</GuideLink>), add the aisle you want behind the cook, and compare the total with the deck&apos;s depth before you pick a layout. Keep the grill at least Trex&apos;s 18 to 30 in from the railing, or whatever your grill maker says if it is more.</p>
-      <p>The five layouts in our <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> still apply. A straight run suits small spaces but crowds the prep and hot zones, and a galley needs an aisle wide enough for two people.</p>
+      <p>The five layouts in our <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> still apply. A straight run suits small spaces but crowds the prep and hot zones, and a galley needs an aisle wide enough for two people. For a compact deck station, see <Link className="link" href="/designs/small-deck-grill-and-prep-station">the lightweight deck grill design</Link>. For block vs modular frames, see <GuideLink slug="cinder-block-and-cement-board-outdoor-kitchen-framing">cinder block and cement board framing</GuideLink>.</p>
 
       <h2 id="raised"><span className="n">11</span>Outdoor kitchen on a raised or second-story deck</h2>
       <p>A taller deck changes the questions, not just the numbers. The American Wood Council&apos;s deck guide covers single-level residential wood decks only. The model code&apos;s permit exemption stops at 30 in above grade. And under R507.9.1.1 deck ledgers shall not support concentrated loads from beams or girders, so the load path from the island down to the footings has to be traced rather than assumed. Treat a tall, multi-level or heavily loaded deck as a job for a licensed professional.</p>

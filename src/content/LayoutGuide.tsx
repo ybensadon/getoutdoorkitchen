@@ -168,7 +168,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
           </tbody>
         </table>
       </div>
-      <p>To see what a given length holds, read <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what a 14 ft straight or L-shaped run fits</GuideLink>. For a U-shape with room for guests, see <Link className="link" href="/designs/u-shaped-outdoor-kitchen-with-bar">a U-shaped bar design</Link>.</p>
+      <p>To see what a given length holds, read <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">what a 14 ft straight or L-shaped run fits</GuideLink> and <GuideLink slug="what-fits-in-a-16-ft-outdoor-kitchen">what a 16 ft run fits</GuideLink>. For L-shaped legs and corners, see <GuideLink slug="l-shaped-outdoor-kitchen-dimensions">L-shaped outdoor kitchen dimensions</GuideLink>. For a U-shape with room for guests, see <Link className="link" href="/designs/u-shaped-outdoor-kitchen-with-bar">a U-shaped bar design</Link>. For two parallel runs, see <Link className="link" href="/designs/galley-two-wall-chef-outdoor-kitchen">a galley chef kitchen</Link>. For a grill island with a separate fire-pit zone, see <Link className="link" href="/designs/backyard-grill-and-fire-pit-lounge">a grill and fire-pit lounge</Link>.</p>
 
       <h2 id="d"><span className="n">07</span>Landing space &amp; clearances</h2>
       <p>Every appliance needs somewhere to put things down. A platter of raw steaks has to land next to the grill, and a pizza needs a spot by the oven mouth.</p>
@@ -217,7 +217,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <h3>How should I organize outdoor kitchen cabinets?</h3>
       <p>Group by zone, keep raw-meat tools apart from clean platters, keep landing space on the counter clear, and leave any cabinet vents your grill&apos;s manual requires unobstructed.</p>
       <h3>Do I need a permit for an outdoor kitchen?</h3>
-      <p>Possibly. The cabinets are the least likely trigger. Gas, electrical and plumbing work and any structure usually are. Your building department decides, and the <GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink> explains the model-code basis.</p>
+      <p>Possibly. The cabinets are the least likely trigger. Gas, electrical and plumbing work and any structure usually are. Your building department decides. See <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">do you need a permit for an outdoor kitchen</GuideLink>, and the <GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink> for the model-code basis on decks.</p>
 
       <h2 id="g"><span className="n">13</span>Your layout checklist</h2>
       <ul className="check">

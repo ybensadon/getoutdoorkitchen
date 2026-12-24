@@ -10,6 +10,7 @@
  * No new CSS: uses .prose, .steps, .cmp, .callout, .check and .srcs like the deck and dimensions guides.
  */
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { FindBuilder, GuideLink, MaybeCalc } from "@/components/FindBuilder";
 import type { GuideBodyProps } from "./guide-links";
@@ -155,6 +156,7 @@ export function WoodFiredGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <h2 id="layout"><span className="n">10</span>Fitting it into the layout</h2>
       <p>A wood oven needs a landing counter beside the mouth for peels and resting pans, like any hot appliance in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. Check the height too: Chicago Brick Oven&apos;s example base is 42 in high, taller than the outdoor cabinet heights in our <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height and depth guide</GuideLink>, so decide early whether the oven sits on its own stand or steps up from the counter run.</p>
       <p>The surface in front of the door takes heat, ash and spills. Chicago Brick Oven asks for a smooth, cleanable, noncombustible face there, so pick a top that suits it from the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>.</p>
+      <p>A kamado is another charcoal cooker with its own cradle and clearances. See <Link className="link" href="/designs/kamado-charcoal-grill-and-prep-station">a kamado and gas grill prep station</Link>.</p>
 
       <h2 id="cost"><span className="n">11</span>What wood-fired appliances cost</h2>
       <p>These are the sourced ranges the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> uses, from current retail and manufacturer listings. They are list prices before tax, delivery and installation, and they cover the appliance only. These are planning ranges, not quotes.</p>

@@ -60,7 +60,7 @@ body:has(.pg-home) .mnav{display:none}
 body:has(.pg-home) .hero{padding:10px 0 24px;background:var(--paper)}
 body:has(.pg-home) .hero-head{align-items:end;margin-bottom:10px}
 body:has(.pg-home) .hh-copy{grid-column:1/span 7}
-body:has(.pg-home) .hh-copy .display{margin-top:6px}
+body:has(.pg-home) .hh-copy .display{margin-top:0}
 body:has(.pg-home) .hh-copy .display i{color:var(--clay);font-style:italic}
 body:has(.pg-home) .hh-copy .lede{margin-top:6px;max-width:660px;font-size:17.5px}
 body:has(.pg-home) .pillars3{grid-column:8/span 5;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -273,7 +273,7 @@ body:has(.pg-home) .dock{display:none}
   body:has(.pg-home) .g12{gap:14px}
   body:has(.pg-home) .hero-head{margin-bottom:14px}
   body:has(.pg-home) .hh-copy,body:has(.pg-home) .pillars3{grid-column:1/span 12}
-  body:has(.pg-home) .hh-copy .display{margin-top:8px}
+  body:has(.pg-home) .hh-copy .display{margin-top:0}
   body:has(.pg-home) .pillars3{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
   body:has(.pg-home) .pillars3 button{padding:9px 9px 10px;gap:2px}
   body:has(.pg-home) .pillars3 small{display:none}

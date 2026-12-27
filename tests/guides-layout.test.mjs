@@ -105,3 +105,13 @@ test("the homepage guide grid is built from published guides, not a single hardc
   assert.doesNotMatch(src, /gas-electric-and-water-outside|outdoor-kitchen-permits|choosing-an-outdoor-kitchen-builder/);
   assert.doesNotMatch(src, /All outdoor kitchen guides|Coming soon/);
 });
+
+test("guides hub drops the redundant Live strip and uses the Outdoor kitchen guides heading", () => {
+  const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
+  assert.match(hub, /<h1 className="h1" style=\{\{ marginTop: 14 \}\}>Outdoor kitchen guides<\/h1>/);
+  assert.doesNotMatch(hub, /Plan it like a/);
+  assert.doesNotMatch(hub, /<b>Live<\/b>/);
+  const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
+  assert.match(css, /\.callout\{[^}]*background:var\(--saffron-soft\)/);
+  assert.doesNotMatch(css, /\.callout\{[^}]*border-left:4px solid var\(--saffron\)/);
+});

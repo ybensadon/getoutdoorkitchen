@@ -181,7 +181,7 @@ async function HomeContent() {
           <div className="sec-head">
             <div className="l">
               <p className="eyebrow">How-to guides</p>
-              <h2 className="h2">Outdoor kitchen guides: plan it like a pro.</h2>
+              <h2 className="h2">Outdoor kitchen guides</h2>
             </div>
             <div className="r guide-links">
               <Link className="link" href="/guides">All guides <Arrow /></Link>

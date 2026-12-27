@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Photo } from "@/components/Photo";
 import { Arrow } from "@/components/Icon";
-import { GUIDE_CATEGORIES, guidesHubGridClass, renderableGuides } from "@/content/guides";
+import { guidesHubGridClass, renderableGuides } from "@/content/guides";
 import { GUIDE_BODIES } from "@/content/guideBodies";
 import "./guide.css";
 import { pageMetadata } from "@/lib/seo";
@@ -20,8 +20,6 @@ export const metadata: Metadata = pageMetadata({
 export default function GuidesIndex() {
   // Only guides that render (published and have a body) are listed as links.
   const published = renderableGuides();
-  // Categories without a published guide are left out (unpublished guides are not listed).
-  const liveCategories = GUIDE_CATEGORIES.filter((c) => published.some((x) => x.category === c.id));
   return (
     <div className="pg-guide">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]))} />
@@ -34,20 +32,11 @@ export default function GuidesIndex() {
           <div className="gh">
             <div className="t">
               <p className="eyebrow">How-to guides</p>
-              <h1 className="h1" style={{ marginTop: 14 }}>Plan it like a <i>pro.</i></h1>
+              <h1 className="h1" style={{ marginTop: 14 }}>Outdoor kitchen guides</h1>
               <p className="lede" style={{ marginTop: 16, maxWidth: 680 }}>
                 Layout, utilities, materials, permits and hiring, plainly explained. Start with the layout: it decides almost everything else.
               </p>
             </div>
-            {liveCategories.length > 0 && (
-              <div className="m">
-                <div className="byline">
-                  {liveCategories.map((c) => (
-                    <div key={c.id}><small>{c.label}</small><b>Live</b></div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </section>

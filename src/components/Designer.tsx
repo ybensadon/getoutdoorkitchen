@@ -25,10 +25,6 @@ export function Designer({ prices, preview }: { prices: PriceTable; preview: Des
         <div className="wrap">
           <div className="hero-head g12">
             <div className="hh-copy">
-              <p className="eyebrow">
-                Build an outdoor kitchen · <span className="m-hide">free · no sign-up</span>
-                <span className="d-hide">free</span>
-              </p>
               <h1 className="display">
                 Design your own
                 <br />

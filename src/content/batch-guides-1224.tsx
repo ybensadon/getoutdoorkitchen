@@ -273,7 +273,7 @@ export function LShapeGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A useful outdoor work triangle is grill, landing or prep, and sink or fridge. Put cooking on one leg and serving on the other so guests are not standing in the cook&apos;s aisle. The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers zones and smoke.</p>
 
       <h2 id="upgrade"><span className="n">05</span>When to upgrade to U-shaped or galley</h2>
-      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L.</p>
+      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L. For the three runs and the gap between the legs, see <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped outdoor kitchen dimensions</GuideLink>.</p>
 
       <h2 id="designs"><span className="n">06</span>Designs to start from</h2>
       <ul className="srcs">

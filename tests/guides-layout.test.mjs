@@ -20,6 +20,7 @@ const PUBLISHED = [
   "outdoor-kitchen-gas-line-and-fuel-guide",
   "what-fits-in-a-16-ft-outdoor-kitchen",
   "l-shaped-outdoor-kitchen-dimensions",
+  "u-shaped-outdoor-kitchen-dimensions",
   "do-you-need-a-permit-for-an-outdoor-kitchen",
   "outdoor-kitchen-vent-hood-and-cover-guide",
   "outdoor-fridge-for-outdoor-kitchen",
@@ -31,13 +32,13 @@ test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 20 cards fill the last row, so g-fill is not needed.
+  // /guides hub: stays 3 columns; 21 cards fill 7 rows of 3, so g-fill is not needed.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
   assert.equal(guidesHubGridClass(13), "g g3 g-fill");
   assert.equal(guidesHubGridClass(guides.length), "g g3");
-  assert.equal(guides.length % 3, 2);
+  assert.equal(guides.length % 3, 0);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -77,6 +78,7 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-kitchen-gas-line-and-fuel-guide": ["Outdoor Kitchen Gas Line: Natural Gas vs Propane", "Outdoor kitchen gas line guide: natural gas vs propane, sizing for a grill plus side burner or heater, island ventilation, shutoff valve and permits."],
     "what-fits-in-a-16-ft-outdoor-kitchen": ["What Fits in a 16-Ft Outdoor Kitchen?", "What fits in a 16 ft outdoor kitchen: grill, pizza oven or griddle, sink, fridge and trash on 192 in, straight or L-shaped, and utilities."],
     "l-shaped-outdoor-kitchen-dimensions": ["L-Shaped Outdoor Kitchen Dimensions & Clearances", "L-shaped outdoor kitchen dimensions: 8x8, 10x8 and 12x8 ft vs straight runs, corner math, bar clearance, and when to upgrade to U or galley."],
+    "u-shaped-outdoor-kitchen-dimensions": ["U-Shaped Outdoor Kitchen Dimensions & Clearances", "U-shaped outdoor kitchen dimensions: linear feet split across the back run and two legs, the 42 to 48 in aisle between the legs, bar seating and corners."],
     "do-you-need-a-permit-for-an-outdoor-kitchen": ["Do You Need a Permit for an Outdoor Kitchen?", "Do you need a permit for an outdoor kitchen? Gas, electrical, plumbing, roofs and setbacks, what often skips a permit, HOA approval and 811."],
     "outdoor-kitchen-vent-hood-and-cover-guide": ["Outdoor Kitchen Vent Hoods & Covered Patios", "Outdoor kitchen vent hoods: when a cover needs a hood, sizing from grill and hood manuals, ducting vs open sides, and insulated jackets."],
     "outdoor-fridge-for-outdoor-kitchen": ["Outdoor Kitchen Refrigerators: Ratings & Sizing", "Outdoor fridge for an outdoor kitchen: why indoor mini-fridges fail, 24 in cut-outs, front venting, GFCI circuits, and when a drop-in cooler is enough."],

@@ -296,6 +296,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: 12 ft covered lanai with a vent hood.</li>
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: galley with a 12 ft cook wall and a serving island.</li>
         <li><DesignLink slug="game-day-tv-kegerator-bar" />: L-shaped bar with a kegerator and outdoor TV.</li>
+        <li><DesignLink slug="outdoor-kitchen-island-with-seating" />: a freestanding 12 ft island with four bar seats.</li>
       </ul>
       <p>See <Link className="link" href="/designs">all kitchen designs</Link>.</p>
 

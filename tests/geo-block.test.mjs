@@ -140,10 +140,12 @@ test("unparseable IP and a missing country fail open; spoofable User-Agent is ne
   assert.doesNotMatch(read("src/proxy.ts"), /user-agent|googlebot|bingbot/i);
 });
 
-test("proxy enforces the block and still excludes the health check", () => {
+test("proxy enforces the block before the canonical redirect and still excludes the health check", () => {
   const src = read("src/proxy.ts");
   assert.match(src, /geoBlockResponse\(request\)/);
+  assert.ok(src.indexOf("geoBlockResponse(request)") < src.indexOf("canonicalRedirect("), "geo block must run before the onrender/www redirect");
   assert.match(src, /api\/health/);
+  assert.match(src, /getoutdoorkitchen\.onrender\.com|Render hostname/);
   assert.match(read("src/lib/geo-block.server.ts"), /lookupCountry/);
   assert.match(read("src/lib/geo-block.server.ts"), /dbip-country-lite\.mmdb/);
   assert.match(read("render.yaml"), /healthCheckPath: \/api\/health/);

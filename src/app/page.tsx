@@ -184,6 +184,7 @@ async function HomeContent() {
               <h2 className="h2">Outdoor kitchen guides</h2>
             </div>
             <div className="r guide-links">
+              <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">Layout planning <Arrow /></Link>
               <Link className="link" href="/guides">All guides <Arrow /></Link>
               <Link className="link" href="/contractors/how-we-choose">How we choose builders <Arrow /></Link>
             </div>

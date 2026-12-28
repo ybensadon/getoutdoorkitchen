@@ -8,6 +8,7 @@ import { DesignCard } from "@/components/DesignCard";
 const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
   "planning-your-outdoor-kitchen-layout": [
     { href: "/guides/what-fits-in-an-8-ft-outdoor-kitchen", label: "What fits in an 8 ft outdoor kitchen" },
+    { href: "/guides/what-fits-in-a-10-ft-outdoor-kitchen", label: "What fits in a 10 ft outdoor kitchen" },
     { href: "/guides/what-fits-in-a-12-ft-outdoor-kitchen", label: "What fits in a 12 ft outdoor kitchen" },
     { href: "/guides/what-fits-in-a-14-ft-outdoor-kitchen", label: "What fits in a 14 ft outdoor kitchen" },
     { href: "/guides/what-fits-in-a-16-ft-outdoor-kitchen", label: "What fits in a 16 ft outdoor kitchen" },
@@ -38,6 +39,8 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
   "outdoor-kitchen-plumbing-and-sink-guide": [
     { href: "/designs/poolside-swim-up-grill-and-cocktail-bar", label: "Poolside grill and cocktail bar" },
     { href: "/guides/winterizing-an-outdoor-kitchen-for-cold-climates", label: "Winterizing an outdoor kitchen" },
+    { href: "/guides/outdoor-kitchen-electrical-requirements", label: "Outdoor kitchen electrical and GFCI requirements" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "what-fits-in-a-12-ft-outdoor-kitchen": [
     { href: "/designs/kamado-charcoal-grill-and-prep-station", label: "Kamado and gas grill prep station" },
@@ -46,23 +49,31 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
   "what-fits-in-a-10-ft-outdoor-kitchen": [
     { href: "/designs/built-in-griddle-and-breakfast-bar", label: "Built-in griddle and breakfast bar" },
     { href: "/guides/outdoor-fridge-for-outdoor-kitchen", label: "Outdoor fridge guide" },
+    { href: "/guides/what-fits-in-an-8-ft-outdoor-kitchen", label: "What fits in an 8 ft outdoor kitchen" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "what-fits-in-an-8-ft-outdoor-kitchen": [
     { href: "/designs/small-deck-grill-and-prep-station", label: "Lightweight deck grill station" },
+    { href: "/guides/what-fits-in-a-10-ft-outdoor-kitchen", label: "What fits in a 10 ft outdoor kitchen" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "outdoor-kitchen-gas-line-and-fuel-guide": [
     { href: "/designs/built-in-griddle-and-breakfast-bar", label: "Built-in griddle and breakfast bar" },
     { href: "/designs/backyard-grill-and-fire-pit-lounge", label: "Grill and fire-pit lounge" },
     { href: "/guides/do-you-need-a-permit-for-an-outdoor-kitchen", label: "Do you need a permit for an outdoor kitchen?" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "outdoor-kitchen-distance-from-house-and-clearances": [
     { href: "/designs/screened-porch-lanai-kitchen-with-vent-hood", label: "Screened porch lanai kitchen" },
     { href: "/guides/do-you-need-a-permit-for-an-outdoor-kitchen", label: "Do you need a permit for an outdoor kitchen?" },
     { href: "/guides/outdoor-kitchen-vent-hood-and-cover-guide", label: "Vent hood and cover guide" },
+    { href: "/guides/outdoor-kitchen-electrical-requirements", label: "Outdoor kitchen electrical and GFCI requirements" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "outdoor-kitchen-electrical-requirements": [
     { href: "/guides/do-you-need-a-permit-for-an-outdoor-kitchen", label: "Do you need a permit for an outdoor kitchen?" },
     { href: "/guides/outdoor-fridge-for-outdoor-kitchen", label: "Outdoor fridge guide" },
+    { href: "/guides/planning-your-outdoor-kitchen-layout", label: "Planning your outdoor kitchen layout" },
   ],
   "outdoor-kitchen-counter-height-and-depth": [
     { href: "/guides/l-shaped-outdoor-kitchen-dimensions", label: "L-shaped outdoor kitchen dimensions" },

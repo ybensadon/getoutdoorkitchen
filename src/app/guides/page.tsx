@@ -34,7 +34,7 @@ export default function GuidesIndex() {
               <p className="eyebrow">How-to guides</p>
               <h1 className="h1" style={{ marginTop: 14 }}>Outdoor kitchen guides</h1>
               <p className="lede" style={{ marginTop: 16, maxWidth: 680 }}>
-                Layout, utilities, materials, permits and hiring, plainly explained. Start with the layout: it decides almost everything else.
+                Layout, utilities, materials, permits and hiring, plainly explained. Start with the <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">layout guide</Link>: it decides almost everything else.
               </p>
             </div>
           </div>

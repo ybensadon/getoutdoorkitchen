@@ -129,7 +129,7 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in an 8 ft outdoor kitchen?</h2>
       <p className="big">An 8 ft straight run is 96 in of counter. That comfortably holds one grill and landing space beside it, and usually one small cold or storage piece such as a drop-in ice bin or a compact fridge. A full sink, a grill and a side burner together tend to crowd 8 ft, because each hot or wet appliance wants counter next to it.</p>
-      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size.</p>
+      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size. Once the pieces fit, place them with the zones and landing space in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="add"><span className="n">02</span>Add up the parts</h2>
       <p>The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter dimensions guide</GuideLink> explains how a run length is the sum of its cabinets. For a first estimate of an 8 ft run, add:</p>
@@ -201,6 +201,7 @@ export function Fit10GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in a 10 ft outdoor kitchen?</h2>
       <p className="big">A 10 ft straight run is 120 in of counter. That is usually enough for a built-in grill, a fridge or ice bin, and comfortable landing space, and a bar sink can fit if the other pieces are compact. Bar seating can go on the guest side.</p>
+      <p>Place those pieces with the zones, landing space and guest aisle in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="add"><span className="n">02</span>A typical 10 ft mix</h2>
       <p>Add up the parts the way the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> describes:</p>
@@ -359,7 +360,8 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
       <p>Permits for a cover, gas or power are covered in <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">do you need a permit for an outdoor kitchen</GuideLink>.</p>
 
       <h2 id="seats"><span className="n">05</span>Bar overhang and walk-behind space</h2>
-      <p>NKBA&apos;s checklist gives knee space of 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in, and 24 in of width per seat. Behind seats it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway. Walkways elsewhere should be at least 36 in, and work aisles 42 in for one cook or 48 in for two. See the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink>.</p>
+      <p>NKBA&apos;s checklist gives knee space of 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in, and 24 in of width per seat. Behind seats it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway. Walkways elsewhere should be at least 36 in, and work aisles 42 in for one cook or 48 in for two. See the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> and the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> for where those aisles sit.</p>
+      <p>A fridge, hood, fan or lights also need a GFCI-protected outdoor circuit. Plan that with the clearances, using the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>.</p>
 
       <h2 id="wood"><span className="n">06</span>Wood-fired ovens, smokers and fireplaces</h2>
       <p>Solid-fuel appliances have their own clearances. Chicago Brick Oven&apos;s CBO-750 manual, for example, asks for at least 10 in at the sides and back and 18 in on top, while Mugnaini gives different figures, so the manual for your appliance decides. Keep firewood and anything else that can burn outside those zones.</p>
@@ -392,8 +394,10 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
 export const ELECTRICAL_TOC = [
   { id: "a", label: "What needs power" },
   { id: "gfci", label: "GFCI protection" },
+  { id: "circuits", label: "Circuits and load planning" },
+  { id: "wiring", label: "Outdoor BBQ electrical wiring" },
   { id: "outlets", label: "Outdoor outlets and covers" },
-  { id: "cable", label: "Running power outside" },
+  { id: "cable", label: "Underground conduit and burial" },
   { id: "rough", label: "Rough-in before the finish" },
   { id: "permit", label: "Permits" },
   { id: "designs", label: "Designs" },
@@ -405,38 +409,51 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What in an outdoor kitchen needs power?</h2>
-      <p className="big">Fridges, kegerators, beverage centers, ice makers, outdoor TVs, lighting, rotisserie motors and some grill igniters all need electricity. Plan the circuits before the island is finished, because adding them later means opening up the finish.</p>
+      <p className="big">Fridges, kegerators, beverage centers, ice makers, outdoor TVs, lighting, rotisserie motors and some grill igniters all need electricity. Plan the circuits before the island is finished, because adding them later means opening up the finish. Place those appliances with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> so the outlets land in the right zones.</p>
 
       <h2 id="gfci"><span className="n">02</span>GFCI protection</h2>
-      <p>Outdoor outlets need ground-fault protection. Napoleon&apos;s built-in grill manual recommends an outdoor GFI outlet. A dedicated circuit for the fridge and other appliances keeps them from tripping when something else is plugged in; ask an electrician how many circuits your plan needs.</p>
+      <p>NEC 210.8(A)(3) requires GFCI protection for outdoor receptacles at dwellings. In the 2017 NEC that rule covered 125-volt, 15- and 20-ampere receptacles. The 2020 and later editions extended dwelling GFCI rules to 125-volt through 250-volt receptacles on circuits rated 150 volts or less to ground. Protection is commonly provided by a GFCI breaker at the main panel or by a GFCI receptacle. Napoleon&apos;s built-in grill manual recommends an outdoor GFI outlet. Recent editions also added outdoor-outlet GFCI rules in 210.8(F). Confirm the edition your city has adopted with a licensed electrician.</p>
 
-      <h2 id="outlets"><span className="n">03</span>Outdoor outlets and covers</h2>
-      <p>Use outlets rated for outdoor use, with covers made for wet locations that stay closed while something is plugged in. Put outlets where cords do not cross the cooking area or a walkway.</p>
+      <h2 id="circuits"><span className="n">03</span>Circuits and load planning</h2>
+      <p>A typical outdoor convenience or appliance circuit is 20 A at 120 V. That is 2,400 W at full rating (20 × 120, our arithmetic). NEC 240.4(D) limits 12 AWG copper to 20 A overcurrent protection, so those circuits use 12 AWG copper conductors. Give a high-draw appliance such as an outdoor refrigerator a dedicated 20 A circuit, separate from grill igniters, rotisseries, hood or task lighting, and convenience outlets, so one load does not trip the others. Ask an electrician how many circuits your plan needs, and follow each appliance manual.</p>
 
-      <h2 id="cable"><span className="n">04</span>Running power outside</h2>
-      <p>Power to an island usually runs underground. Burial depth and the type of cable or conduit depend on the wiring method and local code, so have an electrician plan it. The <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> prices direct-burial cable and a GFCI receptacle from sourced retail prices.</p>
+      <h2 id="wiring"><span className="n">04</span>Outdoor BBQ electrical wiring</h2>
+      <p>Outdoor kitchen wiring is wet-location work. Do not use indoor NM-B (Romex) outdoors or underground: the IRC wiring-method table does not allow NM in damp or wet locations, including direct burial. Use wet-rated conductors such as 12 AWG THWN or THWN-2 in weatherproof conduit (Schedule 40 or 80 PVC, or rigid metal conduit). Underground raceways are wet locations, so the conductors inside them must be listed for wet use. Have a licensed electrician verify the local adopted NEC edition and any municipal amendments before the trench is dug.</p>
 
-      <h2 id="rough"><span className="n">05</span>Rough-in before the finish</h2>
+      <h2 id="outlets"><span className="n">05</span>Outdoor outlets and covers</h2>
+      <p>Use weather-resistant (WR) receptacles in wet-location boxes. In a wet location, 15 A and 20 A receptacles need a cover that stays weatherproof while a plug is inserted: a while-in-use, extra-duty outlet-box hood (NEC 406.9). Put outlets where cords do not cross the cooking area or a walkway.</p>
+
+      <h2 id="cable"><span className="n">06</span>Underground conduit and cable burial depths</h2>
+      <p>Power to an island usually runs underground. NEC Table 300.5 (IRC Table E3803.1) sets minimum cover, measured from finished grade to the top of the cable or conduit. In the general “all locations not specified below” row:</p>
+      <ul className="check">
+        <li><i />Schedule 40 or 80 PVC conduit (rigid nonmetallic conduit): 18 inches minimum cover</li>
+        <li><i />Direct-burial UF-B cable: 24 inches, or 12 inches on a residential 120 V circuit with GFCI protection and 20 A maximum overcurrent protection</li>
+        <li><i />Rigid metal conduit (RMC) or intermediate metal conduit (IMC): 6 inches</li>
+      </ul>
+      <p>Cover depths change under driveways, slabs and other listed locations, so read the table for the path you will actually trench. Plan trenching before pouring slabs or setting pavers. The <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> prices direct-burial cable and a GFCI receptacle from sourced retail prices. Verify the local adopted NEC edition and municipal amendments with a licensed electrician.</p>
+
+      <h2 id="rough"><span className="n">07</span>Rough-in before the finish</h2>
       <ul className="check">
         <li><i />List every appliance that needs power, including the TV, lights and rotisserie</li>
         <li><i />Mark outlet positions inside the island before the cladding goes on</li>
         <li><i />Keep outlets away from the sink and the grill where the manuals require it</li>
         <li><i />Leave access to junctions and shutoffs</li>
+        <li><i />Trench underground conduit or cable before the patio is finished</li>
       </ul>
 
-      <h2 id="permit"><span className="n">06</span>Permits</h2>
+      <h2 id="permit"><span className="n">08</span>Permits</h2>
       <p>Under the model residential code, a permit is needed to install or alter electrical systems regulated by the code (<A href={IRC_R105}>IRC R105.1</A>). Ask your building department, and have a licensed electrician do the work where required.</p>
 
-      <h2 id="designs"><span className="n">07</span>Designs that need power</h2>
+      <h2 id="designs"><span className="n">09</span>Designs that need power</h2>
       <ul className="srcs">
         <li><DesignLink slug="game-day-tv-kegerator-bar" />: kegerator and outdoor TV.</li>
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: fridge and sink.</li>
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: fridge, cocktail station and lighting on a pool deck.</li>
         <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: hood, fan, lights and fridge under a cover.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
-      <h2 id="cost"><span className="n">08</span>What the electrical parts and appliances cost</h2>
+      <h2 id="cost"><span className="n">10</span>What the electrical parts and appliances cost</h2>
       <CostTable rows={[
         { id: "uf-cable", material: true, note: "Direct-burial cable." },
         { id: "gfci", material: true, note: "Weather-resistant GFCI receptacle." },
@@ -446,7 +463,18 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         { id: "lighting", note: "Lighting." },
       ]} />
 
-      <Sources items={[SRC_NAPOLEON, SRC_IRC, SRC_PRICES]} />
+      <Sources items={[
+        SRC_NAPOLEON,
+        SRC_IRC,
+        SRC_PRICES,
+        <>IAEI Magazine, <A href="https://iaeimagazine.org/issue/january2020/nec-requirements-for-gfci-protection-section-210-8/">NEC 210.8 GFCI protection</A>: 2017 vs 2020 dwelling outdoor receptacle rules, including 210.8(A)(3) Outdoors. Checked Dec 28, 2026.</>,
+        <>NFPA, <A href="https://docinfofiles.nfpa.org/files/AboutTheCodes/70/TIA_70_23_3.pdf">2023 NEC TIA 23-3 on 210.8(F)</A>: outdoor-outlet GFCI protection for dwellings. Checked Dec 28, 2026.</>,
+        <>UpCodes, <A href="https://up.codes/s/conductor-sizing-and-overcurrent-protection">IRC E3705 / NEC 240.4(D)</A>: 12 AWG copper limited to 20 A overcurrent protection. Checked Dec 28, 2026.</>,
+        <>UpCodes, <A href="https://up.codes/s/wiring-method-applications">IRC Table E3801.4</A>: NM cable is not permitted in damp or wet locations or for direct burial. Checked Dec 28, 2026.</>,
+        <>NFPA, <A href="https://www.nfpa.org/news-blogs-and-articles/blogs/2025/02/03/overview-of-nec-article-300">Overview of NEC Article 300</A>: Table 300.5 cover for PVC, wet-location conductors such as THWN, and measuring cover to the top of the wiring method. Checked Dec 28, 2026.</>,
+        <>UpCodes, <A href="https://up.codes/s/minimum-cover-requirements">IRC Table E3803.1 (NEC Table 300.5)</A>: 24 in direct burial, 18 in PVC, 6 in RMC/IMC, and 12 in for a residential 120 V 20 A GFCI-protected circuit. Checked Dec 28, 2026.</>,
+        <>EC&amp;M, Mike Holt, <A href="https://www.ecmweb.com/national-electrical-code/code-basics/article/21267043/nec-requirements-for-receptacles">NEC requirements for receptacles</A>: weather-resistant receptacles and extra-duty while-in-use covers in wet locations (406.9). Checked Dec 28, 2026.</>,
+      ]} />
     </div>
   );
 }
@@ -487,7 +515,8 @@ export function PlumbingGuideBody({ showCalculator }: GuideBodyProps) {
       <p>Put a shutoff valve where you can reach it, so the outdoor supply can be turned off and drained before freezing weather. Ask the plumber how the lines will be sloped and drained.</p>
 
       <h2 id="fit"><span className="n">04</span>Fitting a sink into the run</h2>
-      <p>NKBA asks for a continuous prep section at least 36 in wide next to a sink. On short runs, that space competes with the grill&apos;s landing space, which is why a sink is easier in 10 to 12 ft or an L-shape. See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in 10 ft</GuideLink> and <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">in 8 ft</GuideLink>. On a deck, check the framing too (<GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink>).</p>
+      <p>NKBA asks for a continuous prep section at least 36 in wide next to a sink. On short runs, that space competes with the grill&apos;s landing space, which is why a sink is easier in 10 to 12 ft or an L-shape. See <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in 10 ft</GuideLink> and <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">in 8 ft</GuideLink>. Place the wet zone with the other zones in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. On a deck, check the framing too (<GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink>).</p>
+      <p>A sink sits next to power as well as water. Outdoor outlets near the wet zone still need GFCI protection, weather-resistant receptacles and in-use covers. See the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>.</p>
 
       <h2 id="permit"><span className="n">05</span>Permits</h2>
       <p>Under the model residential code, a permit is needed to install or alter plumbing systems regulated by the code (<A href={IRC_R105}>IRC R105.1</A>).</p>
@@ -499,7 +528,7 @@ export function PlumbingGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: sink on the cook wall, ice maker on the serving island.</li>
         <li><DesignLink slug="small-10-ft-grill-bar" />: drop-in ice bin instead of a sink.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">07</span>What sinks and coolers cost</h2>
       <p>Sourced ranges from the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. Plumbing installation is by quote.</p>
@@ -533,7 +562,7 @@ export function GasGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Natural gas or propane for an outdoor kitchen?</h2>
       <p className="big">Natural gas comes from a piped line, so you never swap tanks, but the line has to be run and permitted. Propane comes from a tank, which is simpler to start with but needs refilling and a safe place to keep it. Grills are set up for one fuel or the other, and converting needs the maker&apos;s conversion kit and instructions.</p>
-      <p>Napoleon&apos;s built-in manual says a propane tank cannot be stored below the grill, so plan where a tank will sit.</p>
+      <p>Napoleon&apos;s built-in manual says a propane tank cannot be stored below the grill, so plan where a tank will sit. Place the hot zone with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the gas line is run.</p>
 
       <h2 id="load"><span className="n">02</span>Sizing the line for several appliances</h2>
       <p>A grill, side burner, gas pizza oven or patio heater each has a rating on its data plate or in its manual. Add up everything that can run at the same time, and have the gas fitter size the line and any regulator for that total, including the length of the run.</p>

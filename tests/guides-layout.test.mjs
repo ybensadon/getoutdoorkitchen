@@ -86,7 +86,21 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "cinder-block-and-cement-board-outdoor-kitchen-framing": ["Cinder Block vs Cement Board Outdoor Framing", "Cinder block vs steel stud and cement board outdoor kitchen framing, plus modular kits: deck weight, vents, fire resistance, stucco and stone."],
   };
   for (const g of renderableGuides()) {
-    assert.equal(g.updated, "2026-12-24", g.slug);
+    const updatedOnDec28 = new Set([
+      "planning-your-outdoor-kitchen-layout",
+      "outdoor-kitchen-counter-height-and-depth",
+      "what-fits-in-an-8-ft-outdoor-kitchen",
+      "what-fits-in-a-10-ft-outdoor-kitchen",
+      "what-fits-in-a-16-ft-outdoor-kitchen",
+      "outdoor-kitchen-distance-from-house-and-clearances",
+      "outdoor-kitchen-electrical-requirements",
+      "outdoor-kitchen-plumbing-and-sink-guide",
+      "outdoor-kitchen-gas-line-and-fuel-guide",
+      "do-you-need-a-permit-for-an-outdoor-kitchen",
+      "outdoor-fridge-for-outdoor-kitchen",
+      "cinder-block-and-cement-board-outdoor-kitchen-framing",
+    ]);
+    assert.equal(g.updated, updatedOnDec28.has(g.slug) ? "2026-12-28" : "2026-12-24", g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);
     assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);

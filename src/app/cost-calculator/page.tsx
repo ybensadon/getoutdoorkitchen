@@ -124,6 +124,7 @@ export default async function CalculatorPage() {
             <div className="d"><Icon name="bolt" /><h3>How far utilities travel</h3><p>Every extra foot of gas, power and water line adds trenching and trade time. Closer to the house costs less.</p></div>
             <div className="d"><Icon name="layers" /><h3>Materials and cover</h3><p>Stone veneer and a solid roof look great and last, and they add masonry and framing labor.</p></div>
           </div>
+          <p style={{ marginTop: 22 }}>Sizing a short run? See <Link className="link" href="/guides/what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</Link> and <Link className="link" href="/guides/what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</Link>.</p>
         </div>
       </section>
       <section className="sec srcs" id="sources">

@@ -76,7 +76,8 @@ export default async function DesignsHub() {
             <Link className="link" href="/guides/what-fits-in-a-10-ft-outdoor-kitchen">in 10 ft</Link>,{" "}
             <Link className="link" href="/guides/what-fits-in-a-12-ft-outdoor-kitchen">in 12 ft</Link>,{" "}
             <Link className="link" href="/guides/what-fits-in-a-14-ft-outdoor-kitchen">in 14 ft</Link> and{" "}
-            <Link className="link" href="/guides/what-fits-in-a-16-ft-outdoor-kitchen">in 16 ft</Link>, or price a layout in the{" "}
+            <Link className="link" href="/guides/what-fits-in-a-16-ft-outdoor-kitchen">in 16 ft</Link>. For zones, aisles and the five layouts, read the{" "}
+            <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">layout planning guide</Link>, or price a layout in the{" "}
             <Link className="link" href="/cost-calculator">cost calculator</Link>.
           </p>
         </div>

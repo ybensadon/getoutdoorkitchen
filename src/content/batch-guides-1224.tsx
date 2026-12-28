@@ -170,7 +170,7 @@ export function Fit16GuideBody({ showCalculator }: GuideBodyProps) {
           <tbody>
             <tr><td>Straight</td><td>Grill, second cooker, sink, fridge, trash, landing and prep</td><td>One long wall, cooks who want everything in reach</td></tr>
             <tr><td>L-shaped, about 10 x 6 ft</td><td>Cooking on one leg; sink, fridge and bar seating on the other</td><td>Corners, and keeping guests away from the hot zone</td></tr>
-            <tr><td>Galley or U-shape</td><td>Two or three runs with a work aisle</td><td>Larger patios; see the layout guide for aisle widths</td></tr>
+            <tr><td>Galley or U-shape</td><td>Two or three runs with a work aisle</td><td>Larger patios; see the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> for aisle widths</td></tr>
           </tbody>
         </table>
       </div>
@@ -312,7 +312,7 @@ export function PermitGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Do you need a permit for an outdoor kitchen?</h2>
       <p className="big">Possibly. Under the model residential code, a permit is needed to install or alter electrical, gas, mechanical or plumbing systems regulated by the code (<A href={IRC_R105}>IRC R105.1</A>). Cabinets and countertops are the least likely trigger. A new gas line, a new circuit, a sink drain, a permanent roof and work near a property line usually are. Cities adopt and amend the code, so your building department decides.</p>
-      <p>Florida, California and other states do not share one outdoor-kitchen permit rule. Ask the city or county that issues permits where you live, and describe the gas, power, water and any cover.</p>
+      <p>Florida, California and other states do not share one outdoor-kitchen permit rule. Ask the city or county that issues permits where you live, and describe the gas, power, water and any cover. Draw the footprint first with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>.</p>
 
       <h2 id="triggers"><span className="n">02</span>Permit trigger matrix</h2>
       <div className="cmp-wrap">
@@ -439,7 +439,7 @@ export function FridgeGuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="size"><span className="n">02</span>Sizing, cut-outs and front venting</h2>
       <p>A built-in fridge needs a cabinet opening that matches its manual, plus the ventilation the maker asks for. Many outdoor undercounter units vent from the front so they can sit in a closed island; confirm that on the spec sheet. Rear-venting indoor units do not belong in a tight outdoor cabinet.</p>
-      <p>On a short run, a fridge competes with landing space beside the grill. See <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">8 ft</GuideLink> and <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">10 ft</GuideLink>. Cabinet widths step in 3 in increments in Danver&apos;s specs. The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> covers cabinet height and depth.</p>
+      <p>On a short run, a fridge competes with landing space beside the grill. See <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">8 ft</GuideLink> and <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">10 ft</GuideLink>. Cabinet widths step in 3 in increments in Danver&apos;s specs. The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> covers cabinet height and depth. Place the fridge in the cold zone with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>.</p>
 
       <h2 id="power"><span className="n">03</span>Dedicated GFCI circuit</h2>
       <p>A fridge needs power. Outdoor outlets need ground-fault protection, and a dedicated circuit keeps the fridge from tripping when something else is plugged in. Napoleon recommends an outdoor GFI outlet. Plan the outlet before the finish goes on. See the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>.</p>
@@ -558,7 +558,7 @@ export function FrameGuideBody({ showCalculator }: GuideBodyProps) {
       <p className="big">An outdoor kitchen island needs a frame that will not burn, can carry the appliances, and suits the floor under it. Three common approaches are a concrete-block (cinder block) core, galvanized steel studs with cement board, and a factory modular frame. Napoleon&apos;s built-in manual says the cabinet frame, cabinet and countertop must be noncombustible, names materials such as steel studs, cement board, ceramic tile and marble, and says not to use wood or drywall.</p>
 
       <h2 id="block"><span className="n">02</span>Cinder block outdoor kitchens</h2>
-      <p>A block core is the DIY path many 8 ft islands use. The calculator prices 8x8x16 concrete block and mason time for the core; veneer, stucco and stone finish hours have no public source, so the finish is Get a quote. Block is heavy. That is fine on a slab or well-built paver base, and a problem on a deck until the framing is checked.</p>
+      <p>A block core is the DIY path many 8 ft islands use. The calculator prices 8x8x16 concrete block and mason time for the core; veneer, stucco and stone finish hours have no public source, so the finish is Get a quote. Block is heavy. That is fine on a slab or well-built paver base, and a problem on a deck until the framing is checked. Draw the footprint with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the core is laid.</p>
       <p>Leave the ventilation openings the grill manual asks for. Napoleon asks for at least 10 sq in of ventilation on each end of the cabinet.</p>
 
       <h2 id="stud"><span className="n">03</span>Steel studs and cement board</h2>

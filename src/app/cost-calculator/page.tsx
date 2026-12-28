@@ -117,19 +117,14 @@ export default async function CalculatorPage() {
         <div className="wrap">
           <div className="sec-head">
             <div className="l"><p className="eyebrow">What moves the number</p><h2 className="h2">Three things drive most of the cost.</h2></div>
-            <div className="r">
-              <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">Planning guide <Arrow /></Link>
-              <p className="small muted" style={{ marginTop: 10, maxWidth: 280 }}>
-                Sizing a short run? See <Link className="link" href="/guides/what-fits-in-an-8-ft-outdoor-kitchen">what fits in 8 ft</Link> and{" "}
-                <Link className="link" href="/guides/what-fits-in-a-10-ft-outdoor-kitchen">what fits in 10 ft</Link>.
-              </p>
-            </div>
+            <div className="r"><Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">Planning guide <Arrow /></Link></div>
           </div>
           <div className="g g3">
             <div className="d"><Icon name="grill" /><h3>The appliances you pick</h3><p>A wood-fire oven or a premium grill can outweigh the counters around it. Start with the cooking you&apos;ll actually do.</p></div>
             <div className="d"><Icon name="bolt" /><h3>How far utilities travel</h3><p>Every extra foot of gas, power and water line adds trenching and trade time. Closer to the house costs less.</p></div>
             <div className="d"><Icon name="layers" /><h3>Materials and cover</h3><p>Stone veneer and a solid roof look great and last, and they add masonry and framing labor.</p></div>
           </div>
+          <p style={{ marginTop: 22 }}>Sizing a short run? See <Link className="link" href="/guides/what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</Link> and <Link className="link" href="/guides/what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</Link>.</p>
         </div>
       </section>
       <section className="sec srcs" id="sources">

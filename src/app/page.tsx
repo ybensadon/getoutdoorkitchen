@@ -182,9 +182,9 @@ async function HomeContent() {
             <div className="l">
               <p className="eyebrow">How-to guides</p>
               <h2 className="h2">Outdoor kitchen guides</h2>
+              <p className="muted" style={{ marginTop: 10, maxWidth: 520 }}>Start with <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">planning your outdoor kitchen layout</Link>: zones, landing space and the five layouts.</p>
             </div>
             <div className="r guide-links">
-              <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">Layout planning <Arrow /></Link>
               <Link className="link" href="/guides">All guides <Arrow /></Link>
               <Link className="link" href="/contractors/how-we-choose">How we choose builders <Arrow /></Link>
             </div>

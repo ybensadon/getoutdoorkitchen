@@ -51,13 +51,19 @@ function cleanHop(raw: string): string | null {
 }
 
 /**
- * The visitor's IP from the request headers: Cloudflare's CF-Connecting-IP first (the site is behind Cloudflare),
- * then the first hop of X-Forwarded-For (what Render's proxy sets). Null when neither holds a valid address.
+ * The visitor's IP from the request headers: Cloudflare's CF-Connecting-IP first (Render sits behind Cloudflare),
+ * then True-Client-IP, then the first hop of X-Forwarded-For (what Render's proxy sets). Null when none holds a
+ * valid address.
  */
 export function clientIp(get: (name: string) => string | null | undefined): string | null {
   const cf = get("cf-connecting-ip");
   if (cf) {
     const ip = cleanHop(cf);
+    if (ip) return ip;
+  }
+  const trueClient = get("true-client-ip");
+  if (trueClient) {
+    const ip = cleanHop(trueClient);
     if (ip) return ip;
   }
   const xff = get("x-forwarded-for");

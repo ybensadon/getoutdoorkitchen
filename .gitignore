@@ -43,5 +43,5 @@ next-env.d.ts
 # example env file has names only
 !.env.example
 
-# DB-IP City Lite database, downloaded at build time (scripts/fetch-dbip.mjs)
+# DB-IP City Lite and Country Lite databases, downloaded at build time (scripts/fetch-dbip.mjs)
 /data/geo/

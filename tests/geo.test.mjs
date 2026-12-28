@@ -14,8 +14,10 @@ const cities = JSON.parse(read("src/content/cities.json")).cities;
 const city = (slug) => cities.find((c) => c.slug === slug);
 const hdr = (h) => (name) => h[name] ?? null;
 
-test("clientIp: CF-Connecting-IP first, then the first X-Forwarded-For hop", () => {
+test("clientIp: CF-Connecting-IP first, then True-Client-IP, then the first X-Forwarded-For hop", () => {
   assert.equal(clientIp(hdr({ "cf-connecting-ip": "24.27.0.1", "x-forwarded-for": "8.8.8.8, 10.0.0.1" })), "24.27.0.1");
+  assert.equal(clientIp(hdr({ "true-client-ip": "24.27.0.1", "x-forwarded-for": "8.8.8.8, 10.0.0.1" })), "24.27.0.1");
+  assert.equal(clientIp(hdr({ "cf-connecting-ip": "not an ip", "true-client-ip": "24.27.0.1", "x-forwarded-for": "8.8.8.8" })), "24.27.0.1");
   assert.equal(clientIp(hdr({ "x-forwarded-for": "24.27.0.1, 172.70.1.2, 10.0.0.1" })), "24.27.0.1");
   assert.equal(clientIp(hdr({ "x-forwarded-for": " 2600:1700:abc::1 , 10.0.0.1" })), "2600:1700:abc::1");
   assert.equal(clientIp(hdr({ "x-forwarded-for": "24.27.0.1:51234" })), "24.27.0.1");

@@ -5,6 +5,7 @@ import { RECIPE_METHODS, SITE_URL } from "@/lib/site";
 import recipes from "@/content/recipes.json";
 import { isCityRendered } from "@/lib/city-gate";
 import { canonicalRedirect } from "@/lib/canonical-host";
+import { geoBlockResponse } from "@/lib/geo-block.server";
 
 /**
  * Host and protocol first: every request on the site's own hosts is sent to https://www (one 301).
@@ -36,6 +37,9 @@ const PREFIXES = ["/designs/", "/guides/", "/contractors/", "/recipes/method/", 
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // Country block (CN, IN by default) before any other work. /api/health is also excluded by the matcher.
+  const blocked = geoBlockResponse(request);
+  if (blocked) return blocked;
   // One 301 to https://www for http on either host and for the bare domain (src/lib/canonical-host.ts).
   const canonical = canonicalRedirect(
     { host: request.headers.get("x-forwarded-host") ?? request.headers.get("host"), proto: request.headers.get("x-forwarded-proto"), pathname, search },

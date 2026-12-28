@@ -20,8 +20,9 @@ services:
     branch: main
     healthCheckPath: /api/health
     # npm run build first downloads the DB-IP City Lite file (scripts/fetch-dbip.mjs, free, no key) for the
-    # "builders near you" block; a failed download never fails the build. The server refreshes the file itself if a
-    # deploy hasn't happened for 40 days.
+    # "builders near you" block; a failed City Lite download never fails the build. The same script also downloads
+    # DB-IP Country Lite (~8 MB) for country blocking; on Render a missing Country Lite file fails the build.
+    # The server refreshes City Lite itself if a deploy hasn't happened for 40 days.
     buildCommand: npm ci && npm run build
     # Migrations, then the idempotent appliance seed (so the calculator catalog needs no manual step). A seed
     # failure is logged but never blocks a deploy.
@@ -44,6 +45,12 @@ services:
       # Public measurement ID, not a secret. The tag is omitted when this variable is unset.
       - key: GA_MEASUREMENT_ID
         value: G-9SCSS88M96
+      # App-level country block in src/proxy.ts. DNS stays on Squarespace; this runs on the Render origin.
+      # GEO_BLOCK_ENABLED=0 turns it off. BLOCKED_COUNTRIES is a comma-separated ISO list.
+      - key: GEO_BLOCK_ENABLED
+        value: "1"
+      - key: BLOCKED_COUNTRIES
+        value: CN,IN
     domains:
       - www.getoutdoorkitchen.com
 

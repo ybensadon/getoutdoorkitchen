@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "node scripts/fetch-dbip.mjs && prisma generate && next build",
     "fetch:dbip": "node scripts/fetch-dbip.mjs",
+    "fetch:dbip-country": "DBIP_COUNTRY_ONLY=1 node scripts/fetch-dbip.mjs",
     "start": "node scripts/start.mjs",
     "lint": "eslint && node scripts/check-placeholders.mjs",
     "typecheck": "tsc --noEmit",

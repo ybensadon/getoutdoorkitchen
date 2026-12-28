@@ -5,10 +5,14 @@ import { RECIPE_METHODS, SITE_URL } from "@/lib/site";
 import recipes from "@/content/recipes.json";
 import { isCityRendered } from "@/lib/city-gate";
 import { canonicalRedirect } from "@/lib/canonical-host";
+import { geoBlockResponse } from "@/lib/geo-block.server";
 
 /**
- * Host and protocol first: every request on the site's own hosts, and on the Render hostname, is sent to
- * https://www (one 301). /api/health is excluded from the matcher so Render health checks keep getting 200.
+ * Country blocking runs first: CN/IN visitors get 403 before any redirect. /api/health is excluded from the
+ * matcher so Render health checks keep getting 200, including on getoutdoorkitchen.onrender.com.
+ *
+ * Then host and protocol: every request on the site's own hosts, and on the Render hostname, is sent to
+ * https://www (one 301).
  *
  * Unknown slugs under the dynamic routes get a real 404 with the branded not-found page,
  * instead of a 200 Partial Prerender shell that streams the not-found UI (a soft 404).
@@ -37,6 +41,9 @@ const PREFIXES = ["/designs/", "/guides/", "/contractors/", "/recipes/method/", 
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // Country block (CN, IN by default) before any redirect. /api/health is also excluded by the matcher.
+  const blocked = geoBlockResponse(request);
+  if (blocked) return blocked;
   // One 301 to https://www for http on either host, for the bare domain, and for the Render hostname
   // (src/lib/canonical-host.ts). Host comes from x-forwarded-host when a proxy set it, otherwise Host.
   const canonical = canonicalRedirect(

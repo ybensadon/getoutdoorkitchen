@@ -19,6 +19,7 @@ import {
   CABINET_TOC, CabinetGuideBody, CUT_TOC, CutGuideBody, FIT_6_TOC, Fit6GuideBody, FLOOR_TOC, FloorGuideBody,
   LIGHT_TOC, LightGuideBody, SPLASH_TOC, SplashGuideBody, STRAIGHT_TOC, StraightGuideBody,
 } from "./batch-guides-1229";
+import { GALLEY_TOC, GalleyGuideBody } from "./galley-outdoor-kitchen-dimensions";
 import type { PhotoKey } from "@/lib/photos";
 
 export type TocItem = { id: string; label: string };
@@ -143,5 +144,6 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
   "outdoor-kitchen-lighting-ideas": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen lighting: task, under-counter and <i>ambient.</i></>, lede: "Light the grate and the board, wash the cabinet faces, and keep guests able to see the bar. Here is a layered plan, with GFCI and wet-location notes.", crumbLabel: "Lighting", readTime: "5 minutes", level: "Beginner", photo: "ok_pergola", photoAlt: "A wooden bench sitting under a wooden pergola", toc: LIGHT_TOC, Body: LightGuideBody },
   "outdoor-kitchen-backsplash-height-and-materials": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen backsplash: height, materials and <i>heat.</i></>, lede: "The grill sets the backsplash height. Here is how that differs from a prep wall, a raised bar splash, and tile, stone or stainless.", crumbLabel: "Backsplash", readTime: "5 minutes", level: "Beginner", photo: "ok_covered", photoAlt: "A covered patio with a grill and a table", toc: SPLASH_TOC, Body: SplashGuideBody },
   "built-in-grill-cutout-dimensions": { eyebrow: "Guide · Planning", h1: <>Built-in grill cutout dimensions and island <i>openings.</i></>, lede: "The island opening is not the cooking-grate width. Here is how cut-out width, depth and height relate to grill size class, and why the spec sheet decides.", crumbLabel: "Grill cut-outs", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill in an outdoor kitchen island", toc: CUT_TOC, Body: CutGuideBody },
+  "galley-outdoor-kitchen-dimensions": { eyebrow: "Guide · Planning", h1: <>Galley outdoor kitchen <i>dimensions.</i></>, lede: "Two parallel runs and the aisle between them. Here is how wide a galley needs to be, and what fits on each side.", crumbLabel: "Galley dimensions", readTime: "5 minutes", level: "Beginner", photo: "ok_island", photoAlt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof", toc: GALLEY_TOC, Body: GalleyGuideBody },
 };
 

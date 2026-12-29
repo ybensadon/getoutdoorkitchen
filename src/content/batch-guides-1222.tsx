@@ -129,7 +129,7 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in an 8 ft outdoor kitchen?</h2>
       <p className="big">An 8 ft straight run is 96 in of counter. That comfortably holds one grill and landing space beside it, and usually one small cold or storage piece such as a drop-in ice bin or a compact fridge. A full sink, a grill and a side burner together tend to crowd 8 ft, because each hot or wet appliance wants counter next to it.</p>
-      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size. Once the pieces fit, place them with the zones and landing space in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>.</p>
+      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size. For how cut-outs relate to grill size class, see <GuideLink slug="built-in-grill-cutout-dimensions">built-in grill cutout dimensions</GuideLink>. Once the pieces fit, place them with the zones and landing space in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-a-6-ft-outdoor-kitchen">what fits in a 6 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="add"><span className="n">02</span>Add up the parts</h2>
       <p>The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter dimensions guide</GuideLink> explains how a run length is the sum of its cabinets. For a first estimate of an 8 ft run, add:</p>
@@ -298,6 +298,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: galley with a 12 ft cook wall and a serving island.</li>
         <li><DesignLink slug="game-day-tv-kegerator-bar" />: L-shaped bar with a kegerator and outdoor TV.</li>
         <li><DesignLink slug="outdoor-kitchen-island-with-seating" />: a freestanding 12 ft island with four bar seats.</li>
+        <li><DesignLink slug="pellet-grill-and-griddle-outdoor-kitchen" />: a 12 ft pellet grill and flat-top griddle run.</li>
       </ul>
       <p>See <Link className="link" href="/designs">all kitchen designs</Link>.</p>
 
@@ -373,6 +374,8 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: a wood-fired oven and grill in one run.</li>
         <li><DesignLink slug="pitmaster-smoker-and-griddle-station" />: kamado, griddle and grill on a long cooking wall.</li>
         <li><DesignLink slug="small-deck-grill-and-prep-station" />: a compact grill station on a deck.</li>
+        <li><DesignLink slug="outdoor-kitchen-against-house-wall" />: a straight run set against the house wall.</li>
+        <li><DesignLink slug="outdoor-kitchen-under-deck" />: a compact run tucked under an elevated deck.</li>
       </ul>
 
       <h2 id="check"><span className="n">08</span>Clearance checklist</h2>
@@ -450,8 +453,9 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: fridge and sink.</li>
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: fridge, cocktail station and lighting on a pool deck.</li>
         <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: hood, fan, lights and fridge under a cover.</li>
+        <li><DesignLink slug="pellet-grill-and-griddle-outdoor-kitchen" />: pellet grill controller and a GFCI outlet.</li>
       </ul>
-      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
+      <p>Also see the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink>, <GuideLink slug="outdoor-kitchen-lighting-ideas">outdoor kitchen lighting</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">10</span>What the electrical parts and appliances cost</h2>
       <CostTable rows={[
@@ -590,6 +594,7 @@ export function GasGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="backyard-grill-and-fire-pit-lounge" />: grill and patio heater beside a fire-pit zone.</li>
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: one grill, propane or natural gas.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: gas grill beside a wood-fired oven.</li>
+        <li><DesignLink slug="wok-burner-outdoor-kitchen-station" />: wok burner, gas grill and side burner on one gas supply.</li>
       </ul>
       <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 

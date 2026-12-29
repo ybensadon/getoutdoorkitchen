@@ -72,7 +72,8 @@ export default async function DesignsHub() {
             </div>
           </div>
           <p className="dz-more">
-            Planning a size? See <Link className="link" href="/guides/what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</Link>,{" "}
+            Planning a size? See <Link className="link" href="/guides/what-fits-in-a-6-ft-outdoor-kitchen">what fits in a 6 ft outdoor kitchen</Link>,{" "}
+            <Link className="link" href="/guides/what-fits-in-an-8-ft-outdoor-kitchen">in 8 ft</Link>,{" "}
             <Link className="link" href="/guides/what-fits-in-a-10-ft-outdoor-kitchen">in 10 ft</Link>,{" "}
             <Link className="link" href="/guides/what-fits-in-a-12-ft-outdoor-kitchen">in 12 ft</Link>,{" "}
             <Link className="link" href="/guides/what-fits-in-a-14-ft-outdoor-kitchen">in 14 ft</Link> and{" "}

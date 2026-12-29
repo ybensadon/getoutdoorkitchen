@@ -144,28 +144,28 @@ export function Fit6GuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in a 6 ft outdoor kitchen?</h2>
-      <p className="big">A 6 ft straight run is 72 in of counter. That is the short end of the size series on this site. It can hold one grill and landing space on one side, or a grill plus one compact cold or burner piece, if the openings in the manuals actually add up. A sink, a fridge and a second cooker together do not belong on 72 in.</p>
+      <p className="big">A 6 ft straight run is 72 in of counter. That is the short end of the size series on this site. Using the same labelled example as the counter dimensions guide, a 38 in grill opening plus NKBA landing of 15 in and 12 in is 38 + 15 + 12 = 65 in, which fits in 72 in, with little room for anything else. A sink, a fridge or a second cooker needs that leftover counter, or a longer run.</p>
       <p>Built-in grills need an opening wider than the cooking grate. Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide. Start with the opening on your grill&apos;s spec sheet, not the marketing size. Place the pieces with the zones in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="plans"><span className="n">02</span>Three 6 ft plans</h2>
-      <p>These drawings are planning sketches, not cabinet orders. Widths stand in for a 30 to 32 in class grill plus one neighbour. Confirm every opening on the manufacturer&apos;s spec sheet.</p>
+      <p>These drawings are planning sketches, not cabinet orders. Plan A uses the 38 + 15 + 12 = 65 in grill section from the counter dimensions guide. Plans B and C show what happens if one landing side is given up for a cooler or a side burner. Confirm every opening on the manufacturer&apos;s spec sheet.</p>
       <div className="cmp-wrap">
-        <SixFtPlan title="Plan A · grill + landing on one side" blocks={[{ label: "Grill", w: 2.7, fill: "#E8D9C4" }, { label: "Landing", w: 3.3, fill: "#F6F1E8" }]} />
+        <SixFtPlan title="Plan A · landing + grill + landing" blocks={[{ label: "15 in", w: 1.25, fill: "#F6F1E8" }, { label: "Grill 38 in", w: 3.17, fill: "#E8D9C4" }, { label: "12 in", w: 1.0, fill: "#F6F1E8" }, { label: "7 in", w: 0.58, fill: "#EFE6D8" }]} />
       </div>
       <div className="cmp-wrap">
-        <SixFtPlan title="Plan B · grill + drop-in cooler" blocks={[{ label: "Grill", w: 2.7, fill: "#E8D9C4" }, { label: "Landing", w: 1.5, fill: "#F6F1E8" }, { label: "Cooler", w: 1.8, fill: "#D6E2EA" }]} />
+        <SixFtPlan title="Plan B · grill + one landing + cooler" blocks={[{ label: "Grill", w: 2.7, fill: "#E8D9C4" }, { label: "Landing", w: 1.5, fill: "#F6F1E8" }, { label: "Cooler", w: 1.8, fill: "#D6E2EA" }]} />
       </div>
       <div className="cmp-wrap">
-        <SixFtPlan title="Plan C · grill + side burner" blocks={[{ label: "Grill", w: 2.7, fill: "#E8D9C4" }, { label: "Landing", w: 1.6, fill: "#F6F1E8" }, { label: "Side burner", w: 1.7, fill: "#E8D9C4" }]} />
+        <SixFtPlan title="Plan C · grill + one landing + side burner" blocks={[{ label: "Grill", w: 2.7, fill: "#E8D9C4" }, { label: "Landing", w: 1.6, fill: "#F6F1E8" }, { label: "Side burner", w: 1.7, fill: "#E8D9C4" }]} />
       </div>
-      <p>A drop-in cooler needs no plumbing or power. A side burner uses gas and wants its own landing. Open the <Link className="link" href="/?layout=straight&ft=6#designer">kitchen designer at 6 ft</Link> and move the blocks to see what the preview can place.</p>
+      <p>A drop-in cooler needs no plumbing or power. A side burner uses gas and wants its own landing. Those extras fit on 72 in only if you give up landing on one side of the grill. Open the <Link className="link" href="/?layout=straight&ft=6#designer">kitchen designer at 6 ft</Link> and move the blocks to see what the preview can place.</p>
 
       <h2 id="land"><span className="n">03</span>Landing space, counter height and depth</h2>
-      <p>NKBA&apos;s checklist asks for at least 15 in of counter on one side of a cooking surface and 12 in on the other. Those figures are for indoor cooktops, so for a grill defer to its manual. On 72 in, landing on both sides of a wide grill opening often does not fit, which is why Plan A keeps landing on one side only.</p>
+      <p>NKBA&apos;s checklist asks for at least 15 in of counter on one side of a cooking surface and 12 in on the other. Those figures are for indoor cooktops, so for a grill defer to its manual. The counter dimensions guide adds the labelled Napoleon 665 opening to those landings: 38 + 15 + 12 = 65 in. That grill section fits in a 72 in run, with about 7 in left. See <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions</GuideLink>.</p>
       <p>Counter height and depth come from the cabinet maker and the grill. Danver lists 27.88 in or 24.88 in cabinet depth including the door; Blue Sky lists 26 in. Traeger&apos;s build-in instructions for one pellet grill recommend 30 in of counter depth (24 in minimum). Read the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions guide</GuideLink> before you order cabinets. Standard outdoor kitchen height is the finished counter, not a single national number: Blue Sky lists 37 in overall with the top on.</p>
 
       <h2 id="up"><span className="n">04</span>When to step up to 8 ft</h2>
-      <p>Step up when you want landing on both sides of the grill, a compact fridge, or a sink. An 8 ft run is 96 in, which is the next size in this series. If you have a little more room still, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. A good size for an outdoor kitchen is the length that holds the appliances you will actually use, plus landing space and a walkway of at least 36 in in front (NKBA).</p>
+      <p>Landing on both sides of the labelled 38 in opening already fits in 72 in. Step up to 8 ft when you want a compact fridge, a sink, a second cooker, or more prep counter beside that grill section. An 8 ft run is 96 in, which is the next size in this series. If you have a little more room still, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. A good size for an outdoor kitchen is the length that holds the appliances you will actually use, plus landing space and a walkway of at least 36 in in front (NKBA).</p>
 
       <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
       <ul className="srcs">
@@ -184,7 +184,7 @@ export function Fit6GuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="faq"><span className="n">07</span>6 ft outdoor kitchen questions</h2>
       <h3>Is a 6 ft outdoor kitchen island big enough?</h3>
-      <p>For one grill and landing space on one side, often yes. For a fridge, a sink and a second cooker, usually no. Compare 8 ft before you lock the footprint.</p>
+      <p>For one grill with landing on both sides, yes, using the 38 + 15 + 12 = 65 in example from the counter dimensions guide. That leaves little room for a fridge, a sink or a second cooker. Compare 8 ft before you add those pieces.</p>
       <h3>What is a good size for an outdoor kitchen?</h3>
       <p>The size that holds your appliances, landing space and a 36 in walkway. This site also covers 8, 10, 12, 14 and 16 ft runs.</p>
       <h3>What is the standard outdoor kitchen height?</h3>
@@ -240,7 +240,7 @@ export function StraightGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A straight run can take a bar overhang on the guest side. An L-shape often seats people on the return. NKBA gives 24 in of width per seat and knee space of 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in. Behind the seats it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway.</p>
 
       <h2 id="cost"><span className="n">06</span>What drives material and linear-foot cost</h2>
-      <p>Cost follows linear feet of cabinet, the finish, the appliances and the utilities, not a made-up price per shape. An L-shape of the same linear footage as a straight run still needs the corner cabinet, two walkways and often a longer utility path. Price the plan in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. This page does not invent a dollar difference between straight and L.</p>
+      <p>Cost follows linear feet of cabinet, the finish, the appliances and the utilities. An L-shape of the same linear footage as a straight run still needs the corner cabinet, two walkways and often a longer utility path. Price the plan in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
       <h2 id="designs"><span className="n">07</span>Designer presets</h2>
       <ul className="srcs">
@@ -350,7 +350,7 @@ export function FloorGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Outdoor kitchen flooring and pavers</h2>
       <p className="big">The floor under a grill has to stay stable, drain, and survive grease and heat. Common outdoor kitchen flooring options are pavers, stamped or broom-finished concrete, porcelain tile, natural stone, and deck boards. There is no single best floor: pick one rated for outdoors, then confirm the island can sit on it.</p>
-      <p>This page does not invent a dollar range for patio work. Price the kitchen parts in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> and get a site quote for the floor.</p>
+      <p>Price the kitchen parts in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> and get a site quote for the floor.</p>
 
       <h2 id="cmp"><span className="n">02</span>Pavers vs stamped concrete vs porcelain vs stone vs deck boards</h2>
       <div className="cmp-wrap">
@@ -422,7 +422,7 @@ export function LightGuideBody({ showCalculator }: GuideBodyProps) {
       <p>Under-counter LED strips light the cabinet faces and the floor in front of the island. Pergola or bar pendants give ambient light over stools. Backsplash lighting is a wall wash behind the counter; keep it clear of the grill lid swing and the exhaust gap in the grill manual. See the <GuideLink slug="outdoor-kitchen-backsplash-height-and-materials">backsplash guide</GuideLink>.</p>
 
       <h2 id="power"><span className="n">04</span>Low-voltage vs 120V, wet-location ratings and GFCI</h2>
-      <p>Some landscape lights are low-voltage; many outdoor kitchen fixtures and hood lights are 120V. This page does not restate a full NEC article for low-voltage systems. Have a licensed electrician decide which fixtures belong on which circuit, and confirm the edition of the code your city has adopted.</p>
+      <p>Some landscape lights are low-voltage; many outdoor kitchen fixtures and hood lights are 120V. Have a licensed electrician decide which fixtures belong on which circuit, and confirm the edition of the code your city has adopted.</p>
       <p>The electrical guide already covers the dwelling rules this site cites: GFCI protection for outdoor receptacles, weather-resistant receptacles, while-in-use covers in wet locations, and wet-rated conductors outdoors. Outdoor kitchen lighting is wet-location work. Plan a GFCI-protected circuit before the finish goes on, and keep cords off the cooking area and the walkway. Permits for electrical work are covered under <A href={IRC_R105}>IRC R105.1</A>; ask your building department.</p>
 
       <h2 id="designs"><span className="n">05</span>Designs that use lighting</h2>
@@ -524,11 +524,11 @@ export function CutGuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Built-in grill cutout dimensions and island openings</h2>
-      <p className="big">A built-in grill does not drop into a hole the width of the cooking grate. The island opening is a width, a depth and a height from the manufacturer&apos;s spec sheet, measured to finished surfaces. Confirm those three numbers on the sheet for the grill you buy before any cabinet is ordered. This page does not publish brand cut-out tables.</p>
+      <p className="big">A built-in grill does not drop into a hole the width of the cooking grate. The island opening is a width, a depth and a height from the manufacturer&apos;s spec sheet, measured to finished surfaces. Confirm those three numbers on the sheet for the grill you buy before any cabinet is ordered.</p>
       <p>The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> already shows why: Napoleon&apos;s Prestige Pro 665 lists a grill opening 38 in wide, 20⅝ in deep and 8⅞ in high, and Weber&apos;s Summit built-in manual says all dimensions are to finished surfaces and carry a tolerance of plus or minus 1/4 in. Those are model-specific examples, not a rule for every 30, 32, 36, 40 or 42 in grill.</p>
 
       <h2 id="size"><span className="n">02</span>How cutout width, depth and height relate to grill size class</h2>
-      <p>Retail names such as 30, 32, 36, 40 and 42 in describe a size class. The cut-out is usually larger than the grate and includes the trim or frame overlap the manual shows. Napoleon notes that accessory frames overlap the opening by 1¾ in on all four sides on that model. Depth has to clear the firebox and leave the counter depth the grill asks for. Height is the drop from the finished counter to the support the manual specifies. Weber says the grill frame rests on the finished island surface and not to support the grill from the bottom.</p>
+      <p>Retail names such as 30, 32, 36, 40 and 42 in describe a size class. The cut-out is usually larger than the grate and includes the trim or frame overlap the manual shows. Napoleon notes that accessory frames overlap the opening by 1¾ in on all four sides on that model. Depth has to clear the firebox and leave the counter depth the grill asks for. Height is the drop from the finished counter to the support the manual specifies. Weber&apos;s Summit built-in manual says the grill frame rests directly on the island structure&apos;s finished top surface, and not to support the grill from the bottom.</p>
       <p>Search results for a brand name plus “cutout dimensions” still have to be checked against the current spec sheet. Models change. Do not copy a number from another brand or another year.</p>
 
       <h2 id="jacket"><span className="n">03</span>Insulated jackets for combustible islands</h2>

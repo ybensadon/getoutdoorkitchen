@@ -7,6 +7,7 @@
     "build": "node scripts/fetch-dbip.mjs && prisma generate && next build",
     "fetch:dbip": "node scripts/fetch-dbip.mjs",
     "fetch:dbip-country": "DBIP_COUNTRY_ONLY=1 node scripts/fetch-dbip.mjs",
+    "refresh:crawler-ips": "node scripts/refresh-crawler-ips.mjs",
     "start": "node scripts/start.mjs",
     "lint": "eslint && node scripts/check-placeholders.mjs",
     "typecheck": "tsc --noEmit",

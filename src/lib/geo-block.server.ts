@@ -9,6 +9,7 @@ import {
   geoBlockEnabled,
   shouldBlockRequest,
 } from "./geo-block";
+import { isVerifiedSearchCrawler } from "./crawler-verify.server";
 
 /**
  * Local country lookup for request blocking.
@@ -95,8 +96,14 @@ function pathnameOf(request: GeoBlockRequest): string {
   }
 }
 
-/** 403 Response when this request is from a blocked country; otherwise null (continue). */
-export function geoBlockResponse(request: GeoBlockRequest, env: NodeJS.ProcessEnv = process.env): Response | null {
+/**
+ * 403 Response when this request is from a blocked country; otherwise null (continue).
+ * Genuine Googlebot and Bingbot are allowed through after the country check: bundled official IP ranges first,
+ * then forward-confirmed reverse DNS for addresses outside those lists. A crawler name in the request is never
+ * an exemption.
+ * The crawler check runs only when the country would otherwise be blocked.
+ */
+export async function geoBlockResponse(request: GeoBlockRequest, env: NodeJS.ProcessEnv = process.env): Promise<Response | null> {
   const ip = clientIp((n) => request.headers.get(n));
   const block = shouldBlockRequest({
     enabled: geoBlockEnabled(env),
@@ -107,5 +114,6 @@ export function geoBlockResponse(request: GeoBlockRequest, env: NodeJS.ProcessEn
     blocked: blockedCountries(env),
   });
   if (!block) return null;
+  if (ip && (await isVerifiedSearchCrawler(ip))) return null;
   return new Response(GEO_BLOCK_BODY, { status: 403, headers: GEO_BLOCK_HEADERS });
 }

@@ -129,7 +129,8 @@ export type GeoBlockDecisionInput = {
 
 /**
  * Whether this request should be refused. Fail open when the IP cannot be parsed or the country is unknown.
- * Private IPs and /api/health are always allowed. User-Agent is never consulted.
+ * Private IPs and /api/health are always allowed. The request is identified by IP only. Genuine Googlebot and Bingbot
+ * are exempted later, by IP, in geoBlockResponse (src/lib/geo-block.server.ts) and only after this returns true.
  */
 export function shouldBlockRequest(input: GeoBlockDecisionInput): boolean {
   if (!input.enabled) return false;

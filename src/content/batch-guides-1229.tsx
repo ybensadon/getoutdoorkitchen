@@ -165,7 +165,7 @@ export function Fit6GuideBody({ showCalculator }: GuideBodyProps) {
       <p>Counter height and depth come from the cabinet maker and the grill. Danver lists 27.88 in or 24.88 in cabinet depth including the door; Blue Sky lists 26 in. Traeger&apos;s build-in instructions for one pellet grill recommend 30 in of counter depth (24 in minimum). Read the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height, depth and dimensions guide</GuideLink> before you order cabinets. Standard outdoor kitchen height is the finished counter, not a single national number: Blue Sky lists 37 in overall with the top on.</p>
 
       <h2 id="up"><span className="n">04</span>When to step up to 8 ft</h2>
-      <p>Step up when you want landing on both sides of the grill, a compact fridge, or a sink. An 8 ft run is 96 in, which is the next size in this series. A good size for an outdoor kitchen is the length that holds the appliances you will actually use, plus landing space and a walkway of at least 36 in in front (NKBA).</p>
+      <p>Step up when you want landing on both sides of the grill, a compact fridge, or a sink. An 8 ft run is 96 in, which is the next size in this series. If you have a little more room still, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. A good size for an outdoor kitchen is the length that holds the appliances you will actually use, plus landing space and a walkway of at least 36 in in front (NKBA).</p>
 
       <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
       <ul className="srcs">

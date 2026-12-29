@@ -17,6 +17,7 @@
  * Links: external sources use className="link" (same class the About page uses for in-text links).
  */
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { FindBuilder, GuideLink, MaybeCalc } from "@/components/FindBuilder";
 import type { GuideBodyProps } from "./guide-links";
@@ -164,7 +165,7 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <h3>What is the best countertop for a cold climate?</h3>
       <p>One that absorbs very little water. Water left on an exterior tile surface in a cold climate will freeze, expand and eventually cause the system to fail (TileLetter), so ask for the test results in writing.</p>
       <h3>What countertop is best near the coast?</h3>
-      <p>Stainless steel needs care near salt air. ASSDA says tea staining is most common within about five kilometres of the surf and that grade 316, or equivalent, should be the minimum within that distance.</p>
+      <p>Stainless steel needs care near salt air. ASSDA says tea staining is most common within about five kilometres of the surf and that grade 316, or equivalent, should be the minimum within that distance. Cabinet doors and drawers in the same metals are compared in <GuideLink slug="outdoor-kitchen-cabinet-materials">outdoor kitchen cabinet materials</GuideLink>. For a clean-line island with porcelain counters, see <Link className="link" href="/designs/modern-outdoor-kitchen">a modern outdoor kitchen</Link>. Backsplash tile and stone are covered in <GuideLink slug="outdoor-kitchen-backsplash-height-and-materials">outdoor kitchen backsplash height and materials</GuideLink>.</p>
       <h3>Does an outdoor countertop need sealing?</h3>
       <p>See the sealing section above. Some sealers yellow or degrade in sunlight within months, per the Concrete Countertop Institute.</p>
 

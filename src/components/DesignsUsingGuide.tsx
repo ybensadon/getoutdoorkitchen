@@ -15,6 +15,9 @@ const GUIDE_EXTRAS: Record<string, { href: string; label: string }[]> = {
     { href: "/guides/l-shaped-outdoor-kitchen-dimensions", label: "L-shaped outdoor kitchen dimensions" },
     { href: "/guides/u-shaped-outdoor-kitchen-dimensions", label: "U-shaped outdoor kitchen dimensions" },
     { href: "/guides/outdoor-kitchen-electrical-requirements", label: "Outdoor kitchen electrical and GFCI requirements" },
+    { href: "/guides/what-fits-in-a-6-ft-outdoor-kitchen", label: "What fits in a 6 ft outdoor kitchen" },
+    { href: "/guides/straight-vs-l-shaped-outdoor-kitchen", label: "Straight vs L-shaped outdoor kitchen" },
+    { href: "/designs/outdoor-kitchen-against-house-wall", label: "Outdoor kitchen against the house wall" },
   ],
   "wood-fired-outdoor-kitchen": [
     { href: "/guides/outdoor-kitchen-distance-from-house-and-clearances", label: "Outdoor kitchen clearances and distance from the house" },

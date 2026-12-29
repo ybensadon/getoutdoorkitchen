@@ -26,19 +26,26 @@ const PUBLISHED = [
   "outdoor-fridge-for-outdoor-kitchen",
   "winterizing-an-outdoor-kitchen-for-cold-climates",
   "cinder-block-and-cement-board-outdoor-kitchen-framing",
+  "what-fits-in-a-6-ft-outdoor-kitchen",
+  "straight-vs-l-shaped-outdoor-kitchen",
+  "outdoor-kitchen-cabinet-materials",
+  "outdoor-kitchen-flooring-and-pavers",
+  "outdoor-kitchen-lighting-ideas",
+  "outdoor-kitchen-backsplash-height-and-materials",
+  "built-in-grill-cutout-dimensions",
 ];
 
 test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 21 cards fill 7 rows of 3, so g-fill is not needed.
+  // /guides hub: stays 3 columns; 28 cards leave one card on the last row, so g-fill spans it.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
   assert.equal(guidesHubGridClass(13), "g g3 g-fill");
-  assert.equal(guidesHubGridClass(guides.length), "g g3");
-  assert.equal(guides.length % 3, 0);
+  assert.equal(guidesHubGridClass(guides.length), "g g3 g-fill");
+  assert.equal(guides.length % 3, 1);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -84,23 +91,47 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-fridge-for-outdoor-kitchen": ["Outdoor Kitchen Refrigerators: Ratings & Sizing", "Outdoor fridge for an outdoor kitchen: why indoor mini-fridges fail, 24 in cut-outs, front venting, GFCI circuits, and when a drop-in cooler is enough."],
     "winterizing-an-outdoor-kitchen-for-cold-climates": ["Winterizing an Outdoor Kitchen for Cold Climates", "Winterize an outdoor kitchen: drain sinks and ice makers, shut gas, choose covers, and pick freeze-thaw counters and 304 vs 316 stainless."],
     "cinder-block-and-cement-board-outdoor-kitchen-framing": ["Cinder Block vs Cement Board Outdoor Framing", "Cinder block vs steel stud and cement board outdoor kitchen framing, plus modular kits: deck weight, vents, fire resistance, stucco and stone."],
+    "what-fits-in-a-6-ft-outdoor-kitchen": ["What Fits in a 6-Ft Outdoor Kitchen?", "What fits in a 6 ft outdoor kitchen: one grill and landing space, a drop-in cooler or side burner, counter height and depth, and when to step up to 8 ft."],
+    "straight-vs-l-shaped-outdoor-kitchen": ["Straight vs L-Shaped Outdoor Kitchen", "Straight vs L-shaped outdoor kitchen: patio size, zones, corner cabinet depth, seating, and when a U-shape fits. Designer presets for each footprint."],
+    "outdoor-kitchen-cabinet-materials": ["Outdoor Kitchen Cabinet Materials Compared", "Outdoor kitchen cabinets: 304 vs 316 stainless, polymer, powder-coat and masonry, waterproofing, coastal corrosion, modular kits and door sizing."],
+    "outdoor-kitchen-flooring-and-pavers": ["Outdoor Kitchen Flooring & Pavers Guide", "Outdoor kitchen flooring: pavers, stamped concrete, porcelain, stone and deck boards, plus building an island on existing pavers vs a slab."],
+    "outdoor-kitchen-lighting-ideas": ["Outdoor Kitchen Lighting Ideas & Layers", "Outdoor kitchen lighting: task lights over grill and prep, under-counter LED, pendants, wet-location ratings, GFCI protection and circuit planning."],
+    "outdoor-kitchen-backsplash-height-and-materials": ["Outdoor Kitchen Backsplash Height Guide", "Outdoor kitchen backsplash height and materials: grill vs prep walls, raised bar splashes, tile, stone and stainless, heat, grease and clearances."],
+    "built-in-grill-cutout-dimensions": ["Built-In Grill Cutout Dimensions Guide", "Built-in grill cutout dimensions and island openings: size class vs the spec sheet, insulated jackets, vent panels, side-burner and drawer cut-outs."],
   };
   for (const g of renderableGuides()) {
-    const updatedOnDec28 = new Set([
+    const updatedOnDec29 = new Set([
       "planning-your-outdoor-kitchen-layout",
+      "outdoor-kitchen-countertop-materials",
+      "outdoor-kitchen-on-a-deck",
       "outdoor-kitchen-counter-height-and-depth",
       "what-fits-in-an-8-ft-outdoor-kitchen",
-      "what-fits-in-a-10-ft-outdoor-kitchen",
-      "what-fits-in-a-16-ft-outdoor-kitchen",
+      "what-fits-in-a-12-ft-outdoor-kitchen",
       "outdoor-kitchen-distance-from-house-and-clearances",
       "outdoor-kitchen-electrical-requirements",
-      "outdoor-kitchen-plumbing-and-sink-guide",
       "outdoor-kitchen-gas-line-and-fuel-guide",
+      "l-shaped-outdoor-kitchen-dimensions",
+      "u-shaped-outdoor-kitchen-dimensions",
+      "outdoor-kitchen-vent-hood-and-cover-guide",
+      "winterizing-an-outdoor-kitchen-for-cold-climates",
+      "cinder-block-and-cement-board-outdoor-kitchen-framing",
+      "what-fits-in-a-6-ft-outdoor-kitchen",
+      "straight-vs-l-shaped-outdoor-kitchen",
+      "outdoor-kitchen-cabinet-materials",
+      "outdoor-kitchen-flooring-and-pavers",
+      "outdoor-kitchen-lighting-ideas",
+      "outdoor-kitchen-backsplash-height-and-materials",
+      "built-in-grill-cutout-dimensions",
+    ]);
+    const updatedOnDec28 = new Set([
+      "what-fits-in-a-10-ft-outdoor-kitchen",
+      "what-fits-in-a-16-ft-outdoor-kitchen",
+      "outdoor-kitchen-plumbing-and-sink-guide",
       "do-you-need-a-permit-for-an-outdoor-kitchen",
       "outdoor-fridge-for-outdoor-kitchen",
-      "cinder-block-and-cement-board-outdoor-kitchen-framing",
     ]);
-    assert.equal(g.updated, updatedOnDec28.has(g.slug) ? "2026-12-28" : "2026-12-24", g.slug);
+    const expectedDate = updatedOnDec29.has(g.slug) ? "2026-12-29" : updatedOnDec28.has(g.slug) ? "2026-12-28" : "2026-12-24";
+    assert.equal(g.updated, expectedDate, g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);
     assert.ok(g.seoTitle.length <= TITLE_MAX, g.seoTitle);

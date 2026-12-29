@@ -15,6 +15,10 @@ import {
   LSHAPE_TOC, LShapeGuideBody, PERMIT_TOC, PermitGuideBody, WINTER_TOC, WinterGuideBody,
 } from "./batch-guides-1224";
 import { U_SHAPE_TOC, UShapeGuideBody } from "./u-shaped-outdoor-kitchen-dimensions";
+import {
+  CABINET_TOC, CabinetGuideBody, CUT_TOC, CutGuideBody, FIT_6_TOC, Fit6GuideBody, FLOOR_TOC, FloorGuideBody,
+  LIGHT_TOC, LightGuideBody, SPLASH_TOC, SplashGuideBody, STRAIGHT_TOC, StraightGuideBody,
+} from "./batch-guides-1229";
 import type { PhotoKey } from "@/lib/photos";
 
 export type TocItem = { id: string; label: string };
@@ -45,7 +49,7 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
     ),
     lede: "Where the fire goes, where the food lands, what is stored where, and how guests move around it. Get this right and every cook feels easy.",
     crumbLabel: "Layout",
-    readTime: "7 minutes",
+    readTime: "9 minutes",
     level: "Beginner",
     photo: "ok_island",
     photoAlt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof",
@@ -132,5 +136,12 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
   "outdoor-fridge-for-outdoor-kitchen": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen refrigerators: ratings, sizing and <i>cut-outs.</i></>, lede: "An indoor mini-fridge is not built for a patio. Here is what an outdoor-rated fridge needs: a cut-out, venting, a GFCI circuit, and when a cooler is enough.", crumbLabel: "Outdoor fridges", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill and drawers in a stone-topped outdoor kitchen island", toc: FRIDGE_TOC, Body: FridgeGuideBody },
   "winterizing-an-outdoor-kitchen-for-cold-climates": { eyebrow: "Guide · Materials", h1: <>Winterizing an outdoor kitchen for cold <i>climates.</i></>, lede: "Get the water out, shut the gas, and pick counters and stainless that can live through freeze and thaw.", crumbLabel: "Winterizing", readTime: "6 minutes", level: "Beginner", photo: "ok_pergola", photoAlt: "A wooden bench sitting under a wooden pergola", toc: WINTER_TOC, Body: WinterGuideBody },
   "cinder-block-and-cement-board-outdoor-kitchen-framing": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen framing: cinder block vs cement <i>board.</i></>, lede: "Block, steel studs with cement board, or a modular kit. Here is how they compare on weight, fire resistance, vents and finish.", crumbLabel: "Framing", readTime: "6 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill in an outdoor kitchen island", toc: FRAME_TOC, Body: FrameGuideBody },
+  "what-fits-in-a-6-ft-outdoor-kitchen": { eyebrow: "Guide · Planning", h1: <>What fits in a <i>6 ft</i> outdoor kitchen?</>, lede: "A 6 ft run is 72 in of counter. Here is what it holds, the landing space and counter sizes to check, and when to step up to 8 ft.", crumbLabel: "6 ft kitchen", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill in an outdoor kitchen island", toc: FIT_6_TOC, Body: Fit6GuideBody },
+  "straight-vs-l-shaped-outdoor-kitchen": { eyebrow: "Guide · Planning", h1: <>Straight vs L-shaped outdoor kitchen: which <i>footprint</i> fits?</>, lede: "A straight run, an L-shape and a U-shape use the patio differently. Here is how they compare on size, zones, corners and seating.", crumbLabel: "Straight vs L", readTime: "6 minutes", level: "Beginner", photo: "ok_bar", photoAlt: "Outdoor kitchen with a bar counter and wooden stools", toc: STRAIGHT_TOC, Body: StraightGuideBody },
+  "outdoor-kitchen-cabinet-materials": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen cabinet materials: stainless vs polymer vs <i>masonry.</i></>, lede: "304 and 316 stainless, polymer, powder-coat and masonry islands with access doors. Here is how they compare on weather, the coast, and door and drawer sizing.", crumbLabel: "Cabinet materials", readTime: "6 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill and drawers in a stone-topped outdoor kitchen island", toc: CABINET_TOC, Body: CabinetGuideBody },
+  "outdoor-kitchen-flooring-and-pavers": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen flooring and pavers: what holds up under a <i>grill.</i></>, lede: "Pavers, concrete, porcelain, stone and deck boards each have a job under an outdoor kitchen. Here is what to ask, and when existing pavers can carry an island.", crumbLabel: "Flooring and pavers", readTime: "6 minutes", level: "Beginner", photo: "ok_pool", photoAlt: "Outdoor kitchen with a stone counter and gas hob beside a timber deck and pool", toc: FLOOR_TOC, Body: FloorGuideBody },
+  "outdoor-kitchen-lighting-ideas": { eyebrow: "Guide · Utilities", h1: <>Outdoor kitchen lighting: task, under-counter and <i>ambient.</i></>, lede: "Light the grate and the board, wash the cabinet faces, and keep guests able to see the bar. Here is a layered plan, with GFCI and wet-location notes.", crumbLabel: "Lighting", readTime: "5 minutes", level: "Beginner", photo: "ok_pergola", photoAlt: "A wooden bench sitting under a wooden pergola", toc: LIGHT_TOC, Body: LightGuideBody },
+  "outdoor-kitchen-backsplash-height-and-materials": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen backsplash: height, materials and <i>heat.</i></>, lede: "The grill sets the backsplash height. Here is how that differs from a prep wall, a raised bar splash, and tile, stone or stainless.", crumbLabel: "Backsplash", readTime: "5 minutes", level: "Beginner", photo: "ok_covered", photoAlt: "A covered patio with a grill and a table", toc: SPLASH_TOC, Body: SplashGuideBody },
+  "built-in-grill-cutout-dimensions": { eyebrow: "Guide · Planning", h1: <>Built-in grill cutout dimensions and island <i>openings.</i></>, lede: "The island opening is not the cooking-grate width. Here is how cut-out width, depth and height relate to grill size class, and why the spec sheet decides.", crumbLabel: "Grill cut-outs", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill in an outdoor kitchen island", toc: CUT_TOC, Body: CutGuideBody },
 };
 

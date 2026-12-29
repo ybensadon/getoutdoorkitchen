@@ -41,9 +41,12 @@ const PATIO: Record<string, string> = { pavers: "Pavers", concrete: "Concrete", 
 const ITEM_NAMES: Record<string, string> = {
   "built-in-gas-grill": "Built-in gas grill",
   kamado: "Kamado",
+  "pellet-grill": "Pellet grill",
   "wood-fired-pizza-oven": "Wood-fired pizza oven",
   "flat-top-plancha": "Flat-top griddle",
   "side-burner": "Side burner",
+  "power-burner": "Power burner",
+  "wok-burner": "Wok burner",
   "outdoor-refrigerator": "Outdoor refrigerator",
   "drop-in-cooler": "Drop-in cooler / ice bin",
   kegerator: "Kegerator",
@@ -60,7 +63,11 @@ const ITEM_NAMES: Record<string, string> = {
   "wine-fridge": "Wine fridge",
   "ceiling-fans": "Ceiling fan",
   lighting: "Lighting",
+  "outdoor-audio": "Outdoor speakers",
   "fire-pit-cooking-table": "Fire pit table",
+  "log-and-pellet-storage": "Log and pellet storage",
+  "pergola-roof-cover": "Pergola / roof cover",
+  "outdoor-fireplace": "Outdoor fireplace",
 };
 
 function ItemRange({ id }: { id: string }) {

@@ -273,7 +273,7 @@ export function LShapeGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A useful outdoor work triangle is grill, landing or prep, and sink or fridge. Put cooking on one leg and serving on the other so guests are not standing in the cook&apos;s aisle. The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers zones and smoke.</p>
 
       <h2 id="upgrade"><span className="n">05</span>When to upgrade to U-shaped or galley</h2>
-      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L. For the three runs and the gap between the legs, see <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped outdoor kitchen dimensions</GuideLink>.</p>
+      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L. For the three runs and the gap between the legs, see <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped outdoor kitchen dimensions</GuideLink>. To compare a straight run with an L-shape before you pick a corner, see <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped outdoor kitchen</GuideLink>.</p>
 
       <h2 id="designs"><span className="n">06</span>Designs to start from</h2>
       <ul className="srcs">
@@ -395,6 +395,9 @@ export function HoodGuideBody({ showCalculator }: GuideBodyProps) {
       <ul className="srcs">
         <li><DesignLink slug="covered-pergola-grill-and-fireplace" />: grill under a pergola, with a vent hood in the designer load.</li>
         <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: covered lanai run with a vent hood, fan and lighting.</li>
+        <li><DesignLink slug="outdoor-kitchen-against-house-wall" />: grill under a hood against the house wall.</li>
+        <li><DesignLink slug="wok-burner-outdoor-kitchen-station" />: high flame that wants the overhead clearance in the burner manual.</li>
+        <li><DesignLink slug="outdoor-kitchen-under-deck" />: grill under a deck ceiling, with a vent hood.</li>
       </ul>
       <p>The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers smoke and wind. Open the <Link className="link" href="/#designer">kitchen designer</Link> or price a hood in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
@@ -522,7 +525,7 @@ export function WinterGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="covered-pergola-grill-and-fireplace" />: grill under a pergola, with a fireplace and patio heater.</li>
         <li><DesignLink slug="backyard-grill-and-fire-pit-lounge" />: grill island and fire-pit seating for cooler evenings.</li>
       </ul>
-      <p>Open the <Link className="link" href="/#designer">kitchen designer</Link> or see <Link className="link" href="/guides">all guides</Link>.</p>
+      <p>Store tools by zone before you close the kitchen for winter: see section 04 of the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. Open the <Link className="link" href="/#designer">kitchen designer</Link> or see <Link className="link" href="/guides">all guides</Link>.</p>
 
       <h2 id="faq"><span className="n">06</span>Winterizing questions</h2>
       <h3>How do I winterize an outdoor kitchen sink?</h3>
@@ -586,7 +589,9 @@ export function FrameGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: 8 ft concrete-block island with stucco.</li>
         <li><DesignLink slug="small-deck-grill-and-prep-station" />: 8 ft modular island on a deck.</li>
         <li><DesignLink slug="kamado-charcoal-grill-and-prep-station" />: 12 ft masonry run with a kamado and gas grill.</li>
+        <li><DesignLink slug="rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill" />: stone veneer over block, with charcoal and gas grills.</li>
       </ul>
+      <p>Cabinet doors and drawers that sit in those frames are compared in <GuideLink slug="outdoor-kitchen-cabinet-materials">outdoor kitchen cabinet materials</GuideLink>. The floor under a block island is covered in <GuideLink slug="outdoor-kitchen-flooring-and-pavers">outdoor kitchen flooring and pavers</GuideLink>. Grill openings come from the spec sheet: see <GuideLink slug="built-in-grill-cutout-dimensions">built-in grill cutout dimensions</GuideLink>.</p>
       <p>Open the <Link className="link" href="/#designer">kitchen designer</Link> or price block and kits in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
       <h2 id="cost"><span className="n">08</span>What framing parts cost</h2>

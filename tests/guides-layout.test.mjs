@@ -33,19 +33,20 @@ const PUBLISHED = [
   "outdoor-kitchen-lighting-ideas",
   "outdoor-kitchen-backsplash-height-and-materials",
   "built-in-grill-cutout-dimensions",
+  "galley-outdoor-kitchen-dimensions",
 ];
 
 test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 28 cards leave one card on the last row, so g-fill spans it.
+  // /guides hub: stays 3 columns; 29 cards leave two cards on the last row.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
   assert.equal(guidesHubGridClass(13), "g g3 g-fill");
-  assert.equal(guidesHubGridClass(guides.length), "g g3 g-fill");
-  assert.equal(guides.length % 3, 1);
+  assert.equal(guidesHubGridClass(guides.length), "g g3");
+  assert.equal(guides.length % 3, 2);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -70,6 +71,7 @@ test("published guide seo titles and descriptions fit the result limits", () => 
   assert.match(page, /absoluteTitle: !!g\.seoTitle/);
   assert.match(page, /description: g\.seoDescription \?\? g\.description \?\? g\.summary/);
   const expected = {
+    "galley-outdoor-kitchen-dimensions": ["Galley Outdoor Kitchen Dimensions & Clearances", "Galley outdoor kitchen dimensions: 42 to 48 in aisles, overall patio size, what fits in 12, 16 and 20 ft, bar seating and utilities."],
     "planning-your-outdoor-kitchen-layout": ["Outdoor Kitchen Layout: How to Plan and Organize It", "How to plan and organize an outdoor kitchen: 5 layouts, four zones, what to store in each, aisles, landing space, wind, smoke and utilities."],
     "wood-fired-outdoor-kitchen": ["Wood-Fired Outdoor Kitchen: Ovens, Grills & Clearances", "Plan a wood-fired outdoor kitchen: pizza oven and wood grill clearances from maker manuals, a noncombustible base, chimney, smoke, firewood and burn rules."],
     "outdoor-kitchen-counter-height-and-depth": ["Outdoor Kitchen Counter Height, Depth & Dimensions", "Outdoor kitchen counter height, depth and island dimensions from maker specs and NKBA: cabinets, grill cut-outs, bar knee space, backsplash, aisles."],
@@ -101,6 +103,7 @@ test("published guide seo titles and descriptions fit the result limits", () => 
   };
   for (const g of renderableGuides()) {
     const updatedOnDec29 = new Set([
+      "galley-outdoor-kitchen-dimensions",
       "planning-your-outdoor-kitchen-layout",
       "outdoor-kitchen-countertop-materials",
       "outdoor-kitchen-on-a-deck",

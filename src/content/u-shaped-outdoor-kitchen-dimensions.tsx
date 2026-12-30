@@ -240,7 +240,7 @@ export function UShapeGuideBody({ showCalculator }: GuideBodyProps) {
           </tbody>
         </table>
       </div>
-      <p>The <GuideLink slug="l-shaped-outdoor-kitchen-dimensions">L-shaped dimensions guide</GuideLink> compares 8x8, 10x8 and 12x8 ft L-shapes and explains when to move up to a U or galley. To compare a straight run with an L-shape first, see <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped outdoor kitchen</GuideLink>.</p>
+      <p>The <GuideLink slug="l-shaped-outdoor-kitchen-dimensions">L-shaped dimensions guide</GuideLink> compares 8x8, 10x8 and 12x8 ft L-shapes and explains when to move up to a U or galley. To compare a straight run with an L-shape first, see <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped outdoor kitchen</GuideLink>. If you prefer a kitchen that is open at both ends, see <GuideLink slug="galley-outdoor-kitchen-dimensions">how much patio two parallel runs need</GuideLink>.</p>
 
       <h2 id="util"><span className="n">08</span>Utilities and clearances checklist</h2>
       <ul className="check">

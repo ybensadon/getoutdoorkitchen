@@ -174,7 +174,7 @@ export function Fit16GuideBody({ showCalculator }: GuideBodyProps) {
           </tbody>
         </table>
       </div>
-      <p>Stepping down? See <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink> and <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>. The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> compares all five layouts.</p>
+      <p>Stepping down? See <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink> and <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>. The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> compares all five layouts. You can also <GuideLink slug="galley-outdoor-kitchen-dimensions">split 16 ft into two 8 ft runs</GuideLink> that face each other.</p>
 
       <h2 id="add"><span className="n">03</span>Add up the parts</h2>
       <p>The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter dimensions guide</GuideLink> explains that a run length is the sum of its cabinets. For a first estimate of a 16 ft run, add:</p>
@@ -202,6 +202,7 @@ export function Fit16GuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: L-shaped grill, sink and bar seating.</li>
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: L-shaped poolside grill and cocktail bar.</li>
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: two-wall galley with a cook wall and serving island.</li>
+        <li><DesignLink slug="brick-outdoor-kitchen">Red-Brick Supper Club</DesignLink>: a straight 16 ft brick and granite run with four bar seats.</li>
       </ul>
       <p>Open the <Link className="link" href="/#designer">kitchen designer</Link>, see <Link className="link" href="/designs">all kitchen designs</Link>, or price a plan in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
@@ -273,7 +274,7 @@ export function LShapeGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A useful outdoor work triangle is grill, landing or prep, and sink or fridge. Put cooking on one leg and serving on the other so guests are not standing in the cook&apos;s aisle. The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers zones and smoke.</p>
 
       <h2 id="upgrade"><span className="n">05</span>When to upgrade to U-shaped or galley</h2>
-      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L. For the three runs and the gap between the legs, see <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped outdoor kitchen dimensions</GuideLink>. To compare a straight run with an L-shape before you pick a corner, see <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped outdoor kitchen</GuideLink>.</p>
+      <p>Stay with an L-shape when you have a corner and want guests on the outside of the return. Move to a U-shape when you need a third run and can give the gap between the legs a work aisle: NKBA asks for 42 in for one cook and 48 in for two. A galley is two parallel runs with the same aisle between them. Both need more floor space than an L. For the three runs and the gap between the legs, see <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped outdoor kitchen dimensions</GuideLink>. To compare a straight run with an L-shape before you pick a corner, see <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped outdoor kitchen</GuideLink>. Before <GuideLink slug="galley-outdoor-kitchen-dimensions">planning two facing counter runs</GuideLink>, measure the aisle and the walkways around it.</p>
 
       <h2 id="designs"><span className="n">06</span>Designs to start from</h2>
       <ul className="srcs">
@@ -518,7 +519,7 @@ export function WinterGuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="materials"><span className="n">04</span>Freeze-thaw materials: counters and stainless</h2>
       <p>TileLetter says water left on an exterior tile surface in a cold climate will freeze, expand and eventually cause the system to fail. Porcelain that meets ANSI A137.1 (0.50% absorption or less) is the tile the same source calls safe in exterior freeze-thaw locations. Ask for ASTM C373 absorption and C1026 freeze-thaw results. Granite is natural stone: ask the supplier whether the slab is rated for exterior use.</p>
-      <p>Danver&apos;s outdoor cabinets are standard 304 stainless, with 316 marine grade as an upgrade. ASSDA says to use 316 or better near surf. Cold itself is not the salt problem; splash, melt water and de-icing salts still argue for a grade the maker rates for your site. Compare tops in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>.</p>
+      <p>Danver&apos;s outdoor cabinets are standard 304 stainless, with 316 marine grade as an upgrade. ASSDA says to use 316 or better near surf. Cold itself is not the salt problem; splash, melt water and de-icing salts still argue for a grade the maker rates for your site. Compare tops in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>. If you are planning a brick finish, check the brick grade as well as the counter: see the notes in <Link className="link" href="/designs/brick-outdoor-kitchen">Red-Brick Supper Club</Link>.</p>
 
       <h2 id="designs"><span className="n">05</span>Designs used past summer</h2>
       <ul className="srcs">
@@ -561,7 +562,7 @@ export function FrameGuideBody({ showCalculator }: GuideBodyProps) {
       <p className="big">An outdoor kitchen island needs a frame that will not burn, can carry the appliances, and suits the floor under it. Three common approaches are a concrete-block (cinder block) core, galvanized steel studs with cement board, and a factory modular frame. Napoleon&apos;s built-in manual says the cabinet frame, cabinet and countertop must be noncombustible, names materials such as steel studs, cement board, ceramic tile and marble, and says not to use wood or drywall.</p>
 
       <h2 id="block"><span className="n">02</span>Cinder block outdoor kitchens</h2>
-      <p>A block core is the DIY path many 8 ft islands use. The calculator prices 8x8x16 concrete block and mason time for the core; veneer, stucco and stone finish hours have no public source, so the finish is Get a quote. Block is heavy. That is fine on a slab or well-built paver base, and a problem on a deck until the framing is checked. Draw the footprint with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the core is laid.</p>
+      <p>A block core is the DIY path many 8 ft islands use. The calculator prices 8x8x16 concrete block and mason time for the core; veneer, stucco and stone finish hours have no public source, so the finish is Get a quote. Block is heavy. That is fine on a slab or well-built paver base, and a problem on a deck until the framing is checked. Draw the footprint with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the core is laid. For an example, see <Link className="link" href="/designs/brick-outdoor-kitchen">a block-core kitchen finished in brick</Link>.</p>
       <p>Leave the ventilation openings the grill manual asks for. Napoleon asks for at least 10 sq in of ventilation on each end of the cabinet.</p>
 
       <h2 id="stud"><span className="n">03</span>Steel studs and cement board</h2>

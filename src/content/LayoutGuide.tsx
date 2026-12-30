@@ -221,7 +221,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <h3>How do I plan an outdoor kitchen?</h3>
       <p>Start with what you cook, walk the site at dinner time, choose one of the five layouts, size the run from your appliance manuals, add aisles, and check clearances and permits. The step-by-step list above walks through each.</p>
       <h3>What is the best layout for a small outdoor kitchen?</h3>
-      <p>A straight run suits small patios and tight budgets, and a galley splits hot and cold across a walkway if you can give it enough aisle (about 94 in with 26 in cabinets, our arithmetic from published figures).</p>
+      <p>A straight run suits small patios and tight budgets, and a galley splits hot and cold across a walkway if you can give it enough aisle (about 94 in with 26 in cabinets, our arithmetic from published figures). For the full width and what each run holds, see <GuideLink slug="galley-outdoor-kitchen-dimensions">galley outdoor kitchen dimensions</GuideLink>.</p>
       <h3>How wide should the aisle be?</h3>
       <p>NKBA&apos;s checklist asks for 42 in for one cook, 48 in for two, and at least 36 in for a walkway.</p>
       <h3>Where should the grill go relative to seating?</h3>

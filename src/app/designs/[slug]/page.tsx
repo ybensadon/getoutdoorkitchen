@@ -13,6 +13,7 @@ import { COVER_LABEL, LAYOUT_LABEL, configItems, designView, rangeText, specLine
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { AI_NOTE_SHORT, SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
+import { CreatedDate } from "@/components/CreatedDate";
 import "../../designer.css";
 import "../designs.css";
 
@@ -101,6 +102,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
     name: `${d.title}: ${d.subtitle}`,
     description: d.summary,
     url: `${SITE_URL}/designs/${d.slug}`,
+    datePublished: d.publishedAt,
     dateModified: d.updatedAt,
   };
   const specs: [string, string][] = [
@@ -143,6 +145,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
           <div className="dz-summary">
             <p className="eyebrow">Curated design</p>
             <h1 className="dz-h1">{d.title}</h1>
+            <CreatedDate date={d.publishedAt} />
             <p className="dz-sub dz-sub-lg">{d.subtitle}</p>
             <p className="dz-editorial">{d.summary}</p>
             <dl className="dz-specs">

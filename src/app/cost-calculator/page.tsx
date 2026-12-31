@@ -16,7 +16,7 @@ import { indexableCityStatuses } from "@/lib/contractors";
 import { renderableGuides } from "@/content/guides";
 import { publishedDesigns } from "@/content/designs";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
-import { PAGE_UPDATED } from "@/content/page-dates";
+import { PAGE_PUBLISHED, PAGE_UPDATED } from "@/content/page-dates";
 import "./calculator.css";
 
 const CALCULATOR_TITLE = "Outdoor kitchen cost calculator";
@@ -79,6 +79,7 @@ function calculatorArticleLd(prices: PriceFile) {
     path: "/cost-calculator",
     headline: CALCULATOR_TITLE,
     description: CALCULATOR_DESCRIPTION,
+    datePublished: CALCULATOR_INDEXABLE ? PAGE_PUBLISHED["/cost-calculator"] : null,
     dateModified: dates.length ? dates[dates.length - 1] : null,
   });
 }

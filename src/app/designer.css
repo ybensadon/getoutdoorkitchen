@@ -9,6 +9,7 @@ body:has(.pg-home) img{display:block;max-width:100%}
 body:has(.pg-home) a{color:inherit}
 body:has(.pg-home) h1,body:has(.pg-home) h2,body:has(.pg-home) h3,body:has(.pg-home) h4,body:has(.pg-home) h5{margin:0;font-weight:400}
 body:has(.pg-home) p{margin:0}
+body:has(.pg-home) .created-date{margin-top:8px}
 body:has(.pg-home) button{font:inherit;color:inherit}
 body:has(.pg-home) :focus-visible{outline:none;box-shadow:var(--glow);border-radius:8px}
 body:has(.pg-home) .skip{position:absolute;left:-9999px}body:has(.pg-home) .skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px}

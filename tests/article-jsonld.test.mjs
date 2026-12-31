@@ -54,6 +54,7 @@ test("/cost-calculator renders Article JSON-LD before the existing BreadcrumbLis
   const b = src.indexOf("breadcrumbJsonLd(SITE_URL");
   assert.ok(a > 0 && b > a, "Article script present and before BreadcrumbList");
   assert.match(src, /PAGE_UPDATED\["\/cost-calculator"\]/);
+  assert.match(src, /PAGE_PUBLISHED\["\/cost-calculator"\]/);
   assert.match(src, /prices\.checkedAt/);
   assert.match(prices.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(PAGE_UPDATED["/cost-calculator"], /^\d{4}-\d{2}-\d{2}$/);
@@ -68,6 +69,7 @@ test("contractor city pages render Article JSON-LD with lastVerified, keeping Br
   const c = src.indexOf("jsonLdScript(itemList)");
   assert.ok(a > 0 && b > a && c > b);
   assert.match(src, /dateModified: p\.lastVerified/);
+  assert.match(src, /datePublished: CITY_PAGE_PUBLISHED/);
   assert.match(src, /index: p\.eligibility\.indexable/);
   assert.match(src, /WRITEUP|writeup\.disclosure/);
 });

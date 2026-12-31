@@ -429,7 +429,7 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         <li><i />Outdoor-rated boxes and cable: use weather-resistant receptacles in wet-location boxes, with a while-in-use cover in a wet location (NEC 406.9). Do not use indoor NM-B outdoors or underground. The IRC wiring-method table does not allow NM in damp or wet locations, including direct burial. Use wet-rated conductors such as THWN or THWN-2 in weatherproof conduit.</li>
         <li><i />Conduit before the base is closed: trench and sleeve the raceway before the island finish, the slab or the pavers go in. Burial depth follows NEC Table 300.5. Adding wiring later means opening the finish.</li>
       </ul>
-      <p>Have a licensed electrician verify the local adopted NEC edition and any municipal amendments before the trench is dug. This page is not a substitute for that work, and it does not collect contact details.</p>
+      <p>Have a licensed electrician verify the local adopted NEC edition and any municipal amendments before the trench is dug.</p>
 
       <h2 id="outlets"><span className="n">05</span>Outdoor outlets and covers</h2>
       <p>Use weather-resistant (WR) receptacles in wet-location boxes. In a wet location, 15 A and 20 A receptacles need a cover that stays weatherproof while a plug is inserted: a while-in-use, extra-duty outlet-box hood (NEC 406.9). Put outlets where cords do not cross the cooking area or a walkway.</p>

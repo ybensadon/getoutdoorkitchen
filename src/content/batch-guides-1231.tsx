@@ -86,7 +86,7 @@ function Sources({ items }: { items: ReactNode[] }) {
   return (
     <>
       <h2 id="sources"><span className="n">S</span>Sources</h2>
-      <p>Read from the documents already cited on this site, and checked again Dec 31, 2026. Product dimensions change by model and year, and local codes differ, so confirm with the maker&apos;s current manual and your building department before you build.</p>
+      <p>Read from the documents cited below, and checked again Dec 31, 2026. Product dimensions change by model and year, and local codes differ, so confirm with the maker&apos;s current manual and your building department before you build.</p>
       <ol className="srcs">
         {items.map((it, i) => (
           <li key={i}>{it}</li>
@@ -143,7 +143,7 @@ export function SizeGuideBody({ showCalculator }: GuideBodyProps) {
           </tbody>
         </table>
       </div>
-      <p>A 20 ft L-shape is the size of the four-fire design on this site: grill, griddle, kamado and pizza oven with landing between them. Check the manufacturer&apos;s spec sheet for cut-outs and clearances. The counter beside a built-in gas grill must be noncombustible.</p>
+      <p>A 20 ft L-shape is the size of the four-fire design: grill, griddle, kamado and pizza oven with landing between them. Check the manufacturer&apos;s spec sheet for cut-outs and clearances. The counter beside a built-in gas grill must be noncombustible.</p>
 
       <h2 id="shapes"><span className="n">03</span>When an L, a U or a galley fits better</h2>
       <p>A straight run is the simplest. An L uses a corner. A U wraps three runs around the cook. A galley is two parallel runs with an aisle between them. Compare <GuideLink slug="straight-vs-l-shaped-outdoor-kitchen">straight vs L-shaped</GuideLink>, <GuideLink slug="l-shaped-outdoor-kitchen-dimensions">L-shaped dimensions</GuideLink>, <GuideLink slug="u-shaped-outdoor-kitchen-dimensions">U-shaped dimensions</GuideLink> and <GuideLink slug="galley-outdoor-kitchen-dimensions">galley dimensions</GuideLink>. Counter height, depth, bar knee space and island size are in the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter dimensions guide</GuideLink>.</p>
@@ -210,7 +210,7 @@ export function WorthGuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Is an outdoor kitchen worth it?</h2>
-      <p className="big">It depends on how you cook outside, how long your season is, and whether the patio can take the utilities. This guide does not publish resale or return-on-investment figures. Those numbers vary by market, and this site has no sourced dataset for them. Decide from use, climate and a priced parts list, not from a promised payback.</p>
+      <p className="big">It depends on how you cook outside, how long your season is, and whether the patio can take the utilities. Resale value depends on your local market. Decide from use, climate and a priced parts list.</p>
       <p>If you already grill most weeks, a built-in run can put the grate, a landing counter and cold storage in one place. If you grill a few times a year, a freestanding grill may be enough. Price the parts in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> before you commit to masonry.</p>
 
       <h2 id="use"><span className="n">02</span>How often you would use it</h2>
@@ -220,7 +220,7 @@ export function WorthGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A short cooking season still works if the kitchen is easy to cover and start up. Cold climates need freeze-thaw counters and drained water lines (<GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink>). Hot, humid and coastal sites need materials rated for sun, moisture and salt (<GuideLink slug="outdoor-kitchen-materials-for-hot-humid-and-coastal-climates">climate materials guide</GuideLink>). A cover changes smoke and clearances; see the <GuideLink slug="outdoor-kitchen-vent-hood-and-cover-guide">vent hood and cover guide</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">04</span>What drives cost</h2>
-      <p>Cost follows the run length, the appliances, the finish, the cover, and the gas, power and water you bring to the island. Dollar figures on this site come only from the sourced price file. Unpriced work is marked Get a quote. Size the run with <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>, then price it. Permits for gas, electrical and plumbing are covered in the <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
+      <p>Cost follows the run length, the appliances, the finish, the cover, and the gas, power and water you bring to the island. Unpriced work is marked Get a quote. Size the run with <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>, then price it. Permits for gas, electrical and plumbing are covered in the <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
       <CostTable rows={[
         { id: "built-in-gas-grill", note: "Main cooker on most plans." },
         { id: "outdoor-refrigerator", note: "Needs a GFCI-protected outlet." },
@@ -239,7 +239,7 @@ export function WorthGuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="faq"><span className="n">06</span>Worth-it questions</h2>
       <h3>Does an outdoor kitchen add value to a home?</h3>
-      <p>This site does not publish resale or ROI figures. Ask a local appraiser or agent if you need a market opinion. Plan the kitchen for how you cook.</p>
+      <p>Resale value depends on your local market, so ask a local appraiser or agent if you need a market opinion. Plan the kitchen for how you cook.</p>
       <h3>Is an outdoor kitchen sink worth it?</h3>
       <p>A sink helps prep and cleanup if you can bring water and a drain, or handle the waste water. On a short run, a drop-in ice bin needs no plumbing.</p>
       {AI_LINE}
@@ -265,7 +265,7 @@ export function DiyGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Can you build your own outdoor kitchen?</h2>
       <p className="big">Yes for the island itself, if you can lay a level base, build a noncombustible frame, and follow each appliance manual. Gas, electrical and plumbing hookups are licensed work in most places. Traeger recommends a licensed contractor to build its grill into an outdoor kitchen. Napoleon says a built-in grill must be installed and serviced by a qualified installer to local codes.</p>
-      <p>Start with a compact plan such as the <DesignLink slug="budget-diy-8-ft-grill-island" />. Price parts in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. This is a scope map, not a hire-a-builder pitch.</p>
+      <p>Start with a compact plan such as the <DesignLink slug="budget-diy-8-ft-grill-island" />. Price parts in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. Use the lists below to see which jobs you can take on and which belong with a licensed trade.</p>
 
       <h2 id="diy"><span className="n">02</span>Which parts are DIY-friendly</h2>
       <ul className="check">
@@ -294,7 +294,7 @@ export function DiyGuideBody({ showCalculator }: GuideBodyProps) {
         <li>Build the frame, mark cut-outs from the spec sheets, then clad and set the top.</li>
         <li>Have the licensed trades make the final connections and inspections.</li>
       </ol>
-      <p>A first island can stay simple: see the <DesignLink slug="brick-outdoor-kitchen" /> for a longer masonry example, and the 8 ft DIY island for a short one. Time depends on the finish and the inspections; this site does not publish a single build-time figure.</p>
+      <p>A first island can stay simple: see the <DesignLink slug="brick-outdoor-kitchen" /> for a longer masonry example, and the 8 ft DIY island for a short one. Time depends on the finish and the inspections.</p>
 
       <h2 id="faq"><span className="n">05</span>DIY questions</h2>
       <h3>Can I install the gas grill myself?</h3>
@@ -323,11 +323,11 @@ export function KitsGuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Outdoor kitchen kits vs custom-built</h2>
-      <p className="big">A kit or modular island is a factory frame with a set width, depth and door layout. A custom-built kitchen is framed on site to your patio, appliances and finish. Neither path skips the grill manual, the noncombustible surround, or licensed hookups. This guide names no products and links to no retailers.</p>
+      <p className="big">A kit or modular island is a factory frame with a set width, depth and door layout. A custom-built kitchen is framed on site to your patio, appliances and finish. Neither path skips the grill manual, the noncombustible surround, or licensed hookups.</p>
       <p>Compare cabinet materials in the <GuideLink slug="outdoor-kitchen-cabinet-materials">cabinet materials guide</GuideLink>, and DIY scope in <GuideLink slug="can-you-build-your-own-outdoor-kitchen">can you build your own outdoor kitchen</GuideLink>. Size the run with <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="in"><span className="n">02</span>What a kit usually includes</h2>
-      <p>Modular island kits in the sourced price file are sold as a frame with panels, doors and a top, in a fixed length. Some listings include a grill cut-out; others do not. Read the kit sheet for the opening, the weight, and whether the top is included. The sourced range for a modular island kit is <PriceRange id="modular-island-kit" />.</p>
+      <p>Modular island kits are sold as a frame with panels, doors and a top, in a fixed length. Some listings include a grill cut-out; others do not. Read the kit sheet for the opening, the weight, and whether the top is included. The planning range for a modular island kit is <PriceRange id="modular-island-kit" />.</p>
 
       <h2 id="out"><span className="n">03</span>What a kit often leaves out</h2>
       <ul className="check">
@@ -381,7 +381,7 @@ export function StuccoGuideBody({ showCalculator }: GuideBodyProps) {
       <p>The framing guide compares block with steel studs and cement board: <GuideLink slug="cinder-block-and-cement-board-outdoor-kitchen-framing">cinder block and cement board framing</GuideLink>. Countertops are a separate choice: <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials</GuideLink>. Backsplash height behind the grill is in the <GuideLink slug="outdoor-kitchen-backsplash-height-and-materials">backsplash guide</GuideLink>.</p>
 
       <h2 id="weight"><span className="n">02</span>Weight on the frame</h2>
-      <p>Stucco is a coating. Stone veneer is heavier. The calculator prices 8x8x16 concrete block for a block core; stucco, stone veneer and brick finish hours have no public source, so those finishes are Get a quote. On a deck, have the framing checked for the weight of masonry before you clad. A modular kit is lighter than a block-and-stone island, but the deck still needs a load check.</p>
+      <p>Stucco is a coating. Stone veneer is heavier. The calculator prices 8x8x16 concrete block for a block core. Stucco, stone veneer and brick finishes are marked Get a quote. On a deck, have the framing checked for the weight of masonry before you clad. A modular kit is lighter than a block-and-stone island, but the deck still needs a load check.</p>
 
       <h2 id="weather"><span className="n">03</span>Cracks, freeze-thaw and water</h2>
       <p>Any cement finish can crack if the frame moves or water sits in the wall. Where winters freeze masonry while it is wet, ask the supplier for a grade rated for that exposure. TileLetter says porcelain that meets ANSI A137.1 (0.50% absorption or less) is safe in exterior freeze-thaw locations; that figure is for porcelain tile, not for every stucco mix. Ask the stucco or veneer maker for outdoor and freeze-thaw data in writing. Keep water off the wall with a sloped top, a drip edge, and flashing the finish maker specifies.</p>
@@ -422,14 +422,14 @@ export function MaintGuideBody({ showCalculator }: GuideBodyProps) {
   return (
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Outdoor kitchen maintenance and cleaning</h2>
-      <p className="big">Keep grease off the grate and the finish, keep water out of lines that can freeze, and check gas connections before the season starts. NFPA says to keep a grill clean by removing grease or fat buildup from the grates and the trays below, and, for propane grills, to check the gas tank for leaks. This guide is a homeowner checklist, not a repair-service listing.</p>
+      <p className="big">Keep grease off the grate and the finish, keep water out of lines that can freeze, and check gas connections before the season starts. NFPA says to keep a grill clean by removing grease or fat buildup from the grates and the trays below, and, for propane grills, to check the gas tank for leaks.</p>
       <p>Cold-climate shutdown is in the <GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink>. Counter sealing questions start in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>. Covers and hoods are in the <GuideLink slug="outdoor-kitchen-vent-hood-and-cover-guide">vent hood and cover guide</GuideLink>.</p>
 
       <h2 id="steel"><span className="n">02</span>Stainless steel care</h2>
       <p>Wipe grease with a cleaner the appliance maker allows, in the direction of the grain if the maker says so. Near salt water, ASSDA says tea staining is most common within about five kilometres of the surf; rinse salt deposits. Grade 316, or equivalent, is the minimum ASSDA names for that distance. Cabinet doors and hardware follow the same grade rule. See <GuideLink slug="outdoor-kitchen-cabinet-materials">cabinet materials</GuideLink>.</p>
 
       <h2 id="tops"><span className="n">03</span>Sealing stone and concrete tops</h2>
-      <p>Some stone and concrete tops need a sealer; porcelain and many granites may not. Use only a product the fabricator names for that slab, and recoat on the schedule the sealer maker gives. This site does not publish a single reseal interval. TileLetter covers exterior tile slope and drainage if the top is tile. Pavers under the island are in the <GuideLink slug="outdoor-kitchen-flooring-and-pavers">flooring and pavers guide</GuideLink>.</p>
+      <p>Some stone and concrete tops need a sealer; porcelain and many granites may not. Use only a product the fabricator names for that slab, and recoat on the schedule the sealer maker gives. TileLetter covers exterior tile slope and drainage if the top is tile. Pavers under the island are in the <GuideLink slug="outdoor-kitchen-flooring-and-pavers">flooring and pavers guide</GuideLink>.</p>
 
       <h2 id="gas"><span className="n">04</span>Gas leak checks</h2>
       <p>NFPA describes a soapy-water check on the hose, regulator and burner connections with the cylinder on: bubbles mean a leak, and the cylinder should be turned off at once. A built-in natural-gas line should be checked by a licensed gas fitter if you smell gas or after any work on the line. Do not use a flame to look for a leak.</p>
@@ -489,7 +489,7 @@ export function ClimateGuideBody({ showCalculator }: GuideBodyProps) {
       ]} />
 
       <h2 id="dry"><span className="n">05</span>Hot and dry climates</h2>
-      <p>A dry climate still has strong sun and, in some places, freeze at night. UV stability still matters. Freeze-thaw data matters if the site freezes while surfaces are wet. Ask the top maker for both. This site does not publish a separate dry-climate ranking beyond the countertop guide&apos;s climate notes.</p>
+      <p>A dry climate still has strong sun and, in some places, freeze at night. In hot sun, pick a top whose maker states it is UV-stable outdoors, and ask for that statement in writing. If the site freezes while surfaces are wet, ask for freeze-thaw data as well. Compare tops by climate in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>.</p>
 
       <h2 id="faq"><span className="n">06</span>Climate materials questions</h2>
       <h3>What is the best material for an outdoor kitchen in Florida?</h3>

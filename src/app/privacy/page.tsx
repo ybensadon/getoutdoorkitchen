@@ -4,7 +4,6 @@ import "@/components/coming-soon.css";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import { CreatedDate } from "@/components/CreatedDate";
 import { PAGE_PUBLISHED } from "@/content/page-dates";
 import { webPageJsonLd } from "@/lib/seo";
 
@@ -30,7 +29,6 @@ export default function Privacy() {
             <div className="t">
               <p className="eyebrow">Privacy</p>
               <h1 className="h1">Your details stay <i>yours.</i></h1>
-              <CreatedDate date={PAGE_PUBLISHED["/privacy"]} />
               <p className="lede">There are no accounts, no lead forms and no email walls on this site. You contact builders directly, and we never collect, sell or pass on your contact details.</p>
             </div>
           </div>

@@ -7,7 +7,6 @@ import { StateJump } from "@/components/StateJump";
 import { cityPath, STATE_NAMES } from "@/lib/cities";
 import { cityStatuses } from "@/lib/contractors";
 import { jsonLdScript, pageMetadata, webPageJsonLd } from "@/lib/seo";
-import { CreatedDate } from "@/components/CreatedDate";
 import { PAGE_PUBLISHED } from "@/content/page-dates";
 import { SITE_URL } from "@/lib/site";
 import { connection } from "next/server";
@@ -67,7 +66,6 @@ async function ContractorsBody() {
             <div className="t">
               <p className="eyebrow">Local builders</p>
               <h1 className="h1">Find people who build these, <i>near you.</i></h1>
-              {live.length > 0 ? <CreatedDate date={PAGE_PUBLISHED["/contractors"]} /> : null}
               <p className="lede">A short, explained list of outdoor kitchen builders for each city. No lead forms: you call or visit a builder directly, and we never pass on your details.</p>
             </div>
           </div>

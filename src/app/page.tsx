@@ -103,7 +103,7 @@ async function HomeContent({ searchParams }: { searchParams: PageProps<"/">["sea
       {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/", name: HOME_META.title, description: HOME_META.description, datePublished: PAGE_PUBLISHED["/"] }))} /> : null}
 
       {/* 1. Hero: Design your own outdoor kitchen (designer widget) + 2. Priced example designs */}
-      <Designer prices={priceTable} preview={preview} createdDate={indexable ? PAGE_PUBLISHED["/"] : null} />
+      <Designer prices={priceTable} preview={preview} />
 
       {/* 3. Pillar cards */}
       <section className="sec pillars" style={{ paddingTop: 0 }}>

@@ -9,7 +9,6 @@ import { toPriceTable } from "@/lib/price-data";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
-import { CreatedDate } from "@/components/CreatedDate";
 import { PAGE_PUBLISHED } from "@/content/page-dates";
 import { webPageJsonLd } from "@/lib/seo";
 import "../designer.css";
@@ -57,7 +56,6 @@ async function DesignsHubBody({ searchParams }: { searchParams: PageProps<"/desi
           </nav>
           <p className="eyebrow" style={{ marginTop: 18 }}>Browse kitchens</p>
           <h1 className="dz-h1">Outdoor kitchen designs</h1>
-          {indexable ? <CreatedDate date={PAGE_PUBLISHED["/designs"]} /> : null}
           <p className="lede dz-lede">
             Real, configurable layouts. Each one opens with a live 2.5D preview and a planning range from dated, sourced prices, and you can change anything in the designer.
           </p>

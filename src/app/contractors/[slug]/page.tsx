@@ -14,7 +14,6 @@ import { getLinkGate } from "@/lib/link-gate.server";
 import { categoryLabel, formatDate, formatPhone, licenseBoardName, milesFrom } from "@/lib/contractor-format";
 import { SITE_URL } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
-import { CreatedDate } from "@/components/CreatedDate";
 import { CITY_PAGE_PUBLISHED } from "@/content/page-dates";
 import "../city.css";
 
@@ -263,7 +262,6 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             <div className="l">
               <p className="eyebrow">Checked builders · {city.name}, {city.state}</p>
               <h1 className="h1">Outdoor kitchen builders in <i>{city.name}.</i></h1>
-              {p.eligibility.indexable ? <CreatedDate date={CITY_PAGE_PUBLISHED} /> : null}
               <p className="lede">A short list of builders around {city.name} whose own websites show outdoor kitchen work. Every listing shows why it&apos;s here and when we checked.</p>
             </div>
             <div className="r">

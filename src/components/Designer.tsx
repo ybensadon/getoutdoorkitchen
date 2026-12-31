@@ -5,7 +5,6 @@ import type { PriceTable } from "@/lib/estimate";
 import type { DesignerPreview } from "@/lib/designer/preview";
 // plain JS engine ported from the approved mock
 import { createDesigner } from "@/lib/designer/engine.js";
-import { CreatedDate } from "@/components/CreatedDate";
 
 const ARROW = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -14,7 +13,7 @@ const ARROW = (
 );
 
 /** Hero designer: server-rendered default state, then the ported mock engine makes it interactive. */
-export function Designer({ prices, preview, createdDate }: { prices: PriceTable; preview: DesignerPreview; createdDate?: string | null }) {
+export function Designer({ prices, preview }: { prices: PriceTable; preview: DesignerPreview }) {
   useEffect(() => {
     const engine = createDesigner(prices, {});
     return () => engine.destroy();
@@ -31,7 +30,6 @@ export function Designer({ prices, preview, createdDate }: { prices: PriceTable;
                 <br />
                 <i>outdoor kitchen</i>
               </h1>
-              {createdDate ? <CreatedDate date={createdDate} /> : null}
               <p className="lede">Plan how it works, choose how it looks, and see what it could cost, all in one live design that updates as you go.</p>
             </div>
             <ul className="pillars3" aria-label="Function, design and cost">

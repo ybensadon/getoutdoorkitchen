@@ -21,12 +21,16 @@ const { webPageJsonLd } = await import("../src/lib/seo.ts");
 
 const read = (p) => fs.readFileSync(new URL("../" + p, import.meta.url), "utf8");
 
-const INDEXABLE_TEMPLATES = [
-  "src/app/page.tsx",
-  "src/app/guides/page.tsx",
+const CONTENT_TEMPLATES = [
   "src/app/guides/[slug]/page.tsx",
-  "src/app/designs/page.tsx",
   "src/app/designs/[slug]/page.tsx",
+];
+
+const NO_VISIBLE_CREATED = [
+  "src/app/page.tsx",
+  "src/components/Designer.tsx",
+  "src/app/guides/page.tsx",
+  "src/app/designs/page.tsx",
   "src/app/about/page.tsx",
   "src/app/cost-calculator/page.tsx",
   "src/app/contractors/page.tsx",
@@ -34,14 +38,24 @@ const INDEXABLE_TEMPLATES = [
   "src/app/contractors/how-we-choose/page.tsx",
   "src/app/privacy/page.tsx",
   "src/app/photo-credits/page.tsx",
-];
-
-const NO_DATE_TEMPLATES = [
   "src/app/recipes/page.tsx",
   "src/app/recipes/[slug]/page.tsx",
   "src/app/recipes/method/[method]/page.tsx",
   "src/app/not-found.tsx",
   "src/app/ideas/page.tsx",
+];
+
+const JSONLD_PUBLISHED = [
+  ["src/app/page.tsx", /datePublished: PAGE_PUBLISHED\["\/"\]/],
+  ["src/app/guides/page.tsx", /datePublished: PAGE_PUBLISHED\["\/guides"\]/],
+  ["src/app/designs/page.tsx", /datePublished: PAGE_PUBLISHED\["\/designs"\]/],
+  ["src/app/about/page.tsx", /datePublished: PAGE_PUBLISHED\["\/about"\]/],
+  ["src/app/cost-calculator/page.tsx", /datePublished: CALCULATOR_INDEXABLE \? PAGE_PUBLISHED\["\/cost-calculator"\] : null/],
+  ["src/app/contractors/page.tsx", /datePublished: PAGE_PUBLISHED\["\/contractors"\]/],
+  ["src/app/contractors/[slug]/page.tsx", /datePublished: CITY_PAGE_PUBLISHED/],
+  ["src/app/contractors/how-we-choose/page.tsx", /datePublished: PAGE_PUBLISHED\["\/contractors\/how-we-choose"\]/],
+  ["src/app/privacy/page.tsx", /datePublished: PAGE_PUBLISHED\["\/privacy"\]/],
+  ["src/app/photo-credits/page.tsx", /datePublished: PAGE_PUBLISHED\["\/photo-credits"\]/],
 ];
 
 test("formatCreatedDate uses Month D, YYYY from a stored day, never a clock date", () => {
@@ -86,38 +100,35 @@ test("every renderable guide keeps its existing publishedAt and every design has
   assert.equal(designs.find((d) => d.slug === "corner-outdoor-kitchen").publishedAt, "2026-12-31");
 });
 
-test("indexable templates put CreatedDate under the H1 and do not show Updated", () => {
-  for (const file of INDEXABLE_TEMPLATES) {
+test("guide and design pages put CreatedDate under the H1 and do not show Updated", () => {
+  for (const file of CONTENT_TEMPLATES) {
     const src = read(file);
-    if (file === "src/app/page.tsx") assert.match(src, /createdDate=\{indexable \? PAGE_PUBLISHED\["\/"\] : null\}/, file);
-    else assert.match(src, /CreatedDate/, file);
+    assert.match(src, /CreatedDate/, file);
     assert.doesNotMatch(src, /Updated/, file);
     assert.doesNotMatch(src, /· Updated/, file);
   }
-  const designer = read("src/components/Designer.tsx");
-  assert.match(designer, /createdDate \? <CreatedDate date=\{createdDate\} \/> : null/);
   const guide = read("src/app/guides/[slug]/page.tsx");
   assert.match(guide, /<h1 className="h1" style=\{\{ marginTop: 14 \}\}>\{body\.h1\}<\/h1>\s*<CreatedDate date=\{g\.publishedAt\} \/>/);
   assert.doesNotMatch(guide, /<small>Updated<\/small>/);
   assert.match(guide, /datePublished: g\.publishedAt|g\.publishedAt \? \{ datePublished: g\.publishedAt \}/);
   assert.match(guide, /dateModified: g\.updated/);
   const design = read("src/app/designs/[slug]/page.tsx");
+  assert.match(design, /<h1 className="dz-h1">\{d\.title\}<\/h1>\s*<CreatedDate date=\{d\.publishedAt\} \/>/);
   assert.match(design, /datePublished: d\.publishedAt/);
   assert.match(design, /dateModified: d\.updatedAt/);
 });
 
-test("noindex and user-generated templates do not render CreatedDate", () => {
-  for (const file of NO_DATE_TEMPLATES) {
+test("hubs and other non-content pages keep JSON-LD datePublished and have no visible Created line", () => {
+  for (const file of NO_VISIBLE_CREATED) {
     const src = read(file);
     assert.doesNotMatch(src, /CreatedDate/, file);
     assert.doesNotMatch(src, /Created </, file);
+    assert.doesNotMatch(src, /<small>Updated<\/small>|Last updated/, file);
   }
-  const home = read("src/app/page.tsx");
-  assert.match(home, /createdDate=\{indexable \? PAGE_PUBLISHED\["\/"\] : null\}/);
-  const hub = read("src/app/designs/page.tsx");
-  assert.match(hub, /indexable \? <CreatedDate date=\{PAGE_PUBLISHED\["\/designs"\]\} \/> : null/);
-  const city = read("src/app/contractors/[slug]/page.tsx");
-  assert.match(city, /p\.eligibility\.indexable \? <CreatedDate date=\{CITY_PAGE_PUBLISHED\} \/> : null/);
+  for (const [file, re] of JSONLD_PUBLISHED) assert.match(read(file), re, file);
+  assert.match(read("src/app/cost-calculator/page.tsx"), /dateModified: dates\.length \? dates\[dates\.length - 1\] : null/);
+  assert.match(read("src/app/contractors/[slug]/page.tsx"), /dateModified: p\.lastVerified/);
+  assert.match(read("src/app/designs/[slug]/page.tsx"), /dateModified: d\.updatedAt/);
 });
 
 test("webPageJsonLd adds datePublished and leaves dateModified out unless given", () => {

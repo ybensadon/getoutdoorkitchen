@@ -36,7 +36,7 @@ test("homepage: designer hero, H1, section order, no photo-render chip, no email
   const designer = read("src/components/Designer.tsx");
   assert.match(designer, /Design your own/);
   assert.match(designer, /<i>outdoor kitchen<\/i>/);
-  assert.match(page, /<Designer prices=\{priceTable\} preview=\{preview\} createdDate=\{indexable \? PAGE_PUBLISHED\["\/"\] : null\} \/>/);
+  assert.match(page, /<Designer prices=\{priceTable\} preview=\{preview\} \/>/);
   const order = ["<Designer ", "sec pillars", "Pick your flame", "Outdoor kitchen guides", 'className="builders"'].map((k) => page.indexOf(k));
   assert.doesNotMatch(designer, /Build an outdoor kitchen ·/);
   assert.doesNotMatch(designer, /no sign-up/);

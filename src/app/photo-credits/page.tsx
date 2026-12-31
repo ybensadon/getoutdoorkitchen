@@ -4,7 +4,6 @@ import { PHOTOS, photographerUrl, unsplashUrl, UTM } from "@/lib/photos";
 import { allLivePhotos, providerHome, providerName } from "@/lib/db-photos";
 import "@/components/coming-soon.css";
 import { pageMetadata, webPageJsonLd, jsonLdScript } from "@/lib/seo";
-import { CreatedDate } from "@/components/CreatedDate";
 import { PAGE_PUBLISHED } from "@/content/page-dates";
 import { SITE_URL } from "@/lib/site";
 
@@ -30,7 +29,6 @@ export default async function PhotoCredits() {
             <div className="t">
               <p className="eyebrow">Photo credits</p>
               <h1 className="h1">The photographers <i>behind the fire.</i></h1>
-              <CreatedDate date={PAGE_PUBLISHED["/photo-credits"]} />
               <p className="lede">
                 Every photo on this site is licensed and credited on the image itself. Photos via <a className="link" href={unsplashUrl} rel="noopener">Unsplash</a> (<a className="link" href="https://unsplash.com/license" rel="noopener">Unsplash License</a>) and <a className="link" href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a className="link" href="https://pixabay.com/service/license-summary/" rel="noopener">Pixabay Content License</a>). These licensed photos are chosen automatically, and each one carries full credit to its photographer and source.
               </p>

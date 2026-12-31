@@ -170,7 +170,7 @@ export function GalleyGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What dimensions does a galley outdoor kitchen need?</h2>
       <p className="big">A galley outdoor kitchen is two parallel runs facing each other, with the cook working in the aisle between them. NKBA&apos;s checklist asks for a work aisle of 42 in for one cook and 48 in for two. With 26 in deep cabinets on both sides, that is 26 + 42 + 26 = <b>94 in</b> (7 ft 10 in) across the outside for one cook, or 26 + 48 + 26 = <b>100 in</b> (8 ft 4 in) for two. Those totals are our arithmetic; the 26 in depth is Blue Sky Outdoor Living&apos;s standard cabinet.</p>
-      <p>That width stays the same whether the galley is short or long. What changes with linear footage is the length of each run and the appliances it holds. In the homepage designer, a galley&apos;s linear footage is split into two equal runs.</p>
+      <p>That width stays the same whether the galley is short or long. What changes with linear footage is the length of each run and the appliances it holds. In the homepage designer, a galley&apos;s linear footage is split into two equal runs. To compare this shape with other sizes, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="plan"><span className="n">02</span>A 16 ft galley outdoor kitchen, drawn</h2>
       <figure className="zones">

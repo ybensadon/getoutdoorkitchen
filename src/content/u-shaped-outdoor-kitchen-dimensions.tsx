@@ -178,7 +178,7 @@ export function UShapeGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What dimensions does a U-shaped outdoor kitchen need?</h2>
       <p className="big">A U-shaped outdoor kitchen is three runs: a back run and two side legs, with the cook standing inside. Four numbers set its size: the total linear footage, how that footage splits across the three runs, the counter depth, and the gap between the two side legs, which is the cook&apos;s work aisle. NKBA&apos;s checklist asks for a work aisle of 42 in for one cook and 48 in for two, so the gap usually decides whether a U-shape works at all.</p>
-      <p>The homepage designer splits a U-shape&apos;s linear footage into a back run of 42% of the total and two equal side legs, counting each shared corner once. At 22 linear ft that draws a back run of about 9.2 ft and side legs of about 8.9 ft, with a gap of about 4.2 ft (about 51 in) between the legs. Use those numbers to picture the shape, then draw your own from your cabinet widths.</p>
+      <p>The homepage designer splits a U-shape&apos;s linear footage into a back run of 42% of the total and two equal side legs, counting each shared corner once. At 22 linear ft that draws a back run of about 9.2 ft and side legs of about 8.9 ft, with a gap of about 4.2 ft (about 51 in) between the legs. Use those numbers to picture the shape, then draw your own from your cabinet widths. To compare this shape with other sizes, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="plan"><span className="n">02</span>A 22 ft U-shaped outdoor kitchen, drawn</h2>
       <figure className="zones">

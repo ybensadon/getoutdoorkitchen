@@ -129,7 +129,7 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in an 8 ft outdoor kitchen?</h2>
       <p className="big">An 8 ft straight run is 96 in of counter. That comfortably holds one grill and landing space beside it, and usually one small cold or storage piece such as a drop-in ice bin or a compact fridge. A full sink, a grill and a side burner together tend to crowd 8 ft, because each hot or wet appliance wants counter next to it.</p>
-      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size. For how cut-outs relate to grill size class, see <GuideLink slug="built-in-grill-cutout-dimensions">built-in grill cutout dimensions</GuideLink>. Once the pieces fit, place them with the zones and landing space in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-a-6-ft-outdoor-kitchen">what fits in a 6 ft outdoor kitchen</GuideLink>.</p>
+      <p>The exact fit depends on your grill. Built-in grills need an opening wider than the cooking grate: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). Start with the opening in your grill&apos;s manual, not the grill&apos;s marketing size. For how cut-outs relate to grill size class, see <GuideLink slug="built-in-grill-cutout-dimensions">built-in grill cutout dimensions</GuideLink>. Once the pieces fit, place them with the zones and landing space in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. If you have a little more room, compare <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in a 10 ft outdoor kitchen</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-a-6-ft-outdoor-kitchen">what fits in a 6 ft outdoor kitchen</GuideLink>. To compare this length with other runs, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="add"><span className="n">02</span>Add up the parts</h2>
       <p>The <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter dimensions guide</GuideLink> explains how a run length is the sum of its cabinets. For a first estimate of an 8 ft run, add:</p>
@@ -201,7 +201,7 @@ export function Fit10GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in a 10 ft outdoor kitchen?</h2>
       <p className="big">A 10 ft straight run is 120 in of counter. That is usually enough for a built-in grill, a fridge or ice bin, and comfortable landing space, and a bar sink can fit if the other pieces are compact. Bar seating can go on the guest side.</p>
-      <p>Place those pieces with the zones, landing space and guest aisle in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</GuideLink>.</p>
+      <p>Place those pieces with the zones, landing space and guest aisle in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. On a tighter patio, see <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">what fits in an 8 ft outdoor kitchen</GuideLink>. To compare this length with other runs, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="add"><span className="n">02</span>A typical 10 ft mix</h2>
       <p>Add up the parts the way the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> describes:</p>
@@ -268,6 +268,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in a 12 ft outdoor kitchen?</h2>
       <p className="big">A 12 ft run is 144 in of counter. That is usually enough for a built-in grill plus a second cooking appliance such as a pizza oven, griddle or side burner, along with a sink, a fridge and landing space. As an L-shape, the same footage can separate cooking from serving and bar seating.</p>
+      <p>To compare this length with other runs, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>. For a 12 ft Mediterranean run with a pizza oven, see <Link className="link" href="/designs/mediterranean-outdoor-kitchen">a Mediterranean outdoor kitchen</Link>.</p>
 
       <h2 id="shape"><span className="n">02</span>12 ft straight vs 12 ft L-shaped</h2>
       <div className="cmp-wrap">
@@ -421,7 +422,14 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
       <p>A typical outdoor convenience or appliance circuit is 20 A at 120 V. That is 2,400 W at full rating (20 × 120, our arithmetic). NEC 240.4(D) limits 12 AWG copper to 20 A overcurrent protection, so those circuits use 12 AWG copper conductors. Give a high-draw appliance such as an outdoor refrigerator a dedicated 20 A circuit, separate from grill igniters, rotisseries, hood or task lighting, and convenience outlets, so one load does not trip the others. Ask an electrician how many circuits your plan needs, and follow each appliance manual.</p>
 
       <h2 id="wiring"><span className="n">04</span>Outdoor BBQ electrical wiring</h2>
-      <p>Outdoor kitchen wiring is wet-location work. Do not use indoor NM-B (Romex) outdoors or underground: the IRC wiring-method table does not allow NM in damp or wet locations, including direct burial. Use wet-rated conductors such as 12 AWG THWN or THWN-2 in weatherproof conduit (Schedule 40 or 80 PVC, or rigid metal conduit). Underground raceways are wet locations, so the conductors inside them must be listed for wet use. Have a licensed electrician verify the local adopted NEC edition and any municipal amendments before the trench is dug.</p>
+      <p>Outdoor BBQ electrical wiring is wet-location work. Plan it as four pieces: dedicated circuits, GFCI protection, outdoor-rated boxes and cable, and conduit run before the base is closed.</p>
+      <ul className="check">
+        <li><i />Dedicated circuits: give a high-draw appliance such as an outdoor refrigerator its own 20 A circuit, separate from igniters, rotisseries, hood or task lighting, and convenience outlets. NEC 240.4(D) limits 12 AWG copper to 20 A overcurrent protection. Follow each appliance manual.</li>
+        <li><i />GFCI protection: NEC 210.8(A)(3) requires GFCI protection for outdoor receptacles at dwellings. Napoleon recommends an outdoor GFI outlet. Traeger requires GFCI protection on the circuit or outlet used for its built-in grill.</li>
+        <li><i />Outdoor-rated boxes and cable: use weather-resistant receptacles in wet-location boxes, with a while-in-use cover in a wet location (NEC 406.9). Do not use indoor NM-B outdoors or underground. The IRC wiring-method table does not allow NM in damp or wet locations, including direct burial. Use wet-rated conductors such as THWN or THWN-2 in weatherproof conduit.</li>
+        <li><i />Conduit before the base is closed: trench and sleeve the raceway before the island finish, the slab or the pavers go in. Burial depth follows NEC Table 300.5. Adding wiring later means opening the finish.</li>
+      </ul>
+      <p>Have a licensed electrician verify the local adopted NEC edition and any municipal amendments before the trench is dug. This page is not a substitute for that work, and it does not collect contact details.</p>
 
       <h2 id="outlets"><span className="n">05</span>Outdoor outlets and covers</h2>
       <p>Use weather-resistant (WR) receptacles in wet-location boxes. In a wet location, 15 A and 20 A receptacles need a cover that stays weatherproof while a plug is inserted: a while-in-use, extra-duty outlet-box hood (NEC 406.9). Put outlets where cords do not cross the cooking area or a walkway.</p>
@@ -478,6 +486,7 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         <>NFPA, <A href="https://www.nfpa.org/news-blogs-and-articles/blogs/2025/02/03/overview-of-nec-article-300">Overview of NEC Article 300</A>: Table 300.5 cover for PVC, wet-location conductors such as THWN, and measuring cover to the top of the wiring method. Checked Dec 28, 2026.</>,
         <>UpCodes, <A href="https://up.codes/s/minimum-cover-requirements">IRC Table E3803.1 (NEC Table 300.5)</A>: 24 in direct burial, 18 in PVC, 6 in RMC/IMC, and 12 in for a residential 120 V 20 A GFCI-protected circuit. Checked Dec 28, 2026.</>,
         <>EC&amp;M, Mike Holt, <A href="https://www.ecmweb.com/national-electrical-code/code-basics/article/21267043/nec-requirements-for-receptacles">NEC requirements for receptacles</A>: weather-resistant receptacles and extra-duty while-in-use covers in wet locations (406.9). Checked Dec 28, 2026.</>,
+        <>Traeger, <A href={TRAEGER_BUILD_IN}>Timberline build-in instructions</A>: GFCI protection on the circuit or outlet used for the grill; keep plugs, outlets and cords clear of standing water. Checked Dec 31, 2026.</>,
       ]} />
     </div>
   );
@@ -501,6 +510,7 @@ export function PlumbingGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Do you need a sink in an outdoor kitchen?</h2>
       <p className="big">A sink makes prep and cleanup easier, but it needs water and somewhere for the water to go. If running a drain is hard, a drop-in ice bin or cooler gives you a cold spot with no plumbing at all.</p>
+      <p>A farmhouse-style apron sink still needs the same supply and drain: see <Link className="link" href="/designs/modern-farmhouse-outdoor-kitchen">a modern farmhouse outdoor kitchen</Link>.</p>
 
       <h2 id="options"><span className="n">02</span>Three water and drainage options</h2>
       <div className="cmp-wrap">

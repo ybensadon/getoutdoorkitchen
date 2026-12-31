@@ -48,6 +48,8 @@ export type CuratedDesign = {
   relatedSlugs: string[];
   guideSlugs: string[];
   published: boolean;
+  /** Real date the design first went live (YYYY-MM-DD). Optional until the created-date change lands. */
+  publishedAt?: string;
   updatedAt: string;
 };
 
@@ -685,6 +687,11 @@ export const DESIGNS: CuratedDesign[] = [
         guideSlug: "outdoor-kitchen-distance-from-house-and-clearances",
         guideLabel: "Clearances and distance from the house",
       },
+      {
+        text: "For a smaller island, see how much seating fits along an 8 ft island.",
+        guideSlug: "what-fits-in-an-8-ft-outdoor-kitchen",
+        guideLabel: "how much seating fits along an 8 ft island",
+      },
     ],
     relatedSlugs: ["tiki-bar-outdoor-kitchen", "modern-outdoor-kitchen", "l-shaped-backyard-entertainer", "u-shaped-outdoor-kitchen-with-bar"],
     guideSlugs: ["outdoor-kitchen-counter-height-and-depth", "what-fits-in-a-12-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-plumbing-and-sink-guide", "outdoor-kitchen-backsplash-height-and-materials", "outdoor-kitchen-lighting-ideas"],
@@ -938,6 +945,75 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["l-shaped-backyard-entertainer", "galley-two-wall-chef-outdoor-kitchen", "small-10-ft-grill-bar", "outdoor-kitchen-against-house-wall"],
     guideSlugs: ["l-shaped-outdoor-kitchen-dimensions", "straight-vs-l-shaped-outdoor-kitchen", "what-fits-in-an-8-ft-outdoor-kitchen", "what-size-should-an-outdoor-kitchen-be", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    updatedAt: "2026-12-31",
+  },
+  {
+    slug: "southwestern-outdoor-kitchen",
+    title: "Sunset Mesa Taco Cantina",
+    subtitle: "16 ft southwestern outdoor kitchen with stucco, tile and a griddle",
+    summary: "Stucco walls and a colorful tile counter frame a gas grill and griddle for fajita nights.",
+    query: "southwestern outdoor kitchen",
+    config: {
+      ...BASE,
+      framing: "concrete-block",
+      clad: "stucco",
+      top: "tile",
+      patio: "flagstone",
+      cover: "open",
+      comfort: ["lighting"],
+      gfci: true,
+      arr: [["outdoor-refrigerator", "sink-and-faucet", "storage-drawers-and-doors", "built-in-gas-grill", "flat-top-plancha"]],
+      layout: "straight",
+      ft: 16,
+      bar: true,
+      seats: 4,
+      cook: ["built-in-gas-grill", "flat-top-plancha"],
+      grill: "36",
+      store: ["outdoor-refrigerator", "sink-and-faucet", "storage-drawers-and-doors"],
+    },
+    signatureFeatures: ["bar-seating", "flat-top"],
+    featureTags: ["Stucco cladding", "Tile counter", "Griddle and gas grill", "Four bar seats"],
+    footprint: "16 ft long x 2.5 ft deep, plus a 1 ft bar overhang",
+    extras: [],
+    quoteOnly: ["Bar overhang on the guest side (counter extension and supports)"],
+    notes: [
+      {
+        text: "The counter above the storage block separates the sink from the grill. Leave at least 15 in of counter on one side of a cooking surface and 12 in on the other, per NKBA, and check the cut-outs in the manuals for your grill and griddle, because the designer blocks are only a preview.",
+        guideSlug: "what-fits-in-a-16-ft-outdoor-kitchen",
+        guideLabel: "What fits in a 16 ft outdoor kitchen",
+      },
+      {
+        text: "NKBA asks for 24 in of width per seat, so four bar seats take 8 ft. A 42 in bar needs 12 in of knee space. Allow 42 in of work aisle for one cook or 48 in for two on the cooking side, and 44 in from the counter edge to an obstruction if guests walk behind the seats.",
+        guideSlug: "what-fits-in-a-16-ft-outdoor-kitchen",
+        guideLabel: "16 ft seating and aisle clearances",
+      },
+      {
+        text: "For the talavera-style look, choose a tile the maker rates for outdoor use. The counter beside a built-in gas grill must be noncombustible. If winters are cold, ask for freeze-thaw data: water left on exterior tile can freeze and damage the installation. Confirm with the tile setter that the tile beside the grill suits that location.",
+        guideSlug: "outdoor-kitchen-stucco-vs-stone-veneer",
+        guideLabel: "Stucco vs stone veneer",
+      },
+      {
+        text: "If this kitchen goes on a sloped terrace, run its 16 ft length across the slope where possible and keep the patio draining away from the house. Make the counter itself level.",
+        guideSlug: "outdoor-kitchen-on-a-sloped-patio",
+        guideLabel: "Outdoor kitchen on a sloped patio",
+      },
+      {
+        text: "Run gas sized for the grill and griddle together, water and a drain to the sink, and a GFCI-protected outlet to the fridge before closing the base. Gas, electrical and plumbing hookups belong with a licensed pro. Place the grill well away from the home, railings, eaves and overhanging branches, as NFPA advises. This design is open to the sky; check both appliance manuals before adding a cover.",
+      },
+    ],
+    relatedSlugs: [
+      "mediterranean-outdoor-kitchen",
+      "built-in-griddle-and-breakfast-bar",
+      "rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill",
+      "pellet-grill-and-griddle-outdoor-kitchen",
+    ],
+    guideSlugs: [
+      "what-fits-in-a-16-ft-outdoor-kitchen",
+      "outdoor-kitchen-on-a-sloped-patio",
+      "outdoor-kitchen-stucco-vs-stone-veneer",
+    ],
+    published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
 ];

@@ -113,10 +113,39 @@ const SRC_PRICES = <>GetOutdoorKitchen, <Link className="link" href="/cost-calcu
 
 /* ------------------------------------------------------------------ 8 ft */
 
+function Fit8Layouts() {
+  const colors=["#EFE6D6","#FBF8F2","#C9B79C","#FBF8F2"];
+  const rows:[string,[number,string][]][]=[
+    ["A. Grill and drop-in cooler",[[24,"Cooler"],[15,"15 in"],[30,"Grill"],[27,"Landing"]]],
+    ["B. Grill and compact fridge",[[24,"Fridge"],[15,"15 in"],[30,"Grill"],[27,"Landing"]]],
+    ["C. Grill and small sink",[[18,"Sink"],[30,"Prep"],[30,"Grill"],[18,"18 in"]]],
+  ];
+  return (
+    <svg viewBox="0 0 440 270" role="img" aria-label="Three 96 inch layouts. A: 24 inch cooler, 15 inch counter, 30 inch grill, 27 inch counter. B: 24 inch fridge, 15 inch counter, 30 inch grill, 27 inch counter. C: 18 inch sink, 30 inch counter, 30 inch grill, 18 inch counter.">
+      {rows.map(([title,parts],i)=>{
+        let x=16;
+        const y=12+i*86;
+        return <g key={title}>
+          <text x={16} y={y+16} fontSize={16} fontWeight={650}>{title}</text>
+          {parts.map(([w,label],j)=>{
+            const left=x; x+=w*4.25;
+            return <g key={j}>
+              <rect x={left} y={y+26} width={w*4.25} height={46} fill={label==="Grill"?"#C9B79C":colors[j%2]} stroke="#8A7B66" />
+              <text x={left+w*4.25/2} y={y+54} fontSize={14} textAnchor="middle">{label}</text>
+            </g>;
+          })}
+        </g>;
+      })}
+    </svg>
+  );
+}
+
 export const FIT_8_TOC = [
   { id: "a", label: "What fits in 8 ft" },
   { id: "add", label: "Add up the parts" },
-  { id: "crowd", label: "What crowds an 8 ft run" },
+  { id: "layouts", label: "Three 8 ft layouts, drawn" },
+  { id: "crowd", label: "8 ft outdoor kitchen with a sink" },
+  { id: "island", label: "8 ft island and seating" },
   { id: "clear", label: "Clearances and power" },
   { id: "designs", label: "8 ft and 10 ft designs" },
   { id: "cost", label: "What the parts cost" },
@@ -141,20 +170,45 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
       </ol>
       <p>Our <DesignLink slug="budget-diy-8-ft-grill-island">Weekend DIY Budget Grill Island</DesignLink> is an 8 ft concrete-block run with a 30 in grill and a drop-in cooler, which needs no plumbing or power.</p>
 
-      <h2 id="crowd"><span className="n">03</span>What crowds an 8 ft run</h2>
-      <p>A sink is useful, but it brings a faucet, a water line and a drain, and NKBA asks for a continuous prep section at least 36 in wide next to a sink. Add a side burner and the landing space each appliance needs, and 96 in goes quickly. If you want a sink, look at <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in 10 ft</GuideLink> or an L-shape, and read the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing and sink guide</GuideLink>.</p>
+      <h2 id="layouts"><span className="n">03</span>Three 8 ft outdoor kitchen layouts, drawn</h2>
+      <p>An 8 ft run can be laid out in more than one way. Each strip below starts with a 30 in grill and the 15 in and 12 in of landing counter NKBA asks for on either side of a cooking surface: 30 + 15 + 12 = 57 in, leaving 39 in of the 96 in. The widths for fridges and sinks are examples to measure against your own appliances; subtract end walls and fillers before ordering.</p>
+      <figure className="zones">
+        <Fit8Layouts />
+        <figcaption>Three example layouts for a 96 in run. Grill sizes here are nominal; use the cut-out in the grill manual. If the real grill opening is larger, take the difference from the remaining counter.</figcaption>
+      </figure>
+      <div className="cmp-wrap">
+        <table className="cmp">
+          <thead><tr><th>Layout</th><th>Example widths, left to right</th><th>Utilities</th></tr></thead>
+          <tbody>
+            <tr><td>Grill and drop-in cooler</td><td>24 in cooler + 15 in landing + 30 in grill + 27 in landing = 96 in</td><td>Fuel for the grill; the cooler needs no water or outlet</td></tr>
+            <tr><td>Grill and compact fridge</td><td>24 in fridge + 15 in landing + 30 in grill + 27 in landing = 96 in</td><td>Fuel for the grill and a GFCI-protected outlet for the fridge</td></tr>
+            <tr><td>Grill and small sink</td><td>18 in sink + 30 in counter + 30 in grill + 18 in landing = 96 in</td><td>Fuel for the grill, plus water and a drain for the sink</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A rolling cart beside either end adds serving or prep space without lengthening the built-in counter. Keep it outside the clearances in the grill&apos;s manual.</p>
+
+      <h2 id="crowd"><span className="n">04</span>Can an 8 ft outdoor kitchen have a sink?</h2>
+      <p>A sink is useful, but it brings a faucet, a water line and a drain, and NKBA asks for a continuous prep section at least 36 in wide next to a sink. Add a side burner and the landing space each appliance needs, and 96 in goes quickly. If you want a sink, look at <GuideLink slug="what-fits-in-a-10-ft-outdoor-kitchen">what fits in 10 ft</GuideLink> or an L-shape, and read the <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing and sink guide</GuideLink>. Water and drain hookups belong with a licensed plumber.</p>
       <p>A drop-in ice bin or cooler is the easy cold option at this size: it needs no water, drain or outlet.</p>
 
-      <h2 id="clear"><span className="n">04</span>Clearances and power checklist</h2>
+      <h2 id="island"><span className="n">05</span>8 ft outdoor kitchen island and seating</h2>
+      <p>An 8 ft island needs access on all sides. Our designer draws an island 3 ft (36 in) deep. With one cook&apos;s 42 in work aisle on the cooking side, the depth is 36 + 42 = 78 in before adding anything on the other sides. NKBA also asks for at least 36 in walkways.</p>
+      <p>For seating, NKBA asks for 24 in of width per person, so an 8 ft island has room for at most four seats along one side (96 ÷ 24 = 4), and fewer if the grill or knee space rules out part of that side. Knee space depends on height: 15 in deep for a 36 in counter and 12 in deep for a 42 in counter. Allow 32 in from the counter edge to an obstruction behind seated guests, or 44 in if people walk behind them.</p>
+      <p>If your patio slopes, keep the island&apos;s counter level while leaving the floor draining; see <GuideLink slug="outdoor-kitchen-on-a-sloped-patio">building an outdoor kitchen on a sloped patio</GuideLink>.</p>
+      <p>Try an example in the designer: <Link className="link" href={"/?layout=island&ft=8&bar=1&seats=2&frame=concrete-block&clad=stone-veneer&top=granite&patio=flagstone&cook=built-in-gas-grill&grill=30&store=outdoor-refrigerator&cover=open&comfort=&gfci=1&arr=outdoor-refrigerator,built-in-gas-grill#designer"}>an 8 ft island with a fridge and two seats</Link>, or <Link className="link" href={"/?layout=straight&ft=8&bar=0&seats=0&frame=concrete-block&clad=stone-veneer&top=granite&patio=flagstone&cook=built-in-gas-grill&grill=30&store=sink-and-faucet&cover=open&comfort=&gfci=1&arr=sink-and-faucet,built-in-gas-grill#designer"}>a straight 8 ft run with a sink and grill</Link>. Both open with example finishes you can change.</p>
+
+      <h2 id="clear"><span className="n">06</span>Clearances and power checklist</h2>
       <ul className="check">
         <li><i />Grill clearances to siding, railings and anything else that can burn, from the grill&apos;s manual (<GuideLink slug="outdoor-kitchen-distance-from-house-and-clearances">clearances guide</GuideLink>)</li>
         <li><i />Walkway in front of the run: NKBA asks for at least 36 in</li>
-        <li><i />A GFCI-protected outdoor outlet if you add a fridge (<GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>)</li>
-        <li><i />Propane or natural gas decided (<GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>)</li>
+        <li><i />A GFCI-protected outdoor outlet if you add a fridge, installed by a licensed electrician (<GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>)</li>
+        <li><i />Propane or natural gas decided, with gas hookups by a licensed gas fitter (<GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>)</li>
+        <li><i />Counter beside the built-in gas grill is noncombustible</li>
         <li><i />Deck framing checked if the island sits on a deck (<GuideLink slug="outdoor-kitchen-on-a-deck">deck guide</GuideLink>)</li>
       </ul>
 
-      <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
+      <h2 id="designs"><span className="n">07</span>Designs to start from</h2>
       <ul className="srcs">
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: 8 ft straight run, grill and drop-in cooler.</li>
         <li><DesignLink slug="small-deck-grill-and-prep-station" />: 8 ft modular grill station for a deck.</li>
@@ -162,21 +216,31 @@ export function Fit8GuideBody({ showCalculator }: GuideBodyProps) {
       </ul>
       <p>Open either one in the designer with “Start from this layout”, or see <Link className="link" href="/designs">all kitchen designs</Link>.</p>
 
-      <h2 id="cost"><span className="n">06</span>What the parts cost</h2>
+      <h2 id="cost"><span className="n">08</span>What the parts cost</h2>
       <p>Sourced ranges from the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>. Planning ranges, not quotes.</p>
       <CostTable rows={[
         { id: "built-in-gas-grill", note: "The grill only." },
         { id: "freestanding-gas-grill", note: "A lower-cost grill that can sit beside a simple island." },
         { id: "drop-in-cooler", note: "No plumbing or power needed." },
         { id: "outdoor-refrigerator", note: "Needs a GFCI-protected outlet." },
+        { id: "bar-sink", note: "A small sink; water and drain installation not included." },
+        { id: "sink-and-faucet", note: "Sink with faucet; plumbing installation not included." },
+        { id: "rolling-prep-cart", note: "Movable extra prep and serving space." },
         { id: "cmu-block", material: true, note: "Block for a DIY island core." },
       ]} />
 
-      <h2 id="faq"><span className="n">07</span>8 ft outdoor kitchen questions</h2>
+      <h2 id="faq"><span className="n">09</span>8 ft outdoor kitchen questions</h2>
       <h3>Can you fit a sink in an 8 ft outdoor kitchen?</h3>
       <p>Sometimes, if the grill is small and you give up cold storage, but the sink and its prep space compete with landing space beside the grill. Many 8 ft layouts use a drop-in ice bin instead.</p>
+      <h3>How deep is an 8 ft outdoor kitchen?</h3>
+      <p>Depth depends on the cabinets. Our designer draws a straight run 2.5 ft deep and an island 3 ft deep. A bar overhang adds to that depth, and the cook needs a work aisle in front.</p>
+      <h3>How many people can sit at an 8 ft outdoor kitchen?</h3>
+      <p>At NKBA&apos;s 24 in per seat, up to four along one 96 in side. Count only the part of the edge with knee space, away from hot appliances.</p>
       <h3>Is 8 ft big enough for a fridge?</h3>
       <p>Often a compact one, next to a grill and landing space. Check the fridge&apos;s width and ventilation needs in its manual.</p>
+
+      <p>Back to <Link className="link" href="/guides">all outdoor kitchen guides</Link>.</p>
+      <p className="small muted">This guide was drafted with AI assistance using the planning guidelines and maker documents listed below, which makes it easier to compare several 8 ft layouts side by side.</p>
 
       <Sources items={[SRC_NAPOLEON, SRC_NKBA, SRC_DANVER, SRC_BLUESKY, SRC_PRICES]} />
     </div>
@@ -218,6 +282,7 @@ export function Fit10GuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="util"><span className="n">04</span>Utility rough-ins</h2>
       <p>Plan the utilities before the block or cabinets go up. A fridge needs a GFCI-protected outlet (<GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>), a sink needs water and a drain (<GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>), and a gas grill needs propane or a gas line (<GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>).</p>
+      <p>Before starting the build, check <GuideLink slug="can-you-build-your-own-outdoor-kitchen">which outdoor kitchen jobs need a licensed pro</GuideLink>.</p>
 
       <h2 id="designs"><span className="n">05</span>Designs to start from</h2>
       <ul className="srcs">
@@ -269,6 +334,7 @@ export function Fit12GuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="a"><span className="n">01</span>What fits in a 12 ft outdoor kitchen?</h2>
       <p className="big">A 12 ft run is 144 in of counter. That is usually enough for a built-in grill plus a second cooking appliance such as a pizza oven, griddle or side burner, along with a sink, a fridge and landing space. As an L-shape, the same footage can separate cooking from serving and bar seating.</p>
       <p>To compare this length with other runs, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>. For a 12 ft Mediterranean run with a pizza oven, see <Link className="link" href="/designs/mediterranean-outdoor-kitchen">a Mediterranean outdoor kitchen</Link>.</p>
+      <p>If you are deciding between buying a ready-made island and building one, compare <GuideLink slug="outdoor-kitchen-kits-vs-custom-built">outdoor kitchen kits and custom-built islands</GuideLink>.</p>
 
       <h2 id="shape"><span className="n">02</span>12 ft straight vs 12 ft L-shaped</h2>
       <div className="cmp-wrap">
@@ -360,6 +426,7 @@ export function ClearanceGuideBody(_: GuideBodyProps) {
       <p>NFPA says to keep a grill out from under eaves. Traeger says to use its built-in grills only in a well-ventilated area and never in an enclosed space. Whether a pergola or patio roof counts, and how high it must be, comes from your grill&apos;s manual and your building department.</p>
       <p>A vent hood helps move smoke out from under a cover. Choose and size it to the grill maker&apos;s guidance. See the <GuideLink slug="outdoor-kitchen-vent-hood-and-cover-guide">vent hood and cover guide</GuideLink>. A wood-fired oven under a cover needs its chimney planned with the manual; see the <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink>.</p>
       <p>Permits for a cover, gas or power are covered in <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">do you need a permit for an outdoor kitchen</GuideLink>.</p>
+      <p>The <Link className="link" href="/designs/coastal-outdoor-kitchen">Salt-Air Beach House Grill Bar</Link> is one example of a covered kitchen; its notes cover the materials used near salt water.</p>
 
       <h2 id="seats"><span className="n">05</span>Bar overhang and walk-behind space</h2>
       <p>NKBA&apos;s checklist gives knee space of 12 in at a 42 in bar, 15 in at 36 in and 18 in at 30 in, and 24 in of width per seat. Behind seats it asks for 32 in with no traffic, 36 in if someone edges past and 44 in with a walkway. Walkways elsewhere should be at least 36 in, and work aisles 42 in for one cook or 48 in for two. See the <GuideLink slug="outdoor-kitchen-counter-height-and-depth">dimensions guide</GuideLink> and the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> for where those aisles sit.</p>
@@ -442,6 +509,7 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         <li><i />Rigid metal conduit (RMC) or intermediate metal conduit (IMC): 6 inches</li>
       </ul>
       <p>Cover depths change under driveways, slabs and other listed locations, so read the table for the path you will actually trench. Plan trenching before pouring slabs or setting pavers. The <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> prices direct-burial cable and a GFCI receptacle from sourced retail prices. Verify the local adopted NEC edition and municipal amendments with a licensed electrician.</p>
+      <p>On a hillside, plan trenches and drains together; see <GuideLink slug="outdoor-kitchen-on-a-sloped-patio">running utilities to a terraced outdoor kitchen</GuideLink>.</p>
 
       <h2 id="rough"><span className="n">07</span>Rough-in before the finish</h2>
       <ul className="check">
@@ -451,6 +519,7 @@ export function ElectricalGuideBody({ showCalculator }: GuideBodyProps) {
         <li><i />Leave access to junctions and shutoffs</li>
         <li><i />Trench underground conduit or cable before the patio is finished</li>
       </ul>
+      <p>To see which other parts of the build you can do yourself, read <GuideLink slug="can-you-build-your-own-outdoor-kitchen">building an outdoor kitchen yourself</GuideLink>.</p>
 
       <h2 id="permit"><span className="n">08</span>Permits</h2>
       <p>Under the model residential code, a permit is needed to install or alter electrical systems regulated by the code (<A href={IRC_R105}>IRC R105.1</A>). Ask your building department, and have a licensed electrician do the work where required.</p>
@@ -541,6 +610,7 @@ export function PlumbingGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: sink and cocktail station on a pool-deck bar.</li>
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: sink on the cook wall, ice maker on the serving island.</li>
         <li><DesignLink slug="small-10-ft-grill-bar" />: drop-in ice bin instead of a sink.</li>
+        <li><Link className="link" href="/designs/wok-burner-outdoor-kitchen-station">a stir-fry station with its own sink</Link>: a sink placed with a grill and side burner for stir-fry nights.</li>
       </ul>
       <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>, <GuideLink slug="outdoor-kitchen-gas-line-and-fuel-guide">gas line guide</GuideLink>, <GuideLink slug="winterizing-an-outdoor-kitchen-for-cold-climates">winterizing guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 
@@ -577,9 +647,11 @@ export function GasGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="a"><span className="n">01</span>Natural gas or propane for an outdoor kitchen?</h2>
       <p className="big">Natural gas comes from a piped line, so you never swap tanks, but the line has to be run and permitted. Propane comes from a tank, which is simpler to start with but needs refilling and a safe place to keep it. Grills are set up for one fuel or the other, and converting needs the maker&apos;s conversion kit and instructions.</p>
       <p>Napoleon&apos;s built-in manual says a propane tank cannot be stored below the grill, so plan where a tank will sit. Place the hot zone with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the gas line is run.</p>
+      <p>For a short run, <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">compact 8 ft layouts with and without a sink</GuideLink> lists the fuel, power and water each arrangement needs.</p>
 
       <h2 id="load"><span className="n">02</span>Sizing the line for several appliances</h2>
       <p>A grill, side burner, gas pizza oven or patio heater each has a rating on its data plate or in its manual. Add up everything that can run at the same time, and have the gas fitter size the line and any regulator for that total, including the length of the run.</p>
+      <p>A grill and griddle on the same line are shown in <Link className="link" href="/designs/southwestern-outdoor-kitchen">a southwestern grill-and-griddle design</Link>.</p>
 
       <h2 id="vent"><span className="n">03</span>Ventilation in the island</h2>
       <p>Built-in appliances need air. Napoleon&apos;s manual asks for at least 10 sq in of ventilation on each end of the cabinet and at least 5 sq in of opening for side-burner combustion air. Follow your appliance&apos;s manual for the size and position of vents, including any difference between natural gas and propane.</p>
@@ -605,6 +677,7 @@ export function GasGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="budget-diy-8-ft-grill-island" />: one grill, propane or natural gas.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: gas grill beside a wood-fired oven.</li>
         <li><DesignLink slug="wok-burner-outdoor-kitchen-station" />: wok burner, gas grill and side burner on one gas supply.</li>
+        <li><Link className="link" href="/designs/pellet-grill-and-griddle-outdoor-kitchen">Set-It-and-Forget-It Pellet Patio</Link>: combines a pellet grill with a griddle.</li>
       </ul>
       <p>Also see the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>, <GuideLink slug="outdoor-kitchen-plumbing-and-sink-guide">plumbing guide</GuideLink>, <GuideLink slug="wood-fired-outdoor-kitchen">wood-fired guide</GuideLink> and <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">permit guide</GuideLink>.</p>
 

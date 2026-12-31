@@ -203,6 +203,7 @@ export function Fit16GuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: L-shaped poolside grill and cocktail bar.</li>
         <li><DesignLink slug="galley-two-wall-chef-outdoor-kitchen" />: two-wall galley with a cook wall and serving island.</li>
         <li><DesignLink slug="brick-outdoor-kitchen">Red-Brick Supper Club</DesignLink>: a straight 16 ft brick and granite run with four bar seats.</li>
+        <li><Link className="link" href="/designs/southwestern-outdoor-kitchen">a 16 ft stucco kitchen for fajita nights</Link>: a straight stucco run with a gas grill, griddle and four bar seats.</li>
       </ul>
       <p>Open the <Link className="link" href="/#designer">kitchen designer</Link>, see <Link className="link" href="/designs">all kitchen designs</Link>, or price a plan in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
@@ -420,6 +421,7 @@ export function HoodGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="wok-burner-outdoor-kitchen-station" />: high flame that wants the overhead clearance in the burner manual.</li>
         <li><DesignLink slug="outdoor-kitchen-under-deck" />: grill under a deck ceiling, with a vent hood.</li>
         <li><DesignLink slug="outdoor-kitchen-pavilion" />: 16 ft run under a freestanding timber pavilion.</li>
+        <li><Link className="link" href="/designs/modern-farmhouse-outdoor-kitchen">Barn-Door Sunday Supper Kitchen</Link>: a farmhouse-style kitchen under a roof.</li>
       </ul>
       <p>The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers smoke and wind. Open the <Link className="link" href="/#designer">kitchen designer</Link> or price a hood in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
@@ -542,6 +544,7 @@ export function WinterGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="materials"><span className="n">04</span>Freeze-thaw materials: counters and stainless</h2>
       <p>TileLetter says water left on an exterior tile surface in a cold climate will freeze, expand and eventually cause the system to fail. Porcelain that meets ANSI A137.1 (0.50% absorption or less) is the tile the same source calls safe in exterior freeze-thaw locations. Ask for ASTM C373 absorption and C1026 freeze-thaw results. Granite is natural stone: ask the supplier whether the slab is rated for exterior use.</p>
       <p>Danver&apos;s outdoor cabinets are standard 304 stainless, with 316 marine grade as an upgrade. ASSDA says to use 316 or better near surf. Cold itself is not the salt problem; splash, melt water and de-icing salts still argue for a grade the maker rates for your site. Compare tops in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>. If you are planning a brick finish, check the brick grade as well as the counter: see the notes in <Link className="link" href="/designs/brick-outdoor-kitchen">Red-Brick Supper Club</Link>.</p>
+      <p>The walls of the island face the same freeze-thaw cycle; <GuideLink slug="outdoor-kitchen-stucco-vs-stone-veneer">our comparison of stucco and stone in cold weather</GuideLink> compares two common claddings.</p>
 
       <h2 id="designs"><span className="n">05</span>Designs used past summer</h2>
       <ul className="srcs">

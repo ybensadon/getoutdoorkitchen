@@ -251,6 +251,7 @@ export function Fit14GuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="u-shaped-outdoor-kitchen-with-bar">Horseshoe Host&apos;s U-Shaped Bar</DesignLink>: a U-shaped bar for larger patios, if you have the floor space.</li>
         <li><DesignLink slug="wood-fired-pizza-oven-patio" />: a 12 ft straight run with a wood-fired pizza oven and grill.</li>
         <li><DesignLink slug="poolside-swim-up-grill-and-cocktail-bar" />: L-shaped poolside grill and cocktail bar, starting from a 14 x 8 ft footprint.</li>
+        <li><Link className="link" href="/designs/pellet-grill-and-griddle-outdoor-kitchen">an outdoor kitchen with a pellet grill and griddle</Link>: slow smoking and griddle cooking in one layout.</li>
       </ul>
       <p>Going bigger? See <GuideLink slug="what-fits-in-a-16-ft-outdoor-kitchen">what fits in a 16 ft outdoor kitchen</GuideLink>. Open the <Link className="link" href="/#designer">kitchen designer</Link>, set the run to 14 ft and move the blocks to see what fits, see <Link className="link" href="/designs">all kitchen designs</Link>, or price a 14 ft plan in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 

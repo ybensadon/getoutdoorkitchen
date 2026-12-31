@@ -103,6 +103,7 @@ export function WoodFiredGuideBody({ cities, showCalculator }: GuideBodyProps) {
         <li><b>Ask about permits and burn rules</b> where you live.</li>
         <li><b>Price it.</b> Try the oven or grill in the <MaybeCalc show={showCalculator}>outdoor kitchen cost calculator</MaybeCalc>, then get itemized written quotes.</li>
       </ol>
+      <p>One ready layout is <Link className="link" href="/designs/mediterranean-outdoor-kitchen">a Mediterranean courtyard kitchen with a pizza oven</Link>.</p>
 
       <h2 id="clear"><span className="n">03</span>Wood-fired oven clearances come from the manual</h2>
       <p>Both manuals open with the same warning in capitals: a major cause of oven-related fires is failure to maintain required clearances (air spaces) to combustible materials. Both also say not to pack those air spaces with insulation. After that, the numbers differ.</p>
@@ -157,6 +158,7 @@ export function WoodFiredGuideBody({ cities, showCalculator }: GuideBodyProps) {
       <p>A wood oven needs a landing counter beside the mouth for peels and resting pans, like any hot appliance in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. Check the height too: Chicago Brick Oven&apos;s example base is 42 in high, taller than the outdoor cabinet heights in our <GuideLink slug="outdoor-kitchen-counter-height-and-depth">counter height and depth guide</GuideLink>, so decide early whether the oven sits on its own stand or steps up from the counter run.</p>
       <p>The surface in front of the door takes heat, ash and spills. Chicago Brick Oven asks for a smooth, cleanable, noncombustible face there, so pick a top that suits it from the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>.</p>
       <p>A kamado is another charcoal cooker with its own cradle and clearances. See <Link className="link" href="/designs/kamado-charcoal-grill-and-prep-station">a kamado and gas grill prep station</Link>.</p>
+      <p>If the space only holds a short counter, compare <GuideLink slug="what-fits-in-an-8-ft-outdoor-kitchen">three ways to arrange an 8 ft outdoor kitchen</GuideLink>.</p>
 
       <h2 id="cost"><span className="n">11</span>What wood-fired appliances cost</h2>
       <p>These are the sourced ranges the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc> uses, from current retail and manufacturer listings. They are list prices before tax, delivery and installation, and they cover the appliance only. These are planning ranges, not quotes.</p>
@@ -173,6 +175,7 @@ export function WoodFiredGuideBody({ cities, showCalculator }: GuideBodyProps) {
         </table>
       </div>
       <p>We found no public source for the cost of building a masonry base, chimney or oven enclosure, so we do not give one. Ask each builder for an itemized written quote that lists the base, chimney pipe and cap, finish, labor and permits separately.</p>
+      <p>If you are still deciding how much to spend, read <GuideLink slug="is-an-outdoor-kitchen-worth-it">whether an outdoor kitchen is worth it for you</GuideLink>.</p>
 
       <h2 id="faq"><span className="n">12</span>Wood-fired outdoor kitchen questions</h2>
       <h3>How far does a wood-fired pizza oven need to be from combustibles?</h3>

@@ -110,6 +110,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
       </figure>
       <h3 id="triangle">The work triangle</h3>
       <p>Designers also borrow the kitchen work triangle. NKBA&apos;s indoor checklist asks for work centers (sink, cooking surface, refrigerator) whose three legs total 26 ft or less, with no leg shorter than 4 ft or longer than 9 ft. Outdoors it is a sanity check rather than a rule. If your sink, grill and fridge are far apart, the cook will do the walking.</p>
+      <p>If the ground is not level, measure it first using <GuideLink slug="outdoor-kitchen-on-a-sloped-patio">how to plan an outdoor kitchen on a sloped patio</GuideLink>.</p>
 
       <h2 id="organize"><span className="n">04</span>How to organize an outdoor kitchen</h2>
       <p>Organizing an outdoor kitchen is mostly about keeping every item in the zone where you use it, so the cook is not walking into the house mid-cook. Use the four zones above as storage zones too.</p>
@@ -206,6 +207,7 @@ export function LayoutGuideBody({ cities, showCalculator }: GuideBodyProps) {
         <Icon name="leaf" />
         <span><b>Try this:</b> stand where the grill will go at dinner time for a few evenings. Note the breeze, the glare and the view.</span>
       </div>
+      <p>Choose the surface underfoot as well; <GuideLink slug="outdoor-kitchen-flooring-and-pavers">our guide to outdoor kitchen flooring</GuideLink> compares pavers, concrete, tile and stone.</p>
 
       <h2 id="distance"><span className="n">09</span>How far should an outdoor kitchen be from the house?</h2>
       <p>There is no single distance. NFPA says to place a grill well away from the home and deck railings, and out from under eaves and overhanging branches. Built-in grill makers add their own clearances to anything that can burn. Traeger&apos;s build-in instructions, for example, say not to install a grill on or near combustibles, including combustible floors, countertops, cabinets, railings, home siding, window frames, furniture and trees, and never in a garage, breezeway, shed or other enclosed space. Local fire code can add more. Read your grill&apos;s manual, then ask your building department.</p>

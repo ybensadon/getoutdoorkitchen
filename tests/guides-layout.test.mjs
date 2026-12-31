@@ -34,19 +34,26 @@ const PUBLISHED = [
   "outdoor-kitchen-backsplash-height-and-materials",
   "built-in-grill-cutout-dimensions",
   "galley-outdoor-kitchen-dimensions",
+  "what-size-should-an-outdoor-kitchen-be",
+  "is-an-outdoor-kitchen-worth-it",
+  "can-you-build-your-own-outdoor-kitchen",
+  "outdoor-kitchen-kits-vs-custom-built",
+  "outdoor-kitchen-stucco-vs-stone-veneer",
+  "outdoor-kitchen-maintenance-and-cleaning",
+  "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates",
 ];
 
 test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 29 cards leave two cards on the last row.
+  // /guides hub: stays 3 columns; 36 cards fill the last row.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
   assert.equal(guidesHubGridClass(13), "g g3 g-fill");
   assert.equal(guidesHubGridClass(guides.length), "g g3");
-  assert.equal(guides.length % 3, 2);
+  assert.equal(guides.length % 3, 0);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -100,24 +107,40 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-kitchen-lighting-ideas": ["Outdoor Kitchen Lighting Ideas & Layers", "Outdoor kitchen lighting: task lights over grill and prep, under-counter LED, pendants, wet-location ratings, GFCI protection and circuit planning."],
     "outdoor-kitchen-backsplash-height-and-materials": ["Outdoor Kitchen Backsplash Height Guide", "Outdoor kitchen backsplash height and materials: grill vs prep walls, raised bar splashes, tile, stone and stainless, heat, grease and clearances."],
     "built-in-grill-cutout-dimensions": ["Built-In Grill Cutout Dimensions Guide", "Built-in grill cutout dimensions and island openings: size class vs the spec sheet, insulated jackets, vent panels, side-burner and drawer cut-outs."],
+    "what-size-should-an-outdoor-kitchen-be": ["What Size Should an Outdoor Kitchen Be?", "What size should an outdoor kitchen be? Size ladder from 6 to 16 ft, landing space, seating, and links to every what-fits and dimensions guide."],
+    "is-an-outdoor-kitchen-worth-it": ["Is an Outdoor Kitchen Worth It?", "Is an outdoor kitchen worth it? Use, climate, what drives cost, and a phased build. Price parts in the calculator."],
+    "can-you-build-your-own-outdoor-kitchen": ["Can You Build Your Own Outdoor Kitchen?", "Can you build your own outdoor kitchen? DIY framing and finishes vs licensed gas, electrical and plumbing hookups, build order and permits."],
+    "outdoor-kitchen-kits-vs-custom-built": ["Outdoor Kitchen Kits vs Custom Built", "Outdoor kitchen kits vs custom-built: what a kit includes or leaves out, footprint, utilities and finishes."],
+    "outdoor-kitchen-stucco-vs-stone-veneer": ["Outdoor Kitchen Stucco vs Stone Veneer", "Outdoor kitchen stucco vs stone veneer vs brick: weight, cracks and freeze, finish and color, maintenance, and cement-board framing."],
+    "outdoor-kitchen-maintenance-and-cleaning": ["Outdoor Kitchen Maintenance & Cleaning", "Outdoor kitchen maintenance: stainless care, sealing tops, gas leak checks, sink and drain flush, covers and spring start-up."],
+    "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates": ["Hot, Humid & Coastal Kitchen Materials", "Outdoor kitchen materials for heat, humidity and salt air: cabinets, 316 stainless, UV-stable tops, fasteners, drainage and rain protection."],
   };
   for (const g of renderableGuides()) {
+    const updatedOnDec31 = new Set([
+      "what-fits-in-a-12-ft-outdoor-kitchen",
+      "outdoor-kitchen-electrical-requirements",
+      "outdoor-kitchen-plumbing-and-sink-guide",
+      "outdoor-kitchen-vent-hood-and-cover-guide",
+      "winterizing-an-outdoor-kitchen-for-cold-climates",
+      "cinder-block-and-cement-board-outdoor-kitchen-framing",
+      "what-size-should-an-outdoor-kitchen-be",
+      "is-an-outdoor-kitchen-worth-it",
+      "can-you-build-your-own-outdoor-kitchen",
+      "outdoor-kitchen-kits-vs-custom-built",
+      "outdoor-kitchen-stucco-vs-stone-veneer",
+      "outdoor-kitchen-maintenance-and-cleaning",
+      "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates",
+    ]);
     const updatedOnDec29 = new Set([
-      "galley-outdoor-kitchen-dimensions",
       "planning-your-outdoor-kitchen-layout",
       "outdoor-kitchen-countertop-materials",
       "outdoor-kitchen-on-a-deck",
       "outdoor-kitchen-counter-height-and-depth",
       "what-fits-in-an-8-ft-outdoor-kitchen",
-      "what-fits-in-a-12-ft-outdoor-kitchen",
       "outdoor-kitchen-distance-from-house-and-clearances",
-      "outdoor-kitchen-electrical-requirements",
       "outdoor-kitchen-gas-line-and-fuel-guide",
       "l-shaped-outdoor-kitchen-dimensions",
       "u-shaped-outdoor-kitchen-dimensions",
-      "outdoor-kitchen-vent-hood-and-cover-guide",
-      "winterizing-an-outdoor-kitchen-for-cold-climates",
-      "cinder-block-and-cement-board-outdoor-kitchen-framing",
       "what-fits-in-a-6-ft-outdoor-kitchen",
       "straight-vs-l-shaped-outdoor-kitchen",
       "outdoor-kitchen-cabinet-materials",
@@ -125,15 +148,15 @@ test("published guide seo titles and descriptions fit the result limits", () => 
       "outdoor-kitchen-lighting-ideas",
       "outdoor-kitchen-backsplash-height-and-materials",
       "built-in-grill-cutout-dimensions",
+      "galley-outdoor-kitchen-dimensions",
     ]);
     const updatedOnDec28 = new Set([
       "what-fits-in-a-10-ft-outdoor-kitchen",
       "what-fits-in-a-16-ft-outdoor-kitchen",
-      "outdoor-kitchen-plumbing-and-sink-guide",
       "do-you-need-a-permit-for-an-outdoor-kitchen",
       "outdoor-fridge-for-outdoor-kitchen",
     ]);
-    const expectedDate = updatedOnDec29.has(g.slug) ? "2026-12-29" : updatedOnDec28.has(g.slug) ? "2026-12-28" : "2026-12-24";
+    const expectedDate = updatedOnDec31.has(g.slug) ? "2026-12-31" : updatedOnDec29.has(g.slug) ? "2026-12-29" : updatedOnDec28.has(g.slug) ? "2026-12-28" : "2026-12-24";
     assert.equal(g.updated, expectedDate, g.slug);
     assert.equal(g.seoTitle, expected[g.slug][0]);
     assert.equal(g.seoDescription, expected[g.slug][1]);

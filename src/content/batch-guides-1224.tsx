@@ -157,7 +157,7 @@ export function Fit16GuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What fits in a 16 ft outdoor kitchen?</h2>
       <p className="big">A 16 ft straight run is 192 in of counter. That is usually enough for a built-in grill, a second cooker such as a wood-fired pizza oven, smoker or flat-top griddle, a full sink, a 24 in outdoor fridge, a trash pull-out and generous prep zones. As an L-shape, the same footage can split cooking from serving. A 15 ft run sits between 14 ft and 16 ft: start with the same add-up, then see whether the extra inches buy a second cooker or more landing space.</p>
-      <p>Compared with <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>, the extra 2 ft (24 in) is what makes a trash pull-out and wider prep realistic without squeezing landing space. The exact fit still depends on your appliances: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>).</p>
+      <p>Compared with <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>, the extra 2 ft (24 in) is what makes a trash pull-out and wider prep realistic without squeezing landing space. The exact fit still depends on your appliances: Napoleon&apos;s Prestige Pro 665, for example, needs a grill opening 38 in wide (<A href={NAPOLEON}>manual</A>). To compare this length with other runs, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>.</p>
 
       <h2 id="plan"><span className="n">02</span>Straight 16 ft vs L-shaped</h2>
       <figure className="zones plan14">
@@ -249,7 +249,7 @@ export function LShapeGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>What dimensions does an L-shaped outdoor kitchen need?</h2>
       <p className="big">An L-shape is two legs that meet at a corner. The useful numbers are the outside length of each leg, the 30 in counter depth the calculator assumes, the corner that both legs share, and the walkway around the open sides. NKBA asks for a walkway of at least 36 in. Keep the inside corner reachable.</p>
-      <p>The homepage designer splits linear footage into a main leg and a return leg. For 14 linear ft it draws a main leg of about 7.7 ft and a return of about 8.8 ft. Draw yours from your cabinet widths, not from a marketing size. See <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink> and <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>.</p>
+      <p>The homepage designer splits linear footage into a main leg and a return leg. For 14 linear ft it draws a main leg of about 7.7 ft and a return of about 8.8 ft. Draw yours from your cabinet widths, not from a marketing size. See <GuideLink slug="what-fits-in-a-12-ft-outdoor-kitchen">12 ft</GuideLink> and <GuideLink slug="what-fits-in-a-14-ft-outdoor-kitchen">14 ft</GuideLink>. To compare this footprint with other sizes, see <GuideLink slug="what-size-should-an-outdoor-kitchen-be">what size an outdoor kitchen should be</GuideLink>. For a compact corner L, see <Link className="link" href="/designs/corner-outdoor-kitchen">a corner outdoor kitchen</Link>.</p>
 
       <h2 id="sizes"><span className="n">02</span>8x8, 10x8 and 12x8 vs a straight run</h2>
       <div className="cmp-wrap">
@@ -313,7 +313,7 @@ export function PermitGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Do you need a permit for an outdoor kitchen?</h2>
       <p className="big">Possibly. Under the model residential code, a permit is needed to install or alter electrical, gas, mechanical or plumbing systems regulated by the code (<A href={IRC_R105}>IRC R105.1</A>). Cabinets and countertops are the least likely trigger. A new gas line, a new circuit, a sink drain, a permanent roof and work near a property line usually are. Cities adopt and amend the code, so your building department decides.</p>
-      <p>Florida, California and other states do not share one outdoor-kitchen permit rule. Ask the city or county that issues permits where you live, and describe the gas, power, water and any cover. Draw the footprint first with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>.</p>
+      <p>Florida, California and other states do not share one outdoor-kitchen permit rule. Ask the city or county that issues permits where you live, and describe the gas, power, water and any cover. Draw the footprint first with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. Permits and hookups also belong in the cost picture if you are asking <GuideLink slug="is-an-outdoor-kitchen-worth-it">whether an outdoor kitchen is worth it</GuideLink>.</p>
 
       <h2 id="triggers"><span className="n">02</span>Permit trigger matrix</h2>
       <div className="cmp-wrap">
@@ -368,6 +368,10 @@ export const HOOD_TOC = [
   { id: "size", label: "Sizing and mounting" },
   { id: "duct", label: "Ducting vs open sides" },
   { id: "jacket", label: "Insulated jackets" },
+  { id: "cover", label: "Covered or uncovered" },
+  { id: "rain", label: "Rain, sun and materials" },
+  { id: "roofs", label: "Roof types and height" },
+  { id: "open", label: "Covers on an open kitchen" },
   { id: "designs", label: "Designs" },
   { id: "cost", label: "What a hood costs" },
   { id: "faq", label: "Questions" },
@@ -392,30 +396,47 @@ export function HoodGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="jacket"><span className="n">04</span>Insulated jackets and combustible enclosures</h2>
       <p>If a grill must sit near a combustible wall or under a combustible ceiling, some makers offer insulated jackets or specify a minimum distance. Use only what your grill&apos;s manual allows. Napoleon says the cabinet frame, cabinet and countertop must be noncombustible. The hood, fan and lights need a GFCI-protected circuit (<GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>).</p>
 
-      <h2 id="designs"><span className="n">05</span>Designs with a cover or hood</h2>
+      <h2 id="cover"><span className="n">05</span>Does an outdoor kitchen need to be covered?</h2>
+      <p>No. Many outdoor kitchens are open-sky. A cover is a comfort and weather choice. It adds smoke, heat and clearance questions. NFPA says to place a grill well away from the home, deck railings, and out from under eaves and overhanging branches. Traeger says to use its built-in grills only in a well-ventilated area and never in a garage, breezeway, shed or other enclosed space. Whether a given roof counts as enclosed, and whether a hood is required, comes from the grill manual and your building department.</p>
+      <p>Can outdoor kitchens be uncovered? Yes. Uncovered is the simpler smoke path. Rain and sun then fall on the appliances and the finish, so the maker&apos;s outdoor rating and a fitted cover between cooks matter more. Follow the grill manual if it addresses rain or wind.</p>
+
+      <h2 id="rain"><span className="n">06</span>Rain and sun by appliance and by material</h2>
+      <p>On an open kitchen, rain hits the grate, the doors and the top. Use appliances the maker rates for outdoor use. An outdoor fridge has to live in heat, cold and splash; see the <GuideLink slug="outdoor-fridge-for-outdoor-kitchen">outdoor fridge guide</GuideLink>. Traeger says to keep electrical plugs, outlets and cords clear of snow and standing water and away from hot surfaces, and to use GFCI protection on the circuit or outlet for the grill.</p>
+      <p>Sun and rain also choose the finish. Stainless grade matters near salt air: ASSDA says 316 or equivalent should be the minimum within about five kilometres of the surf. Compare tops in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink> and cabinets in the <GuideLink slug="outdoor-kitchen-cabinet-materials">cabinet materials guide</GuideLink>. For heat, humidity and coastal sites, see <GuideLink slug="outdoor-kitchen-materials-for-hot-humid-and-coastal-climates">materials for hot, humid and coastal climates</GuideLink>. The counter beside a built-in gas grill must be noncombustible. Check the manufacturer&apos;s spec sheet for cut-outs and clearances.</p>
+
+      <h2 id="roofs"><span className="n">07</span>Roof types, roof height and vent-hood clearance</h2>
+      <p>A pergola is an open or slatted cover. A pavilion is a freestanding roofed structure. A solid roof or porch ceiling traps more smoke than open sky. Screens are not the same as open sky. Each type still has to meet the grill manual.</p>
+      <p>Roof height is not one outdoor standard. Traeger&apos;s Timberline build-in instructions require 18 in from nearby combustibles on the sides and back, and say that clearance to combustible materials <i>above</i> the grill must follow local codes. Weber&apos;s Summit built-in manual asks for at least 24 in from the back and sides of the grill or side burner to any surface or structure. Neither sheet publishes one roof-height number for every kitchen. Mark the lid swing, the hood mounting height from the hood maker, and the ceiling on the drawing before the roof is finished. Ask your building department for the adopted clearance above the grill.</p>
+      <p>A vent hood under a roof still needs the mounting height and airflow in the hood and grill manuals. Size it as in the hood section above. For a freestanding roofed kitchen, see the <DesignLink slug="outdoor-kitchen-pavilion" />.</p>
+
+      <h2 id="open"><span className="n">08</span>Using covers on an open kitchen</h2>
+      <p>On an uncovered kitchen, a fitted grill or island cover keeps rain and debris off between cooks. Use a cover the appliance maker allows, and do not cover a grill that is still hot. Covers do not replace the grill&apos;s outdoor rating, and they do not make an enclosed room safe. Seasonal cover use is also in the <GuideLink slug="outdoor-kitchen-maintenance-and-cleaning">maintenance guide</GuideLink>.</p>
+
+      <h2 id="designs"><span className="n">09</span>Designs with a cover or hood</h2>
       <ul className="srcs">
         <li><DesignLink slug="covered-pergola-grill-and-fireplace" />: grill under a pergola, with a vent hood in the designer load.</li>
         <li><DesignLink slug="screened-porch-lanai-kitchen-with-vent-hood" />: covered lanai run with a vent hood, fan and lighting.</li>
         <li><DesignLink slug="outdoor-kitchen-against-house-wall" />: grill under a hood against the house wall.</li>
         <li><DesignLink slug="wok-burner-outdoor-kitchen-station" />: high flame that wants the overhead clearance in the burner manual.</li>
         <li><DesignLink slug="outdoor-kitchen-under-deck" />: grill under a deck ceiling, with a vent hood.</li>
+        <li><DesignLink slug="outdoor-kitchen-pavilion" />: 16 ft run under a freestanding timber pavilion.</li>
       </ul>
       <p>The <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> covers smoke and wind. Open the <Link className="link" href="/#designer">kitchen designer</Link> or price a hood in the <MaybeCalc show={showCalculator}>cost calculator</MaybeCalc>.</p>
 
-      <h2 id="cost"><span className="n">06</span>What a vent hood costs</h2>
+      <h2 id="cost"><span className="n">10</span>What a vent hood costs</h2>
       <CostTable rows={[
         { id: "vent-hood", note: "The hood only. Ducting and roof work are by quote." },
         { id: "ceiling-fans", note: "Outdoor-rated fan, if the cover can carry one." },
         { id: "lighting", note: "Lighting." },
       ]} />
 
-      <h2 id="faq"><span className="n">07</span>Vent hood questions</h2>
+      <h2 id="faq"><span className="n">11</span>Vent hood questions</h2>
       <h3>Does an outdoor kitchen need to be covered?</h3>
-      <p>No. Many kitchens are open-sky. A cover is a comfort choice that adds smoke and clearance questions.</p>
+      <p>No. Many kitchens are open-sky. A cover is a comfort and weather choice. It adds smoke and clearance questions. NFPA says to keep a grill out from under eaves. Traeger says never to install its built-in grills in a garage, breezeway, shed or other enclosed space, and to follow local codes for clearance to combustibles above the grill. A pergola, pavilion or solid roof each still has to meet the grill manual and your building department.</p>
       <h3>Can outdoor kitchens be uncovered?</h3>
-      <p>Yes. Uncovered is the simpler smoke path. Follow the grill manual for rain and wind if the maker addresses them.</p>
+      <p>Yes. Uncovered is the simpler smoke path. Rain and sun then reach the appliances and the finish, so use outdoor-rated equipment and a fitted cover between cooks if the maker allows it. Follow the grill manual for rain and wind if the maker addresses them. Roof height and hood clearance under a cover come from the manuals and local codes.</p>
       {AI_LINE}
-      <Sources items={[SRC_NFPA, SRC_TRAEGER, SRC_NAPOLEON, SRC_PRICES]} />
+      <Sources items={[SRC_NFPA, SRC_TRAEGER, SRC_NAPOLEON, SRC_WEBER, SRC_PRICES, <>ASSDA coastal stainless FAQ, cited on the countertop and cabinet guides.</>]} />
       <p>Back to <Link className="link" href="/guides">all outdoor kitchen guides</Link>.</p>
     </div>
   );
@@ -497,6 +518,7 @@ export function WinterGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>How do you winterize an outdoor kitchen?</h2>
       <p className="big">In a climate that freezes, the job is to get water out of lines, sinks and ice makers, shut gas at the island, protect appliances the way their manuals say, and choose materials that do not take up water. The plumbing guide already asks for a shutoff you can reach so the outdoor supply can be turned off and drained before freezing weather.</p>
+      <p>Season length is one input if you are asking <GuideLink slug="is-an-outdoor-kitchen-worth-it">whether an outdoor kitchen is worth it</GuideLink>. Spring start-up after winter is in <GuideLink slug="outdoor-kitchen-maintenance-and-cleaning">maintenance and cleaning</GuideLink>. Warm, humid and coastal sites use a different materials list: <GuideLink slug="outdoor-kitchen-materials-for-hot-humid-and-coastal-climates">hot, humid and coastal materials</GuideLink>.</p>
 
       <h2 id="water"><span className="n">02</span>Shut off and drain water lines, sinks and ice makers</h2>
       <ol className="steps">
@@ -560,6 +582,7 @@ export function FrameGuideBody({ showCalculator }: GuideBodyProps) {
     <div className="prose">
       <h2 id="a"><span className="n">01</span>Cinder block, steel stud and cement board, or a modular kit?</h2>
       <p className="big">An outdoor kitchen island needs a frame that will not burn, can carry the appliances, and suits the floor under it. Three common approaches are a concrete-block (cinder block) core, galvanized steel studs with cement board, and a factory modular frame. Napoleon&apos;s built-in manual says the cabinet frame, cabinet and countertop must be noncombustible, names materials such as steel studs, cement board, ceramic tile and marble, and says not to use wood or drywall.</p>
+      <p>The frame is the DIY-friendly part of many builds: <GuideLink slug="can-you-build-your-own-outdoor-kitchen">can you build your own outdoor kitchen</GuideLink>. After the frame, compare <GuideLink slug="outdoor-kitchen-stucco-vs-stone-veneer">stucco vs stone veneer</GuideLink>.</p>
 
       <h2 id="block"><span className="n">02</span>Cinder block outdoor kitchens</h2>
       <p>A block core is the DIY path many 8 ft islands use. The calculator prices 8x8x16 concrete block and mason time for the core; veneer, stucco and stone finish hours have no public source, so the finish is Get a quote. Block is heavy. That is fine on a slab or well-built paver base, and a problem on a deck until the framing is checked. Draw the footprint with the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink> before the core is laid. For an example, see <Link className="link" href="/designs/brick-outdoor-kitchen">a block-core kitchen finished in brick</Link>.</p>

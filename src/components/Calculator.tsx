@@ -105,7 +105,7 @@ function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number;
                 <span><Icon name={it.icon} /></span>
                 <b>{it.short || it.name}</b>
                 <small>{it.subtitle}</small>
-                {c ? <span className="cost">{span(c)}</span> : <span className="cost nq" title="Get a quote">Quote</span>}
+                {c ? <span className="cost">{span(c)}</span> : <span className="cost nq" title="Get a quote">Get quote</span>}
               </button>
             );
           })}

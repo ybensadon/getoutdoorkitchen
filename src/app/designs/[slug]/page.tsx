@@ -162,7 +162,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
             </p>
             <div className="dz-acts dz-acts-main">
               <a className="btn btn-clay" href={v.designerHref} aria-label="Start from this layout">Use layout →</a>
-              <a className="btn btn-ghost" href={v.calculatorHref} aria-label="Open full cost breakdown">Cost breakdown</a>
+              <a className="btn btn-ghost" href={v.calculatorHref} aria-label="Open full cost breakdown">See breakdown</a>
               <CopyLink path={`/designs/${d.slug}`} />
             </div>
           </div>

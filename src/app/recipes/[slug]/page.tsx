@@ -84,7 +84,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
                 ))}
               </div>
               <div className="rbtns">
-                <a className="btn btn-clay" href="#steps" aria-label="Jump to recipe">See steps</a>
+                <a className="btn btn-clay" href="#steps" aria-label="Jump to recipe">See recipe</a>
                 <PrintButton className="btn btn-ghost" label="Print" />
               </div>
             </div>

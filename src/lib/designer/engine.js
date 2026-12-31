@@ -782,7 +782,7 @@ function renderScene(s, opts){
 function optBtn(label, on, attrs, extra){
   var shown = extra && extra.short ? extra.short : label;
   var aria = extra && extra.short && extra.short !== label ? ' aria-label="' + esc(label) + '"' : '';
-  var quote = extra && extra.q ? '<span class="q" title="' + esc(extra.q) + '">Quote</span>' : '';
+  var quote = extra && extra.q ? '<span class="q" title="' + esc(extra.q) + '">Get quote</span>' : '';
   return '<button type="button" class="opt' + (extra && extra.tog ? ' tog' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + aria + ' ' + attrs + '>' +
     (extra && extra.tog ? '<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>' : '') +
     (extra && extra.sw ? '<span class="sw" style="background:' + extra.sw + '"></span>' : '') +

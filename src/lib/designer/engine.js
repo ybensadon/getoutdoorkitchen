@@ -18,7 +18,7 @@ var LAYOUTS = [
 ];
 var FRAMING = [
   {id:'concrete-block', name:'Concrete block', calcBase:null},
-  {id:'steel-stud', name:'Steel stud + cement board', calcBase:null},
+  {id:'steel-stud', name:'Steel stud + cement board', short:'Steel stud', calcBase:null},
   {id:'masonry', name:'Masonry', calcBase:null},
   {id:'modular-kit', name:'Modular kit', calcBase:'modular'}
 ];
@@ -26,7 +26,7 @@ var CLAD = [
   {id:'stone-veneer', name:'Stone veneer', calc:'stone-veneer', top:'#C9B79C', left:'#B5A186', right:'#9E8A6E'},
   {id:'stucco', name:'Stucco', calc:'stucco', top:'#EFE3D0', left:'#E6D6BE', right:'#D3C0A3'},
   {id:'brick', name:'Brick', calc:'brick', top:'#B9604A', left:'#A8533E', right:'#8E4433'},
-  {id:'porcelain-tile', name:'Porcelain / tile', calc:'wood-look-porcelain', top:'#D9D2C7', left:'#CBC3B6', right:'#B3AA9C'},
+  {id:'porcelain-tile', name:'Porcelain / tile', short:'Porcelain tile', calc:'wood-look-porcelain', top:'#D9D2C7', left:'#CBC3B6', right:'#B3AA9C'},
   {id:'wood', name:'Wood', calc:'reclaimed-wood', top:'#A8744A', left:'#96643E', right:'#7C5131'}
 ];
 var TOPS = [
@@ -46,11 +46,11 @@ var PATIO = [
   {id:'deck', name:'Deck', fill:'#B98A5E', line:'#A2754B'}
 ];
 var COOK = [
-  {id:'built-in-gas-grill', name:'Built-in gas grill', sizes:['30','36','42']},
-  {id:'kamado', name:'Kamado / charcoal'},
-  {id:'pellet-grill', name:'Pellet grill / smoker'},
+  {id:'built-in-gas-grill', name:'Built-in gas grill', short:'Gas grill', sizes:['30','36','42']},
+  {id:'kamado', name:'Kamado / charcoal', short:'Kamado'},
+  {id:'pellet-grill', name:'Pellet grill / smoker', short:'Pellet grill'},
   {id:'pizza', name:'Pizza oven', fuels:[['wood-fired-pizza-oven','Wood-fired'],['gas-pizza-oven','Gas']]},
-  {id:'flat-top-plancha', name:'Flat-top griddle / teppanyaki'},
+  {id:'flat-top-plancha', name:'Flat-top griddle / teppanyaki', short:'Flat-top griddle'},
   {id:'side-burner', name:'Side burner'},
   {id:'power-burner', name:'Power burner', unpriced:true},
   {id:'warming-drawer', name:'Warming drawer'}
@@ -60,14 +60,14 @@ var STORE = [
   {id:'outdoor-refrigerator', name:'Outdoor fridge'},
   {id:'ice-maker', name:'Ice maker'},
   {id:'beverage-center', name:'Beverage center'},
-  {id:'sink-and-faucet', name:'Sink & faucet'},
+  {id:'sink-and-faucet', name:'Sink & faucet', short:'Sink'},
   {id:'trash-pull-out', name:'Trash pull-out'},
-  {id:'storage-drawers-and-doors', name:'Access doors & storage drawers'},
-  {id:'paper-towel-drawer', name:'Paper-towel / utensil drawer', unpriced:true},
+  {id:'storage-drawers-and-doors', name:'Access doors & storage drawers', short:'Storage drawers'},
+  {id:'paper-towel-drawer', name:'Paper-towel / utensil drawer', short:'Utensil drawer', unpriced:true},
   {id:'prep-station', name:'Prep station', unpriced:true},
   {id:'kegerator', name:'Kegerator'},
   {id:'wine-fridge', name:'Wine cooler'},
-  {id:'drop-in-cooler', name:'Drop-in ice bin / ice bucket'},
+  {id:'drop-in-cooler', name:'Drop-in ice bin / ice bucket', short:'Ice bin'},
   {id:'cocktail-station', name:'Cocktail station'}
 ];
 var STORE_POPULAR = ['outdoor-refrigerator', 'ice-maker', 'beverage-center', 'sink-and-faucet', 'storage-drawers-and-doors'];
@@ -80,11 +80,11 @@ var COVERS = [
 ];
 var COMFORT = [
   {id:'vent-hood', name:'Vent hood'},
-  {id:'lighting', name:'Task / under-counter LED lighting'},
-  {id:'patio-heater', name:'Gas patio heater'},
-  {id:'fire-pit-cooking-table', name:'Fire pit table'},
+  {id:'lighting', name:'Task / under-counter LED lighting', short:'LED lighting'},
+  {id:'patio-heater', name:'Gas patio heater', short:'Patio heater'},
+  {id:'fire-pit-cooking-table', name:'Fire pit table', short:'Fire pit'},
   {id:'outdoor-tv', name:'Outdoor TV'},
-  {id:'overhead-infrared-heater', name:'Overhead infrared heater'},
+  {id:'overhead-infrared-heater', name:'Overhead infrared heater', short:'Infrared heater'},
   {id:'outdoor-audio', name:'Outdoor speakers'},
   {id:'ceiling-fans', name:'Ceiling fan'},
   {id:'misting-system', name:'Misting system'}
@@ -98,7 +98,7 @@ var TABS = [
   {id:'layout', n:'1', label:'Layout', title:'Layout & size', pillar:'Function'},
   {id:'finishes', n:'2', label:'Finishes', title:'Structure & finishes', pillar:'Design'},
   {id:'cooking', n:'3', label:'Cooking', title:'Cooking', pillar:'Function'},
-  {id:'storage', n:'4', label:'Cold & prep', title:'Cold, wet, prep & storage', pillar:'Function'},
+  {id:'storage', n:'4', label:'Prep', aria:'Cold and prep', title:'Cold, wet, prep & storage', pillar:'Function'},
   {id:'comfort', n:'5', label:'Comfort', title:'Shelter, comfort & upgrades', pillar:'Function + Design'}
 ];
 
@@ -780,11 +780,14 @@ function renderScene(s, opts){
 
 /* ---------- configurator UI ---------- */
 function optBtn(label, on, attrs, extra){
-  return '<button type="button" class="opt' + (extra && extra.tog ? ' tog' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" ' + attrs + '>' +
+  var shown = extra && extra.short ? extra.short : label;
+  var aria = extra && extra.short && extra.short !== label ? ' aria-label="' + esc(label) + '"' : '';
+  var quote = extra && extra.q ? '<span class="q" title="' + esc(extra.q) + '">Quote</span>' : '';
+  return '<button type="button" class="opt' + (extra && extra.tog ? ' tog' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + aria + ' ' + attrs + '>' +
     (extra && extra.tog ? '<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>' : '') +
     (extra && extra.sw ? '<span class="sw" style="background:' + extra.sw + '"></span>' : '') +
     (extra && extra.lp ? extra.lp : '') +
-    '<span>' + esc(label) + '</span>' + (extra && extra.q ? '<span class="q">' + esc(extra.q) + '</span>' : '') + '</button>';
+    '<span>' + esc(shown) + '</span>' + quote + '</button>';
 }
 function priceTag(id){ return T.items[id] ? null : 'Get a quote'; }
 function layoutIcon(l){
@@ -801,14 +804,14 @@ function itemChip(s, list, id){
   var c = byId(list === 'cook' ? COOK : list === 'store' ? STORE : COMFORT, id);
   var attr = list === 'cook' ? 'data-cook' : list === 'store' ? 'data-store' : 'data-comfort';
   var q = (c.unpriced || (c.id !== 'pizza' && !T.items[c.id])) ? 'Get a quote' : null;
-  return optBtn(c.name, isOn(s, list, id), attr + '="' + id + '"', {tog:true, q:q});
+  return optBtn(c.name, isOn(s, list, id), attr + '="' + id + '"', {tog:true, q:q, short:c.short});
 }
 function chips(s, list, ids){ return '<div class="opts">' + ids.map(function(id){ return itemChip(s, list, id); }).join('') + '</div>'; }
 function moreBlock(s, key, list, ids, extra){
   var n = ids.length;
   var sel = ids.filter(function(id){ return isOn(s, list, id); }).length;
   var inner = '<div class="opts">' + ids.map(function(id){ return itemChip(s, list, id); }).join('') + (extra || '') + '</div>';
-  return '<details class="more" data-more="' + key + '"' + (moreOpen[key] ? ' open' : '') + '><summary><span>More appliances &amp; upgrades (+' + n + ')</span>' +
+  return '<details class="more" data-more="' + key + '"' + (moreOpen[key] ? ' open' : '') + '><summary aria-label="More appliances and upgrades, ' + n + ' more"><span>More upgrades</span>' +
     (sel ? '<span class="sel">' + sel + ' selected</span>' : '') +
     '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>' + inner + '</details>';
 }
@@ -818,15 +821,15 @@ function panelHTML(s){
   var t = byId(TABS, tab);
   h += '<div class="p-head"><h3>' + t.title + '</h3><span class="p-pillar">' + t.pillar + '</span></div>';
   if (tab === 'layout'){
-    h += group('Layout', 'Pick a shape', '<div class="opts">' + LAYOUTS.map(function(l){ return optBtn(l.name, s.layout === l.id, 'data-set="layout" data-val="' + l.id + '"', {lp: layoutIcon(l)}); }).join('') + '</div>');
+    h += group('Layout', 'Pick a shape', '<div class="opts">' + LAYOUTS.map(function(l){ return optBtn(l.name, s.layout === l.id, 'data-set="layout" data-val="' + l.id + '"', {lp: layoutIcon(l), short:l.short}); }).join('') + '</div>');
     h += group('Linear footage', 'Total counter run', '<div class="slider"><input type="range" min="6" max="30" step="1" value="' + s.ft + '" id="ftRange" aria-label="Linear footage in feet"><output>' + s.ft + ' ft</output></div><div class="ticks"><span>6 ft</span><span>30 ft</span></div>');
     h += '<div class="grp"><div class="rowline"><div><b style="font:650 14px/1.2 var(--sans)">Bar overhang</b></div><button type="button" class="switch" style="width:auto;gap:12px" aria-pressed="' + s.bar + '" data-toggle="bar"><span class="st"></span></button></div></div>';
     if (s.bar) h += group('Seating', '0–8 stools', '<div class="stepper"><button type="button" data-step="-1" aria-label="Fewer stools">−</button><output aria-live="polite">' + s.seats + '</output><button type="button" data-step="1" aria-label="More stools">+</button></div>');
   } else if (tab === 'finishes'){
-    h += group('Framing', 'Inside the island', '<div class="opts">' + FRAMING.map(function(f){ var priced = f.id === 'concrete-block'; return optBtn(f.name, s.framing === f.id, 'data-set="framing" data-val="' + f.id + '"', priced ? {} : {q:'Get a quote'}); }).join('') + '</div>');
-    h += group('Exterior cladding', '', '<div class="opts">' + CLAD.map(function(c){ return optBtn(c.name, s.clad === c.id, 'data-set="clad" data-val="' + c.id + '"', {sw:c.left, q:'Get a quote'}); }).join('') + '</div>');
-    h += group('Countertop', '', '<div class="opts">' + TOPS.map(function(c){ var priced = !!(T.countertops[c.id] && T.materials[T.countertops[c.id].material]); return optBtn(c.name, s.top === c.id, 'data-set="top" data-val="' + c.id + '"', priced ? {sw:c.top} : {sw:c.top, q:'Get a quote'}); }).join('') + '</div>');
-    h += group('Patio base', 'Underfoot', '<div class="opts">' + PATIO.map(function(c){ return optBtn(c.name, s.patio === c.id, 'data-set="patio" data-val="' + c.id + '"', {sw:c.fill, q:'Get a quote'}); }).join('') + '</div>');
+    h += group('Framing', 'Inside the island', '<div class="opts">' + FRAMING.map(function(f){ var priced = f.id === 'concrete-block'; return optBtn(f.name, s.framing === f.id, 'data-set="framing" data-val="' + f.id + '"', priced ? {short:f.short} : {q:'Get a quote', short:f.short}); }).join('') + '</div>');
+    h += group('Exterior cladding', '', '<div class="opts">' + CLAD.map(function(c){ return optBtn(c.name, s.clad === c.id, 'data-set="clad" data-val="' + c.id + '"', {sw:c.left, q:'Get a quote', short:c.short}); }).join('') + '</div>');
+    h += group('Countertop', '', '<div class="opts">' + TOPS.map(function(c){ var priced = !!(T.countertops[c.id] && T.materials[T.countertops[c.id].material]); return optBtn(c.name, s.top === c.id, 'data-set="top" data-val="' + c.id + '"', priced ? {sw:c.top, short:c.short} : {sw:c.top, q:'Get a quote', short:c.short}); }).join('') + '</div>');
+    h += group('Patio base', 'Underfoot', '<div class="opts">' + PATIO.map(function(c){ return optBtn(c.name, s.patio === c.id, 'data-set="patio" data-val="' + c.id + '"', {sw:c.fill, q:'Get a quote', short:c.short}); }).join('') + '</div>');
     h += '<p class="hint">Finishes without a sourced price yet show “Get a quote” and are listed beside your range, never guessed.</p>';
   } else if (tab === 'cooking'){
     h += chips(s, 'cook', COOK.filter(function(c){ return COOK_MORE.indexOf(c.id) < 0; }).map(function(c){ return c.id; }));
@@ -837,8 +840,8 @@ function panelHTML(s){
     h += chips(s, 'store', STORE_POPULAR);
     h += moreBlock(s, 'storage', 'store', STORE_MORE);
   } else if (tab === 'comfort'){
-    h += group('Shelter', '', '<div class="opts">' + COVERS.map(function(c){ return optBtn(c.name, s.cover === c.id, 'data-set="cover" data-val="' + c.id + '"'); }).join('') + '</div>');
-    var stools = s.bar ? optBtn('Bar stools (' + s.seats + ')', s.seats > 0, 'data-jump-tab="layout"', {tog:true}) : '';
+    h += group('Shelter', '', '<div class="opts">' + COVERS.map(function(c){ return optBtn(c.name, s.cover === c.id, 'data-set="cover" data-val="' + c.id + '"', {short:c.short}); }).join('') + '</div>');
+    var stools = s.bar ? optBtn('Bar stools', s.seats > 0, 'data-jump-tab="layout"', {tog:true}) : '';
     h += group('Comfort & upgrades', '', '<div class="opts">' + COMFORT_POPULAR.slice(0, 2).map(function(id){ return itemChip(s, 'comfort', id); }).join('') + stools +
       COMFORT_POPULAR.slice(2).map(function(id){ return itemChip(s, 'comfort', id); }).join('') + '</div>' + moreBlock(s, 'comfort', 'comfort', COMFORT_MORE));
     h += group('Utilities', '', '<button type="button" class="switch" aria-pressed="' + s.gfci + '" data-toggle="gfci"><span><b>GFCI electrical</b><small>Outdoor circuit and weather-resistant outlets, priced from cable, outlet and electrician time</small></span><span class="st"></span></button>' +
@@ -864,13 +867,14 @@ function renderTabs(){
   var bd = badges(S);
   $('#tabs').innerHTML = TABS.map(function(t){
     var pil = t.id === 'finishes' ? 'Design' : (t.id === 'comfort' ? '' : 'Function');
-    return '<button type="button" class="tab" role="tab" id="tab-' + t.id + '" aria-selected="' + (tab === t.id) + '" aria-controls="panel" data-tab="' + t.id + '">' +
+    return '<button type="button" class="tab" role="tab" id="tab-' + t.id + '" aria-selected="' + (tab === t.id) + '" aria-controls="panel" data-tab="' + t.id + '" aria-label="' + t.n + ' ' + (t.aria || t.label) + '">' +
       '<span class="tn">' + t.n + '</span><span class="tl">' + t.label + '</span>' + (bd[t.id] ? '<span class="tb" aria-label="' + bd[t.id] + ' selected">' + bd[t.id] + '</span>' : '') + '</button>';
   }).join('');
   var i = TABS.findIndex(function(t){ return t.id === tab; });
   $('#backBtn').disabled = i === 0;
   var nx = TABS[i + 1];
-  $('#nextBtn').textContent = nx ? 'Next: ' + nx.title + ' →' : 'See your cost & share →';
+  $('#nextBtn').textContent = nx ? 'Next →' : 'See cost →';
+  $('#nextBtn').setAttribute('aria-label', nx ? 'Next: ' + nx.title : 'See your cost');
 }
 
 function renderCost(){
@@ -919,21 +923,21 @@ function syncUrl(){
   try { history.replaceState(null, '', location.pathname + '?' + toQuery(S) + (location.hash || '')); } catch (e) {}
 }
 
-/* CTA copy: "Build Mine" while the design is the untouched default, "Open my full design" once customized. */
+/* CTA copy: "Build Mine" while the design is the untouched default, "Open design" once customized. */
 var ARROW = ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 /* Mobile dock primary action: same copy rule as the estimate-bar CTA. */
 function renderDockCta(){
   var d = $('#dockCost'); if (!d) return;
   var custom = isCustomized();
-  d.textContent = custom ? 'Open my full design' : 'Build Mine';
-  d.setAttribute('aria-label', (custom ? 'Open my full design' : 'Build Mine') + ': go to your live estimate');
+  d.textContent = custom ? 'Open design' : 'Build Mine';
+  d.setAttribute('aria-label', custom ? 'Open my full design: go to your live estimate' : 'Build Mine: go to your live estimate');
   d.dataset.cta = custom ? 'open' : 'build';
 }
 
 function renderCta(){
   var a = $('#openCalc'); if (!a) return;
   var custom = isCustomized();
-  a.innerHTML = (custom ? 'Open my full design' : 'Build Mine') + ARROW;
+  a.innerHTML = (custom ? 'Open design' : 'Build Mine') + ARROW;
   a.setAttribute('aria-label', custom ? 'Open my full design in the full cost calculator' : 'Build Mine: open this design in the full cost calculator');
   a.dataset.cta = custom ? 'open' : 'build';
   renderDockCta();
@@ -941,13 +945,13 @@ function renderCta(){
 
 /* ---------- modular building-block strip ---------- */
 var selBlk = null;
-var SHORT = {'built-in-gas-grill':'Gas grill', 'kamado':'Kamado', 'pellet-grill':'Pellet grill', 'wood-fired-pizza-oven':'Pizza oven', 'gas-pizza-oven':'Gas pizza oven',
+var SHORT = {'built-in-gas-grill':'Gas grill', 'kamado':'Kamado', 'pellet-grill':'Pellet grill', 'wood-fired-pizza-oven':'Pizza oven', 'gas-pizza-oven':'Gas oven',
   'flat-top-plancha':'Flat-top griddle', 'side-burner':'Side burner', 'power-burner':'Power burner', 'warming-drawer':'Warming drawer',
-  'outdoor-refrigerator':'Outdoor fridge', 'ice-maker':'Ice maker', 'beverage-center':'Beverage center', 'sink-and-faucet':'Sink & faucet', 'trash-pull-out':'Trash pull-out',
-  'storage-drawers-and-doors':'Drawers & doors', 'paper-towel-drawer':'Towel drawer', 'prep-station':'Prep station', 'kegerator':'Kegerator', 'wine-fridge':'Wine cooler',
-  'drop-in-cooler':'Drop-in ice bin', 'cocktail-station':'Cocktail station'};
+  'outdoor-refrigerator':'Outdoor fridge', 'ice-maker':'Ice maker', 'beverage-center':'Beverage center', 'sink-and-faucet':'Sink', 'trash-pull-out':'Trash pull-out',
+  'storage-drawers-and-doors':'Storage drawers', 'paper-towel-drawer':'Utensil drawer', 'prep-station':'Prep station', 'kegerator':'Kegerator', 'wine-fridge':'Wine cooler',
+  'drop-in-cooler':'Ice bin', 'cocktail-station':'Cocktail station'};
 function blockWidthLabel(s, id){ var w = WIDTHS(s)[id] || 2; if (id === 'built-in-gas-grill') return s.grill + '″'; return Math.round((w - 0.3) * 12) + '″'; }
-function blockName(s, id){ return (id === 'built-in-gas-grill' ? s.grill + '″ ' : '') + (SHORT[id] || NAMES[id] || id); }
+function blockName(s, id){ return SHORT[id] || NAMES[id] || id; }
 function arrangementTips(s, A, overflow){
   var tips = [], HOT = ['built-in-gas-grill', 'kamado', 'pellet-grill', 'wood-fired-pizza-oven', 'gas-pizza-oven', 'flat-top-plancha', 'side-burner', 'power-burner'];
   var COLD = ['outdoor-refrigerator', 'ice-maker', 'beverage-center', 'kegerator', 'wine-fridge'];
@@ -1024,7 +1028,7 @@ var kbFocus = false;
 
 function exampleHTML(x, i){
     var e = estimate(x.cfg);
-    return '<button type="button" class="ex" data-ex="' + i + '"><div class="thumb">' + renderScene(x.cfg, {thumb:true}) + '</div><div class="b"><h3>' + esc(x.name) + '</h3><p>' + esc(x.desc) + '</p><div class="pr">' + span(e.total) + '<small>Priced parts only · Get a quote for finishes</small></div><span class="go">Load into the designer →</span></div></button>';
+    return '<button type="button" class="ex" data-ex="' + i + '"><div class="thumb">' + renderScene(x.cfg, {thumb:true}) + '</div><div class="b"><h3>' + esc(x.name) + '</h3><p>' + esc(x.desc) + '</p><div class="pr">' + span(e.total) + '<small>Priced parts only · Get a quote for finishes</small></div><span class="go">Load design →</span></div></button>';
 }
 function renderExamples(){
   var g = $('#exGrid');
@@ -1152,7 +1156,7 @@ on(document, 'click', function(ev){
   if (el.id === 'backBtn'){ var i2 = TABS.findIndex(function(t){ return t.id === tab; }); if (i2 > 0){ tab = TABS[i2 - 1].id; $('#panel').innerHTML = panelHTML(S); renderTabs(); } return; }
   if (el.id === 'copyLink'){
     var url = 'https://www.getoutdoorkitchen.com/?' + toQuery(S) + '#designer';
-    var done = function(){ el.querySelector('span').textContent = 'Link copied'; copyTimer = setTimeout(function(){ var sp = el.querySelector('span'); if (sp) sp.textContent = 'Copy shareable link'; }, 1800); };
+    var done = function(){ el.querySelector('span').textContent = 'Link copied'; copyTimer = setTimeout(function(){ var sp = el.querySelector('span'); if (sp) sp.textContent = 'Copy link'; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
     return;
   }

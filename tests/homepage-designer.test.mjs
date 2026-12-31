@@ -48,6 +48,7 @@ test("homepage: designer hero, H1, section order, no photo-render chip, no email
   const card = read("src/components/DesignCard.tsx");
   assert.doesNotMatch(card, /View design/);
   assert.match(card, /className="dz-card-main"/);
+  assert.match(card, /Use layout/);
   assert.match(card, /Start from this layout/);
   assert.doesNotMatch(card, /<Link[^>]*>[\s\S]*<Link/);
   const all = page + designer + read("src/lib/designer/engine.js") + read("src/app/designer.css");
@@ -154,16 +155,17 @@ test("'Back to my design' returns to / with the design and arr restored", () => 
   const changed = designHref({ ...s, items: s.items.filter((i) => i !== "drop-in-cooler") }, design);
   assert.equal(new URLSearchParams(changed.slice(2)).get("arr"), null);
   const calc = read("src/components/Calculator.tsx");
-  assert.match(calc, /Back to my design →/);
+  assert.match(calc, /View design →/);
+  assert.match(calc, /Back to my design/);
   assert.doesNotMatch(calc, /href="\/contractors">Find builders/);
 });
 
-test("'Build Mine' is the untouched-default CTA and switches to 'Open my full design' once customized", () => {
+test("'Build Mine' is the untouched-default CTA and switches to 'Open design' once customized", () => {
   const designer = read("src/components/Designer.tsx");
   assert.match(designer, /Build Mine/);
   assert.match(designer, /data-cta="build"/);
   const eng = read("src/lib/designer/engine.js");
-  assert.match(eng, /custom \? 'Open my full design' : 'Build Mine'/);
+  assert.match(eng, /custom \? 'Open design' : 'Build Mine'/);
 });
 
 test("mobile dock primary action starts as 'Build Mine' and the engine switches it once customized", () => {

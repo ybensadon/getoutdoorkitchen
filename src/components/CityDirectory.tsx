@@ -83,8 +83,8 @@ export function CityDirectory({ groups, count }: { groups: CityGroup[]; count: n
         </div>
       )}
       <details id="all-cities" className="cdir-details">
-        <summary>
-          <span>All {count} cities we cover</span>
+        <summary aria-label={"All " + count + " cities we cover"}>
+          <span>All cities</span>
           <svg className="cdir-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

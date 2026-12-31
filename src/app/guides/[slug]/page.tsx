@@ -128,14 +128,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <span className="eyebrow light">Tool</span>
                 <h4>Price this layout</h4>
                 <p>Plan the layout with appliances and extras. Ranges show only where a line has a dated, cited source.</p>
-                <Link className="btn btn-clay" href="/cost-calculator">Open the calculator</Link>
+                <Link className="btn btn-clay" href="/cost-calculator" aria-label="Open the calculator">Open calculator</Link>
               </div>
             )}
             <div className="acard">
               <span className="eyebrow">Printable</span>
               <h4>{g.slug === "planning-your-outdoor-kitchen-layout" ? "Layout checklist" : "Guide checklist"}</h4>
               <p>Print this page for site visits. No email needed.</p>
-              <PrintButton className="btn btn-ghost" label="Print this guide" />
+              <PrintButton className="btn btn-ghost" label="Print guide" />
             </div>
           </aside>
         </article>

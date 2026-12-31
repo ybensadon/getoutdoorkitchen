@@ -14,7 +14,7 @@
 .ny .h3{margin:0}
 .ny-line{margin-top:10px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
 .ny-note{font-weight:600;color:var(--ink)}
-.ny-textbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;background:none;border:0;font:inherit;font-weight:650;color:var(--clay);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ny-textbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 2px;background:none;border:0;font:inherit;font-size:16px;font-weight:650;color:var(--clay);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .ny-textbtn:disabled{color:var(--mute);cursor:progress}
 .ny-textbtn:focus-visible,.ny-row:focus-visible,.ny-cta:focus-visible,.cdir-details summary:focus-visible,.cdir-state a:focus-visible,.cdir-filter input:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:10px}
 .ny-queued{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px dashed var(--line);font-size:15px;line-height:1.5;color:var(--ink-2);max-width:900px}
@@ -22,7 +22,7 @@
 .ny-primary{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:6px;min-height:204px}
 .ny-city{font:400 30px/1.12 var(--serif);margin:6px 0 0}
 .ny-count{color:var(--ink-2);font-size:15.5px}
-.ny-cta{margin-top:auto;align-self:flex-start;min-height:48px;white-space:normal;text-align:center}
+.ny-cta{margin-top:auto;align-self:flex-start;min-height:56px;white-space:nowrap;text-align:center}
 .ny-rows{grid-column:span 6;display:grid;gap:12px;align-content:start;list-style:none;margin:0;padding:0}
 @media (min-width:761px){
   .ny-rows{display:flex;flex-direction:column;height:100%;align-content:stretch}

@@ -74,7 +74,7 @@ async function DesignsHubBody({ searchParams }: { searchParams: PageProps<"/desi
             <p>No designs match these filters yet.</p>
             <div className="dz-acts">
               <Link className="btn btn-ghost" href="/designs">Clear filters</Link>
-              <Link className="btn btn-clay" href="/#designer">Build this custom in the designer →</Link>
+              <Link className="btn btn-clay" href="/#designer" aria-label="Build this custom in the designer">Open designer →</Link>
             </div>
           </div>
           <p className="dz-more">

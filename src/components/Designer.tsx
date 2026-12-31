@@ -95,8 +95,8 @@ export function Designer({ prices, preview }: { prices: PriceTable; preview: Des
                 <button type="button" className="back" id="backBtn" disabled>
                   ← Back
                 </button>
-                <button type="button" className="next" id="nextBtn">
-                  Next: Structure & finishes →
+                <button type="button" className="next" id="nextBtn" aria-label="Next: Structure and finishes">
+                  Next →
                 </button>
               </div>
             </div>
@@ -115,16 +115,16 @@ export function Designer({ prices, preview }: { prices: PriceTable; preview: Des
               </div>
               <div className="cb-lines" id="cbLines" dangerouslySetInnerHTML={{ __html: preview.cbLines }} />
               <div className="cb-acts">
-                {/* Untouched default design: "Build Mine". The engine switches it to "Open my full design" once the visitor customizes. */}
+                {/* Untouched default design: "Build Mine". The engine switches it to "Open design" once the visitor customizes. */}
                 <a className="btn btn-clay" id="openCalc" href={preview.calcHref} data-cta="build" aria-label="Build Mine: open this design in the full cost calculator">
                   Build Mine {ARROW}
                 </a>
-                <button type="button" className="btn btn-ghost" id="copyLink">
+                <button type="button" className="btn btn-ghost" id="copyLink" aria-label="Copy shareable link">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
                     <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
                   </svg>
-                  <span>Copy shareable link</span>
+                  <span>Copy link</span>
                 </button>
               </div>
               <p className="cb-note" id="cbNote" dangerouslySetInnerHTML={{ __html: preview.cbNote }} />
@@ -164,7 +164,7 @@ export function DesignerDock({ preview }: { preview: DesignerPreview }) {
       <a className="btn btn-ghost btn-sm" href="#config" id="dockEdit">
         Edit design
       </a>
-      {/* Untouched default design: "Build Mine". Switches to "Open my full design" once customized. */}
+      {/* Untouched default design: "Build Mine". Switches to "Open design" once customized. */}
       <button
         type="button"
         className="btn btn-clay btn-sm"

@@ -138,7 +138,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
             <div className="pv-legend" dangerouslySetInnerHTML={{ __html: v.legend }} />
             <div className="blocks dz-readonly">
               <div className="runs" dangerouslySetInnerHTML={{ __html: v.runs }} />
-              <p className="dz-rearrange">Want to rearrange it? <a className="link" href={v.designerHref}>Start from this layout</a> and change anything.</p>
+              <p className="dz-rearrange">Want to rearrange it? <a className="link" href={v.designerHref} aria-label="Start from this layout">Use layout</a> and change anything.</p>
             </div>
           </div>
 
@@ -161,8 +161,8 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
               <b>AI-assisted estimate:</b> this design is matched to dated, cited prices so you can compare designs. “Get a quote” marks parts without a sourced price yet. <Link className="link" href="/cost-calculator#sources">See sources</Link>.
             </p>
             <div className="dz-acts dz-acts-main">
-              <a className="btn btn-clay" href={v.designerHref}>Start from this layout →</a>
-              <a className="btn btn-ghost" href={v.calculatorHref}>Open full cost breakdown</a>
+              <a className="btn btn-clay" href={v.designerHref} aria-label="Start from this layout">Use layout →</a>
+              <a className="btn btn-ghost" href={v.calculatorHref} aria-label="Open full cost breakdown">Cost breakdown</a>
               <CopyLink path={`/designs/${d.slug}`} />
             </div>
           </div>

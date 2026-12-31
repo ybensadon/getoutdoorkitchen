@@ -36,8 +36,8 @@ export function DesignCard({ d, prices, heading = "h2" }: { d: CuratedDesign; pr
         </div>
       </Link>
       <div className="dz-acts">
-        <a className="btn btn-ghost btn-sm" href={v.designerHref}>
-          Start from this layout
+        <a className="btn btn-ghost btn-sm" href={v.designerHref} aria-label={"Start from this layout: " + d.title}>
+          Use layout
         </a>
       </div>
     </article>

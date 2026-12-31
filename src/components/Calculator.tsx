@@ -58,9 +58,9 @@ function Check({ on }: { on: boolean }) {
 
 function Opt({ o, on, onClick, className = "" }: { o: CalcOption; on: boolean; onClick: () => void; className?: string }) {
   return (
-    <button type="button" className={("opt " + className + (on ? " on" : "")).trim()} aria-pressed={on} onClick={onClick}>
+    <button type="button" className={("opt " + className + (on ? " on" : "")).trim()} aria-pressed={on} aria-label={o.short ? o.name : undefined} onClick={onClick}>
       {o.swatch ? <i style={{ background: o.swatch }} /> : null}
-      {o.swatch ? <span><b>{o.name}</b><small>{o.note}</small></span> : <><b>{o.name}</b><small>{o.note}</small></>}
+      {o.swatch ? <span><b>{o.short || o.name}</b><small>{o.note}</small></span> : <><b>{o.short || o.name}</b><small>{o.note}</small></>}
     </button>
   );
 }
@@ -100,12 +100,12 @@ function Row({ row, idx, selected, toggle, costs }: { row: CalcRow; idx: number;
             const on = selected.has(it.id);
             const c = costs[it.id];
             return (
-              <button key={it.id} type="button" className={"opt app" + (on ? " on" : "")} aria-pressed={on} onClick={() => toggle(it.id)}>
+              <button key={it.id} type="button" className={"opt app" + (on ? " on" : "")} aria-pressed={on} aria-label={it.short ? it.name : undefined} onClick={() => toggle(it.id)}>
                 <Check on={on} />
                 <span><Icon name={it.icon} /></span>
-                <b>{it.name}</b>
+                <b>{it.short || it.name}</b>
                 <small>{it.subtitle}</small>
-                {c ? <span className="cost">{span(c)}</span> : <span className="cost nq">Get a quote</span>}
+                {c ? <span className="cost">{span(c)}</span> : <span className="cost nq" title="Get a quote">Get quote</span>}
               </button>
             );
           })}
@@ -201,11 +201,11 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
             <div className="sh"><span className="num">1</span><h2>Layout</h2><small>Shape of the counter run</small></div>
             <div className="opts o5">
               {catalog.layouts.map((o) => (
-                <button key={o.id} type="button" className={"opt lay" + (s.layout === o.id ? " on" : "")} aria-pressed={s.layout === o.id} onClick={() => set("layout", o.id)}>
+                <button key={o.id} type="button" className={"opt lay" + (s.layout === o.id ? " on" : "")} aria-pressed={s.layout === o.id} aria-label={o.short ? o.name : undefined} onClick={() => set("layout", o.id)}>
                   <svg viewBox="0 0 80 56" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {o.rect ? <rect x="18" y="20" width="44" height="16" rx="3" /> : <path d={o.path} />}
                   </svg>
-                  <b>{o.name}</b><small>{o.note}</small>
+                  <b>{o.short || o.name}</b><small>{o.note}</small>
                 </button>
               ))}
             </div>
@@ -268,7 +268,7 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
               </div>
             )}
             <div className="acts">
-              <Link className="btn btn-clay" href={designHref(s, design)}>Back to my design →</Link>
+              <Link className="btn btn-clay" href={designHref(s, design)} aria-label="Back to my design">View design →</Link>
               <button type="button" className="btn btn-line-light" onClick={save}>Save plan</button>
             </div>
             <p className="fine">
@@ -285,7 +285,7 @@ export function Calculator({ catalog, prices, cities, utilityIds }: { catalog: C
                   else done();
                 }}
               >
-                {copied ? "Link copied" : "Copy shareable link"}
+                {copied ? "Link copied" : "Copy link"}
               </button>
               {" · "}
               <Link href="/contractors">Ready to build? Browse local builders</Link>

@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-type Group = { key: string; label: string; options: { id: string; label: string }[] };
+type Group = { key: string; label: string; options: { id: string; label: string; aria?: string }[] };
 
 export const FILTER_GROUPS: Group[] = [
   { key: "layout", label: "Layout", options: [{ id: "straight", label: "Straight" }, { id: "l-shape", label: "L-shaped" }, { id: "u-shape", label: "U-shaped" }, { id: "island", label: "Island" }, { id: "galley", label: "Galley" }] },
   { key: "budget", label: "Budget tier", options: [{ id: "under-10k", label: "Under $10k" }, { id: "10-20k", label: "$10k–$20k" }, { id: "20-35k", label: "$20k–$35k" }, { id: "35k-plus", label: "$35k+" }] },
   { key: "shelter", label: "Shelter", options: [{ id: "open", label: "Open sky" }, { id: "pergola", label: "Pergola" }, { id: "covered", label: "Covered" }] },
-  { key: "feature", label: "Signature feature", options: [{ id: "pizza-oven", label: "Pizza oven" }, { id: "outdoor-tv", label: "Outdoor TV" }, { id: "bar-seating", label: "Bar seating" }, { id: "smoker-kamado", label: "Smoker / Kamado" }, { id: "ice-bin-cocktail", label: "Built-in ice bin" }, { id: "flat-top", label: "Flat-top griddle" }] },
+  { key: "feature", label: "Signature feature", options: [{ id: "pizza-oven", label: "Pizza oven" }, { id: "outdoor-tv", label: "Outdoor TV" }, { id: "bar-seating", label: "Bar seating" }, { id: "smoker-kamado", label: "Smoker/Kamado", aria: "Smoker or Kamado" }, { id: "ice-bin-cocktail", label: "Ice bin", aria: "Built-in ice bin" }, { id: "flat-top", label: "Flat-top griddle" }] },
 ];
 
 type Sel = Record<string, string[]>;
@@ -93,7 +93,7 @@ export function DesignFilters({ total }: { total: number }) {
             {g.options.map((o) => {
               const on = (sel[g.key] || []).includes(o.id);
               return (
-                <button key={o.id} type="button" className={"dz-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => toggle(g.key, o.id)}>
+                <button key={o.id} type="button" className={"dz-chip" + (on ? " on" : "")} aria-pressed={on} aria-label={o.aria} onClick={() => toggle(g.key, o.id)}>
                   {o.label}
                 </button>
               );

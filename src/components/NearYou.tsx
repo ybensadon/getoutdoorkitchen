@@ -101,12 +101,12 @@ export function NearYou({ listHref = "#cities", groups, count }: { listHref?: st
 
   const actions = (
     <>
-      <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating}>
-        {locating ? "Finding your location…" : "Use my location"}
+      <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating} aria-label="Use my location">
+        {locating ? "Locating" : "Use location"}
       </button>
       <span aria-hidden="true"> · </span>
-      <a className="ny-textbtn" href={listHref} onClick={chooseCity}>
-        Choose a city
+      <a className="ny-textbtn" href={listHref} onClick={chooseCity} aria-label="Choose a city">
+        Choose city
       </a>
     </>
   );
@@ -121,14 +121,14 @@ export function NearYou({ listHref = "#cities", groups, count }: { listHref?: st
           <h2 id="ny-fallback-h" className="h3">Find outdoor kitchen builders in your city</h2>
           <p className="ny-line">
             {note && <span className="ny-note">{note} </span>}
-            <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating}>
-              {locating ? "Finding your location…" : "Use my location"}
+            <button type="button" className="ny-textbtn" onClick={useMyLocation} disabled={locating} aria-label="Use my location">
+              {locating ? "Locating" : "Use location"}
             </button>
             {!groups && (
               <>
                 <span aria-hidden="true"> · </span>
-                <a className="ny-textbtn" href={listHref}>
-                  Choose a city
+                <a className="ny-textbtn" href={listHref} aria-label="Choose a city">
+                  Choose city
                 </a>
               </>
             )}
@@ -170,8 +170,8 @@ function Results({ data, fromDevice, actions }: { data: NearbyResponse; fromDevi
             {nearest.builders} {nearest.builders === 1 ? "builder" : "builders"} listed
             {nearest.about ? <> · about {nearest.about} mi</> : null}
           </p>
-          <Link className="btn btn-clay ny-cta" href={nearest.path}>
-            See builders in {nearest.name}
+          <Link className="btn btn-clay ny-cta" href={nearest.path} aria-label={"See builders in " + nearest.name}>
+            See builders
           </Link>
         </div>
         {data.others.length > 0 && (

@@ -18,7 +18,11 @@ test("81 items in 9 rows, unique ids, icons exist", () => {
 
 test("no prices in the catalog", () => {
   assert.ok(!/\$\d/.test(JSON.stringify(cat)));
-  for (const i of cat.rows.flatMap((r) => r.items)) assert.deepEqual(Object.keys(i).sort(), ["icon", "id", "name", "subtitle"]);
+  for (const i of cat.rows.flatMap((r) => r.items)) {
+    const keys = Object.keys(i).sort();
+    assert.ok(keys.includes("icon") && keys.includes("id") && keys.includes("name") && keys.includes("subtitle"));
+    assert.ok(keys.every((k) => ["icon", "id", "name", "short", "subtitle"].includes(k)), keys.join(","));
+  }
 });
 
 test("every recipe's 'what you need' item exists in the calculator", () => {

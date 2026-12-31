@@ -28,8 +28,8 @@ export default async function NotFound() {
             </h1>
             <p className="lede">The page you&apos;re after isn&apos;t here. It may have moved, or it may not be built yet. Pick a way back in:</p>
             <div className="btns">
-              <Link className="btn btn-clay" href="/">Back to home <Arrow /></Link>
-              <Link className="btn btn-line-light" href="/guides">Read the guides</Link>
+              <Link className="btn btn-clay" href="/" aria-label="Back to home">Go home <Arrow /></Link>
+              <Link className="btn btn-line-light" href="/guides" aria-label="Read the guides">View guides</Link>
             </div>
           </div>
         </div>

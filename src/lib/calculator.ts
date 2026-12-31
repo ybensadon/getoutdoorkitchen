@@ -5,9 +5,9 @@ import { db } from "./db";
 import type { IconName } from "./icons";
 import { mergePrices, type PriceFile } from "./price-data";
 
-export type CalcItem = { id: string; name: string; subtitle: string; icon: IconName };
+export type CalcItem = { id: string; name: string; short?: string; subtitle: string; icon: IconName };
 export type CalcRow = { name: string; icon: IconName; items: CalcItem[] };
-export type CalcOption = { id: string; name: string; note: string; swatch?: string; path?: string; rect?: boolean };
+export type CalcOption = { id: string; name: string; short?: string; note: string; swatch?: string; path?: string; rect?: boolean };
 export type CalcCatalog = {
   layouts: CalcOption[];
   covers: CalcOption[];

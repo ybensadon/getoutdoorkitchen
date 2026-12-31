@@ -41,19 +41,20 @@ const PUBLISHED = [
   "outdoor-kitchen-stucco-vs-stone-veneer",
   "outdoor-kitchen-maintenance-and-cleaning",
   "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates",
+  "outdoor-kitchen-on-a-sloped-patio",
 ];
 
 test("the published guides fill a grid without a lone card", () => {
   const guides = renderableGuides();
   assert.deepEqual(guides.map((g) => g.slug), PUBLISHED);
   for (const g of guides) assert.equal(g.published, true);
-  // /guides hub: stays 3 columns; 36 cards fill the last row.
+  // /guides hub: stays 3 columns; 37 cards leave one card on the last row, which g-fill spans.
   const hub = readFileSync(new URL("../src/app/guides/page.tsx", import.meta.url), "utf8");
   assert.match(hub, /className=\{guidesHubGridClass\(published\.length\)\}/);
   assert.equal(guidesHubGridClass(12), "g g3");
   assert.equal(guidesHubGridClass(13), "g g3 g-fill");
-  assert.equal(guidesHubGridClass(guides.length), "g g3");
-  assert.equal(guides.length % 3, 0);
+  assert.equal(guidesHubGridClass(guides.length), "g g3 g-fill");
+  assert.equal(guides.length % 3, 1);
   const css = readFileSync(new URL("../src/app/guides/guide.css", import.meta.url), "utf8");
   assert.match(css, /\.g3\.g-fill > \.gcard-x:last-child\{grid-column:1\/-1/);
 });
@@ -114,6 +115,7 @@ test("published guide seo titles and descriptions fit the result limits", () => 
     "outdoor-kitchen-stucco-vs-stone-veneer": ["Outdoor Kitchen Stucco vs Stone Veneer", "Outdoor kitchen stucco vs stone veneer vs brick: weight, cracks and freeze, finish and color, maintenance, and cement-board framing."],
     "outdoor-kitchen-maintenance-and-cleaning": ["Outdoor Kitchen Maintenance & Cleaning", "Outdoor kitchen maintenance: stainless care, sealing tops, gas leak checks, sink and drain flush, covers and spring start-up."],
     "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates": ["Hot, Humid & Coastal Kitchen Materials", "Outdoor kitchen materials for heat, humidity and salt air: cabinets, 316 stainless, UV-stable tops, fasteners, drainage and rain protection."],
+    "outdoor-kitchen-on-a-sloped-patio": ["Outdoor Kitchen on a Sloped Patio: Leveling & Drainage", "Outdoor kitchen on a sloped patio: measure the drop, level cabinets, keep rainwater draining, and plan terraces, gas, water and power."],
   };
   for (const g of renderableGuides()) {
     const updatedOnDec31 = new Set([
@@ -130,13 +132,14 @@ test("published guide seo titles and descriptions fit the result limits", () => 
       "outdoor-kitchen-stucco-vs-stone-veneer",
       "outdoor-kitchen-maintenance-and-cleaning",
       "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates",
+      "what-fits-in-an-8-ft-outdoor-kitchen",
+      "outdoor-kitchen-on-a-sloped-patio",
     ]);
     const updatedOnDec29 = new Set([
       "planning-your-outdoor-kitchen-layout",
       "outdoor-kitchen-countertop-materials",
       "outdoor-kitchen-on-a-deck",
       "outdoor-kitchen-counter-height-and-depth",
-      "what-fits-in-an-8-ft-outdoor-kitchen",
       "outdoor-kitchen-distance-from-house-and-clearances",
       "outdoor-kitchen-gas-line-and-fuel-guide",
       "l-shaped-outdoor-kitchen-dimensions",

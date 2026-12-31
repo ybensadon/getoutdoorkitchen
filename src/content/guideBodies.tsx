@@ -24,6 +24,7 @@ import {
   CLIMATE_TOC, ClimateGuideBody, DIY_TOC, DiyGuideBody, KITS_TOC, KitsGuideBody, MAINT_TOC, MaintGuideBody,
   SIZE_TOC, SizeGuideBody, STUCCO_TOC, StuccoGuideBody, WORTH_TOC, WorthGuideBody,
 } from "./batch-guides-1231";
+import { SLOPE_TOC, SlopeGuideBody } from "./outdoor-kitchen-on-a-sloped-patio";
 import type { PhotoKey } from "@/lib/photos";
 
 export type TocItem = { id: string; label: string };
@@ -156,5 +157,6 @@ export const GUIDE_BODIES: Record<string, GuideBody> = {
   "outdoor-kitchen-stucco-vs-stone-veneer": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen stucco vs stone <i>veneer.</i></>, lede: "Stucco is a coating. Stone veneer is a heavier facing. Brick is a third masonry finish. Here is how they compare on weight, weather, finish and care.", crumbLabel: "Stucco vs stone", readTime: "5 minutes", level: "Beginner", photo: "ok_covered", photoAlt: "A covered patio with a grill and a table", toc: STUCCO_TOC, Body: StuccoGuideBody },
   "outdoor-kitchen-maintenance-and-cleaning": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen maintenance and <i>cleaning.</i></>, lede: "A seasonal checklist: stainless, sealed tops, gas leak checks, the sink and drain, covers, and spring start-up.", crumbLabel: "Maintenance", readTime: "5 minutes", level: "Beginner", photo: "ok_steel", photoAlt: "Stainless steel built-in grill and drawers in a stone-topped outdoor kitchen island", toc: MAINT_TOC, Body: MaintGuideBody },
   "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates": { eyebrow: "Guide · Materials", h1: <>Outdoor kitchen materials for hot, humid and coastal <i>climates.</i></>, lede: "Heat, humidity and salt air change cabinets, stainless grade, tops and fasteners. Here is what to ask, with a short dry-climate note.", crumbLabel: "Hot and coastal", readTime: "6 minutes", level: "Beginner", photo: "ok_pool", photoAlt: "Outdoor kitchen with a stone counter beside a pool", toc: CLIMATE_TOC, Body: ClimateGuideBody },
+  "outdoor-kitchen-on-a-sloped-patio": { eyebrow: "Guide · Planning", h1: <>Outdoor kitchen on a <i>sloped patio.</i></>, lede: "Let the patio keep draining water away, and make the kitchen above it level.", crumbLabel: "Sloped patio", readTime: "4 minutes", level: "Beginner", photo: "ok_island", photoAlt: "Outdoor kitchen with a long island, bar stools and built-in grill under a reed roof", toc: SLOPE_TOC, Body: SlopeGuideBody },
 };
 

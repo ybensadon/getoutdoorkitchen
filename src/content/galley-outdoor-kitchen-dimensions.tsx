@@ -238,6 +238,7 @@ export function GalleyGuideBody({ showCalculator }: GuideBodyProps) {
         <li><DesignLink slug="outdoor-kitchen-island-with-seating" />: a 12 ft freestanding island, if one run is enough.</li>
         <li><DesignLink slug="u-shaped-outdoor-kitchen-with-bar" />: three connected runs around the cook.</li>
         <li><DesignLink slug="l-shaped-backyard-entertainer" />: an L-shape for a corner patio.</li>
+        <li><Link className="link" href="/designs/wok-burner-outdoor-kitchen-station">Wok Hei Fire Station</Link>: a single run for stir-frying, if two parallel counters will not fit.</li>
       </ul>
       <p>Open the <Link className="link" href={GALLEY_DESIGNER}>kitchen designer with a 16 ft galley</Link> to move the appliances around, see <Link className="link" href="/designs">all kitchen designs</Link>, or price the same galley in the <Link className="link" href={GALLEY_CALC}>cost calculator</Link>.</p>
 

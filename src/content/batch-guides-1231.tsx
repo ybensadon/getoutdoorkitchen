@@ -490,6 +490,7 @@ export function ClimateGuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="dry"><span className="n">05</span>Hot and dry climates</h2>
       <p>A dry climate still has strong sun and, in some places, freeze at night. In hot sun, pick a top whose maker states it is UV-stable outdoors, and ask for that statement in writing. If the site freezes while surfaces are wet, ask for freeze-thaw data as well. Compare tops by climate in the <GuideLink slug="outdoor-kitchen-countertop-materials">countertop materials guide</GuideLink>.</p>
+      <p>For a dry-climate starting point, try <Link className="link" href="/designs/southwestern-outdoor-kitchen">Sunset Mesa Taco Cantina</Link>.</p>
 
       <h2 id="faq"><span className="n">06</span>Climate materials questions</h2>
       <h3>What is the best material for an outdoor kitchen in Florida?</h3>

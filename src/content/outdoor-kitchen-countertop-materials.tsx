@@ -123,6 +123,7 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <h2 id="d"><span className="n">04</span>Best countertop for a hot, sunny climate</h2>
       <p>Sun is mostly a UV and finish question. The cleanest evidence is a maker&apos;s own written statement for outdoor use, such as <A href="https://www.neolith.com/us/exterior/outdoor-kitchen">Neolith&apos;s outdoor kitchen page</A>, which says its sintered stone will not be damaged by UV rays, rain or extreme weather. That is a manufacturer claim, so ask for the data sheet that backs it.</p>
       <p>Sealers can be the weak link. For concrete, the Concrete Countertop Institute warns that many sealers yellow or degrade in sunlight within months.</p>
+      <p>Compare it with <Link className="link" href="/designs/mediterranean-outdoor-kitchen">Amalfi Courtyard Supper Kitchen</Link>, which uses a tile counter under a pergola.</p>
       <div className="callout">
         <Icon name="flame" />
         <span><b>Next to the grill:</b> the countertop must also be noncombustible. Weber&apos;s <A href="https://www.manualslib.com/manual/188904/Weber-S-460tm.html?page=3">built-in grill manual</A> says all countertop finished surfaces must be a noncombustible material, and Napoleon&apos;s <A href="https://www.manualshelf.com/manual/napoleon/bipro665rbnss3/2-1-manual-english-french/page-18.html">Prestige Pro 665 manual</A> says the cabinet frame, cabinet and countertop must be noncombustible. Check your own appliance manual. A wood-burning oven also needs a smooth, cleanable, noncombustible face around its mouth; see <GuideLink slug="wood-fired-outdoor-kitchen">building around a wood-fired oven</GuideLink>.</span>
@@ -131,6 +132,7 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <h2 id="e"><span className="n">05</span>Salt air and the coast</h2>
       <p>Near the sea, stainless steel is the material to watch. The Australian Stainless Steel Development Association (ASSDA) says tea staining occurs most commonly within about five kilometres of the surf and gets worse closer to it, and that grade 316, or equivalent, should be the minimum within that distance. Wind exposure, pollution and heat can extend the affected range.</p>
       <p>Warranties matter here as well. Cambria&apos;s lifetime warranty lists product installed in areas exposed to saltwater as an unintended use that it does not cover. If you are on the coast, ask every maker in writing how its warranty treats salt exposure.</p>
+      <p>For a complete beach-house layout, see <Link className="link" href="/designs/coastal-outdoor-kitchen">a coastal outdoor kitchen under a solid roof</Link>.</p>
 
       <h2 id="f"><span className="n">06</span>Can you use quartz countertops outside?</h2>
       <p>Only if the maker sells and warrants that product for outdoor use. Cambria&apos;s Full Lifetime Warranty applies to interior use and lists outdoor installation, whether partly covered or otherwise sheltered or not, as not covered. Caesarstone takes a different route: it sells a dedicated Outdoor line with a <A href="https://www.caesarstoneus.com/wp-content/uploads/2021/07/US-Outdoor-Residential-Warranty.pdf">10-year limited residential warranty</A> that applies only to that line, in a single-family home, where outside temperatures stay between −13 and 122 °F.</p>
@@ -139,13 +141,16 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
       <h2 id="g"><span className="n">07</span>Porcelain vs granite for an outdoor kitchen</h2>
       <p>The difference is mostly in the paperwork. Porcelain and sintered stone come with manufacturer test data you can read: Dekton&apos;s sheet lists absorption, freeze-thaw, thermal shock and staining results by color family. Granite is a natural stone, so the useful questions go to the supplier and fabricator. To see granite on a brick base, open <Link className="link" href="/designs/brick-outdoor-kitchen">a brick outdoor kitchen design with a granite top</Link>.</p>
       <p>The Natural Stone Institute says many granites receive a factory resin treatment to fill micro-fissures, so ask whether your slab has one and whether the supplier rates that slab for exterior use. ASTM C615, the standard specification for granite dimension stone, covers absorption by weight, density, compressive strength, modulus of rupture, abrasion resistance and flexural strength, so ask for test results on those properties for the stone you are buying.</p>
+      <p>For granite on a stucco base, look at <Link className="link" href="/designs/modern-farmhouse-outdoor-kitchen">a modern farmhouse kitchen with granite counters</Link>.</p>
 
       <h2 id="h"><span className="n">08</span>Concrete countertops outdoors</h2>
       <p>Much of a concrete counter&apos;s outdoor performance rides on its sealer. The Concrete Countertop Institute says many sealers yellow or degrade in sunlight within months, that standard interior sealers fail outdoors quickly, and that anyone building outdoors should confirm a UV-specific formulation. The Institute sells its own sealers, so read its product claims as a vendor&apos;s. The principle holds for any maker, though: check the sealer&apos;s own data sheet for outdoor use before it goes on.</p>
+      <p>Match the top to the base by comparing <GuideLink slug="outdoor-kitchen-stucco-vs-stone-veneer">stucco and stone veneer finishes</GuideLink>.</p>
 
       <h2 id="i"><span className="n">09</span>Tile for an outdoor kitchen countertop</h2>
       <p>Tile can work if both the tile and the setting are right. TileLetter says porcelain that meets ANSI A137.1 (0.50% absorption or less by ASTM C373) is safe in exterior freeze-thaw locations. A tile that does not meet that number may still suit an exterior job, but only if the maker&apos;s technical data sheet recommends it for freezing conditions; if the sheet does not say so, TileLetter says, the tile can&apos;t be used there.</p>
       <p>The setting matters just as much. ANSI A108.5 calls for at least 95% mortar contact on the back of tile in all exterior installations, the TCNA Handbook calls movement joints essential, and most dry-set mortar makers require a working temperature of at least 40 °F (4 °C), held for 72 hours after installation. Choose an installer who works to those standards.</p>
+      <p>To see a colorful tiled top in a complete layout, open <Link className="link" href="/designs/southwestern-outdoor-kitchen">a southwestern outdoor kitchen with a tile counter</Link>.</p>
 
       <h2 id="j"><span className="n">10</span>Does an outdoor countertop need sealing?</h2>
       <p>It depends on the material. For granite, the Natural Stone Institute says most countertops do not need sealing, though many benefit from it, and it advises using a quality sealer where you do seal. For concrete, the sealer is the finish, so it has to be rated for sun. Dekton&apos;s data sheet reports 0.0% water absorption and stain-test results of &quot;not affected&quot; (ASTM C1378) and class 5 (EN ISO 10545-14).</p>
@@ -180,6 +185,7 @@ export function CountertopGuideBody({ cities, showCalculator }: GuideBodyProps) 
         <li><i />Slab thickness and weight confirmed with whoever supports the island</li>
         <li><i />Fabricator has told you whether a granite slab is resin-treated</li>
       </ul>
+      <p>To weigh the whole project before picking finishes, see <GuideLink slug="is-an-outdoor-kitchen-worth-it">how often you would use and pay for an outdoor kitchen</GuideLink>.</p>
 
       <FindBuilder slug="outdoor-kitchen-countertop-materials" cities={cities} number="14" />
 

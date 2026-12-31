@@ -90,7 +90,7 @@ test("every renderable guide keeps its existing publishedAt and every design has
   assert.equal(renderableGuides().find((g) => g.slug === "planning-your-outdoor-kitchen-layout").publishedAt, "2026-12-09");
   assert.equal(renderableGuides().find((g) => g.slug === "u-shaped-outdoor-kitchen-dimensions").publishedAt, "2026-12-24");
   const designs = publishedDesigns();
-  assert.equal(designs.length, 30);
+  assert.equal(designs.length, 31);
   for (const d of designs) {
     assert.match(d.publishedAt, /^\d{4}-\d{2}-\d{2}$/, d.slug);
     assert.ok(d.publishedAt <= d.updatedAt, d.slug);
@@ -98,6 +98,9 @@ test("every renderable guide keeps its existing publishedAt and every design has
   assert.equal(designs.find((d) => d.slug === "wood-fired-pizza-oven-patio").publishedAt, "2026-12-22");
   assert.equal(designs.find((d) => d.slug === "outdoor-kitchen-island-with-seating").publishedAt, "2026-12-27");
   assert.equal(designs.find((d) => d.slug === "corner-outdoor-kitchen").publishedAt, "2026-12-31");
+  assert.equal(designs.find((d) => d.slug === "southwestern-outdoor-kitchen").publishedAt, "2026-12-31");
+  assert.equal(renderableGuides().find((g) => g.slug === "what-fits-in-an-8-ft-outdoor-kitchen").publishedAt, "2026-12-22");
+  assert.equal(renderableGuides().find((g) => g.slug === "outdoor-kitchen-on-a-sloped-patio").publishedAt, "2026-12-31");
 });
 
 test("guide and design pages put CreatedDate under the H1 and do not show Updated", () => {

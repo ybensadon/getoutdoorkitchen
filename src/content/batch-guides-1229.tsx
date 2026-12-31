@@ -373,6 +373,7 @@ export function FloorGuideBody({ showCalculator }: GuideBodyProps) {
 
       <h2 id="base"><span className="n">04</span>Building an island on existing pavers vs a slab</h2>
       <p>A block-and-stone island is heavy. The framing guide says that weight is fine on a slab or a well-built paver base, and a problem on a deck until the framing is checked. Existing patio pavers laid for foot traffic are not automatically a foundation. Ask a mason or engineer whether the base under those pavers can carry the island, or whether a pad or thickened slab is needed. Permits for a new slab or a structural change are a question for your building department; see <GuideLink slug="do-you-need-a-permit-for-an-outdoor-kitchen">do you need a permit for an outdoor kitchen</GuideLink>.</p>
+      <p>If that base already drains toward or away from the house, read <GuideLink slug="outdoor-kitchen-on-a-sloped-patio">leveling cabinets without flattening the patio</GuideLink>.</p>
 
       <h2 id="designs"><span className="n">05</span>Designs on different floors</h2>
       <ul className="srcs">
@@ -414,6 +415,7 @@ export function LightGuideBody({ showCalculator }: GuideBodyProps) {
       <h2 id="a"><span className="n">01</span>Outdoor kitchen lighting: task, under-counter and ambient</h2>
       <p className="big">A usable night kitchen needs light on the grate and the board, a softer wash under the counter or along a backsplash, and ambient light so guests can see the bar. NKBA&apos;s indoor checklist says every work surface should be well illuminated with task and general lighting. Outdoors, add weather ratings and GFCI protection.</p>
       <p>Place the lights with the zones in the <GuideLink slug="planning-your-outdoor-kitchen-layout">layout guide</GuideLink>. Circuit, outlet and burial rules live in the <GuideLink slug="outdoor-kitchen-electrical-requirements">electrical guide</GuideLink>. A pavilion ceiling can carry a fan and lights: see <Link className="link" href="/designs/outdoor-kitchen-pavilion">an outdoor kitchen pavilion</Link>.</p>
+      <p>The same walkways need a suitable surface; read about <GuideLink slug="outdoor-kitchen-flooring-and-pavers">slip resistance and grease on patio floors</GuideLink>.</p>
 
       <h2 id="task"><span className="n">02</span>Task lighting over the grill and prep</h2>
       <p>Put task light where the cook looks: over the grill grate and over the prep counter. A hood often includes lights; size the hood from the manuals in the <GuideLink slug="outdoor-kitchen-vent-hood-and-cover-guide">vent hood guide</GuideLink>. Keep fixtures out of the grill maker&apos;s heat and clearance zone, and follow the fixture maker&apos;s outdoor rating.</p>

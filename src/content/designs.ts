@@ -48,6 +48,8 @@ export type CuratedDesign = {
   relatedSlugs: string[];
   guideSlugs: string[];
   published: boolean;
+  /** Real date the design first went live (YYYY-MM-DD); WebPage datePublished. Git first-commit of the entry. */
+  publishedAt: string;
   updatedAt: string;
 };
 
@@ -76,6 +78,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["grill-griddle-smoker-and-pizza-oven-outdoor-kitchen", "kamado-charcoal-grill-and-prep-station", "pitmaster-smoker-and-griddle-station", "covered-pergola-grill-and-fireplace"],
     guideSlugs: ["wood-fired-outdoor-kitchen", "what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-distance-from-house-and-clearances", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-28",
   },
   {
@@ -100,6 +103,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["built-in-griddle-and-breakfast-bar", "budget-diy-8-ft-grill-island", "l-shaped-backyard-entertainer", "game-day-tv-kegerator-bar"],
     guideSlugs: ["what-fits-in-a-10-ft-outdoor-kitchen", "outdoor-kitchen-counter-height-and-depth", "outdoor-kitchen-on-a-deck", "outdoor-fridge-for-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-28",
   },
   {
@@ -123,6 +127,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["tiki-bar-outdoor-kitchen", "poolside-swim-up-grill-and-cocktail-bar", "l-shaped-backyard-entertainer", "covered-pergola-grill-and-fireplace"],
     guideSlugs: ["outdoor-kitchen-electrical-requirements", "what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-counter-height-and-depth", "outdoor-fridge-for-outdoor-kitchen", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-lighting-ideas"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-29",
   },
   {
@@ -147,6 +152,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["grill-griddle-smoker-and-pizza-oven-outdoor-kitchen", "kamado-charcoal-grill-and-prep-station", "built-in-griddle-and-breakfast-bar", "pellet-grill-and-griddle-outdoor-kitchen"],
     guideSlugs: ["wood-fired-outdoor-kitchen", "outdoor-kitchen-distance-from-house-and-clearances", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-29",
   },
   {
@@ -170,6 +176,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["corner-outdoor-kitchen", "modern-outdoor-kitchen", "poolside-swim-up-grill-and-cocktail-bar", "galley-two-wall-chef-outdoor-kitchen"],
     guideSlugs: ["what-fits-in-a-12-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-plumbing-and-sink-guide", "l-shaped-outdoor-kitchen-dimensions", "straight-vs-l-shaped-outdoor-kitchen"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-29",
   },
   {
@@ -194,6 +201,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["outdoor-kitchen-pavilion", "screened-porch-lanai-kitchen-with-vent-hood", "backyard-grill-and-fire-pit-lounge", "game-day-tv-kegerator-bar"],
     guideSlugs: ["outdoor-kitchen-distance-from-house-and-clearances", "outdoor-kitchen-vent-hood-and-cover-guide", "outdoor-kitchen-gas-line-and-fuel-guide", "winterizing-an-outdoor-kitchen-for-cold-climates", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-lighting-ideas"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-29",
   },
   {
@@ -216,6 +224,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["small-deck-grill-and-prep-station", "small-10-ft-grill-bar", "l-shaped-backyard-entertainer", "built-in-griddle-and-breakfast-bar"],
     guideSlugs: ["what-fits-in-an-8-ft-outdoor-kitchen", "what-fits-in-a-6-ft-outdoor-kitchen", "outdoor-kitchen-countertop-materials", "cinder-block-and-cement-board-outdoor-kitchen-framing", "planning-your-outdoor-kitchen-layout", "built-in-grill-cutout-dimensions", "outdoor-kitchen-flooring-and-pavers"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-29",
   },
   {
@@ -285,6 +294,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["galley-two-wall-chef-outdoor-kitchen", "l-shaped-backyard-entertainer", "game-day-tv-kegerator-bar", "poolside-swim-up-grill-and-cocktail-bar"],
     guideSlugs: ["planning-your-outdoor-kitchen-layout", "what-fits-in-a-16-ft-outdoor-kitchen", "outdoor-kitchen-plumbing-and-sink-guide", "what-fits-in-a-14-ft-outdoor-kitchen", "u-shaped-outdoor-kitchen-dimensions"],
     published: true,
+    publishedAt: "2026-12-22",
     updatedAt: "2026-12-24",
   },
   {
@@ -310,6 +320,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["coastal-outdoor-kitchen", "tiki-bar-outdoor-kitchen", "l-shaped-backyard-entertainer", "game-day-tv-kegerator-bar"],
     guideSlugs: ["what-fits-in-a-14-ft-outdoor-kitchen", "outdoor-kitchen-plumbing-and-sink-guide", "outdoor-kitchen-electrical-requirements", "l-shaped-outdoor-kitchen-dimensions", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-cabinet-materials"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -334,6 +345,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill", "pitmaster-smoker-and-griddle-station", "wood-fired-pizza-oven-patio", "built-in-griddle-and-breakfast-bar"],
     guideSlugs: ["what-fits-in-a-12-ft-outdoor-kitchen", "wood-fired-outdoor-kitchen", "outdoor-kitchen-distance-from-house-and-clearances", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -358,6 +370,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["pitmaster-smoker-and-griddle-station", "pellet-grill-and-griddle-outdoor-kitchen", "small-10-ft-grill-bar", "budget-diy-8-ft-grill-island"],
     guideSlugs: ["what-fits-in-a-10-ft-outdoor-kitchen", "outdoor-kitchen-counter-height-and-depth", "outdoor-kitchen-gas-line-and-fuel-guide", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -382,6 +395,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["outdoor-kitchen-against-house-wall", "outdoor-kitchen-under-deck", "covered-pergola-grill-and-fireplace", "galley-two-wall-chef-outdoor-kitchen"],
     guideSlugs: ["outdoor-kitchen-vent-hood-and-cover-guide", "outdoor-kitchen-distance-from-house-and-clearances", "outdoor-kitchen-electrical-requirements", "what-fits-in-a-12-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -406,6 +420,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill", "covered-pergola-grill-and-fireplace", "game-day-tv-kegerator-bar", "small-10-ft-grill-bar"],
     guideSlugs: ["planning-your-outdoor-kitchen-layout", "what-fits-in-a-10-ft-outdoor-kitchen", "outdoor-kitchen-gas-line-and-fuel-guide", "winterizing-an-outdoor-kitchen-for-cold-climates", "outdoor-kitchen-flooring-and-pavers"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -430,6 +445,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["outdoor-kitchen-under-deck", "budget-diy-8-ft-grill-island", "small-10-ft-grill-bar", "built-in-griddle-and-breakfast-bar"],
     guideSlugs: ["outdoor-kitchen-on-a-deck", "what-fits-in-an-8-ft-outdoor-kitchen", "what-fits-in-a-6-ft-outdoor-kitchen", "outdoor-kitchen-distance-from-house-and-clearances", "cinder-block-and-cement-board-outdoor-kitchen-framing", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -456,6 +472,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["wok-burner-outdoor-kitchen-station", "u-shaped-outdoor-kitchen-with-bar", "l-shaped-backyard-entertainer", "poolside-swim-up-grill-and-cocktail-bar"],
     guideSlugs: ["galley-outdoor-kitchen-dimensions", "planning-your-outdoor-kitchen-layout", "what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-plumbing-and-sink-guide", "what-fits-in-a-16-ft-outdoor-kitchen"],
     published: true,
+    publishedAt: "2026-12-24",
     updatedAt: "2026-12-29",
   },
   {
@@ -480,6 +497,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["grill-griddle-smoker-and-pizza-oven-outdoor-kitchen", "pitmaster-smoker-and-griddle-station", "built-in-griddle-and-breakfast-bar", "kamado-charcoal-grill-and-prep-station"],
     guideSlugs: ["what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-electrical-requirements", "outdoor-kitchen-distance-from-house-and-clearances", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -504,6 +522,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["corner-outdoor-kitchen", "galley-two-wall-chef-outdoor-kitchen", "screened-porch-lanai-kitchen-with-vent-hood", "small-10-ft-grill-bar"],
     guideSlugs: ["outdoor-kitchen-distance-from-house-and-clearances", "outdoor-kitchen-vent-hood-and-cover-guide", "what-fits-in-a-10-ft-outdoor-kitchen", "outdoor-kitchen-backsplash-height-and-materials", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -529,6 +548,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["galley-two-wall-chef-outdoor-kitchen", "built-in-griddle-and-breakfast-bar", "screened-porch-lanai-kitchen-with-vent-hood", "u-shaped-outdoor-kitchen-with-bar"],
     guideSlugs: ["outdoor-kitchen-gas-line-and-fuel-guide", "outdoor-kitchen-vent-hood-and-cover-guide", "what-fits-in-a-12-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -553,6 +573,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["coastal-outdoor-kitchen", "poolside-swim-up-grill-and-cocktail-bar", "game-day-tv-kegerator-bar", "outdoor-kitchen-island-with-seating"],
     guideSlugs: ["outdoor-kitchen-counter-height-and-depth", "outdoor-kitchen-plumbing-and-sink-guide", "what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-lighting-ideas", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -577,6 +598,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["mediterranean-outdoor-kitchen", "l-shaped-backyard-entertainer", "outdoor-kitchen-island-with-seating", "galley-two-wall-chef-outdoor-kitchen"],
     guideSlugs: ["outdoor-kitchen-countertop-materials", "what-fits-in-a-14-ft-outdoor-kitchen", "outdoor-kitchen-cabinet-materials", "outdoor-kitchen-lighting-ideas", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -601,6 +623,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["mediterranean-outdoor-kitchen", "modern-farmhouse-outdoor-kitchen", "kamado-charcoal-grill-and-prep-station", "covered-pergola-grill-and-fireplace"],
     guideSlugs: ["cinder-block-and-cement-board-outdoor-kitchen-framing", "outdoor-kitchen-countertop-materials", "what-fits-in-a-14-ft-outdoor-kitchen", "wood-fired-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -625,6 +648,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["outdoor-kitchen-pavilion", "small-deck-grill-and-prep-station", "screened-porch-lanai-kitchen-with-vent-hood", "small-10-ft-grill-bar"],
     guideSlugs: ["outdoor-kitchen-vent-hood-and-cover-guide", "outdoor-kitchen-distance-from-house-and-clearances", "outdoor-kitchen-on-a-deck", "what-fits-in-a-10-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -689,6 +713,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["tiki-bar-outdoor-kitchen", "modern-outdoor-kitchen", "l-shaped-backyard-entertainer", "u-shaped-outdoor-kitchen-with-bar"],
     guideSlugs: ["outdoor-kitchen-counter-height-and-depth", "what-fits-in-a-12-ft-outdoor-kitchen", "planning-your-outdoor-kitchen-layout", "outdoor-kitchen-plumbing-and-sink-guide", "outdoor-kitchen-backsplash-height-and-materials", "outdoor-kitchen-lighting-ideas"],
     published: true,
+    publishedAt: "2026-12-27",
     updatedAt: "2026-12-29",
   },
   {
@@ -770,6 +795,7 @@ export const DESIGNS: CuratedDesign[] = [
       "outdoor-kitchen-counter-height-and-depth",
     ],
     published: true,
+    publishedAt: "2026-12-29",
     updatedAt: "2026-12-29",
   },
   {
@@ -810,6 +836,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["pitmaster-smoker-and-griddle-station", "wood-fired-pizza-oven-patio", "pellet-grill-and-griddle-outdoor-kitchen", "l-shaped-backyard-entertainer"],
     guideSlugs: ["l-shaped-outdoor-kitchen-dimensions", "built-in-grill-cutout-dimensions", "wood-fired-outdoor-kitchen", "what-size-should-an-outdoor-kitchen-be", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
   {
@@ -835,6 +862,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill", "modern-outdoor-kitchen", "wood-fired-pizza-oven-patio", "covered-pergola-grill-and-fireplace"],
     guideSlugs: ["what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-backsplash-height-and-materials", "wood-fired-outdoor-kitchen", "outdoor-kitchen-stucco-vs-stone-veneer", "outdoor-kitchen-vent-hood-and-cover-guide"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
   {
@@ -860,6 +888,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["brick-outdoor-kitchen", "rustic-stone-outdoor-kitchen-with-charcoal-and-gas-grill", "outdoor-kitchen-against-house-wall", "screened-porch-lanai-kitchen-with-vent-hood"],
     guideSlugs: ["what-fits-in-a-14-ft-outdoor-kitchen", "outdoor-kitchen-plumbing-and-sink-guide", "outdoor-kitchen-cabinet-materials", "outdoor-kitchen-vent-hood-and-cover-guide", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
   {
@@ -886,6 +915,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["poolside-swim-up-grill-and-cocktail-bar", "tiki-bar-outdoor-kitchen", "screened-porch-lanai-kitchen-with-vent-hood", "small-10-ft-grill-bar"],
     guideSlugs: ["what-fits-in-a-12-ft-outdoor-kitchen", "outdoor-kitchen-materials-for-hot-humid-and-coastal-climates", "outdoor-kitchen-cabinet-materials", "outdoor-kitchen-vent-hood-and-cover-guide", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
   {
@@ -912,6 +942,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["covered-pergola-grill-and-fireplace", "screened-porch-lanai-kitchen-with-vent-hood", "outdoor-kitchen-under-deck", "backyard-grill-and-fire-pit-lounge"],
     guideSlugs: ["outdoor-kitchen-vent-hood-and-cover-guide", "what-fits-in-a-16-ft-outdoor-kitchen", "outdoor-kitchen-lighting-ideas", "do-you-need-a-permit-for-an-outdoor-kitchen", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
   {
@@ -938,6 +969,7 @@ export const DESIGNS: CuratedDesign[] = [
     relatedSlugs: ["l-shaped-backyard-entertainer", "galley-two-wall-chef-outdoor-kitchen", "small-10-ft-grill-bar", "outdoor-kitchen-against-house-wall"],
     guideSlugs: ["l-shaped-outdoor-kitchen-dimensions", "straight-vs-l-shaped-outdoor-kitchen", "what-fits-in-an-8-ft-outdoor-kitchen", "what-size-should-an-outdoor-kitchen-be", "planning-your-outdoor-kitchen-layout"],
     published: true,
+    publishedAt: "2026-12-31",
     updatedAt: "2026-12-31",
   },
 ];

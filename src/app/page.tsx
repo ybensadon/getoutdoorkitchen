@@ -23,9 +23,10 @@ import type { IconName } from "@/lib/icons";
 import type { PhotoKey } from "@/lib/photos";
 // Old home hero/teaser styles are not imported: the redesign uses ./designer.css (approved mock styles).
 import "./designer.css";
-import { LOGO_PATH, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { LOGO_PATH, jsonLdScript, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
 
 const HOME_META = {
   path: "/",
@@ -60,7 +61,9 @@ const FEATURED_RECIPES: { slug: string; alt: string }[] = [
   { slug: "chicken-shawarma-spit", alt: "Shawarma wrap cut in half on a board" },
 ];
 
-async function HomeContent() {
+async function HomeContent({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
+  const q = await searchParams;
+  const indexable = Object.keys(q ?? {}).length === 0;
   await connection();
   const liveCities = await indexableCityStatuses();
   // Designer prices: the same price data (PriceSnapshot table, else src/content/prices.json) and the same
@@ -97,9 +100,10 @@ async function HomeContent() {
       <a className="home-skip" href="#designer">Skip to the designer</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(orgLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteLd)} />
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/", name: HOME_META.title, description: HOME_META.description, datePublished: PAGE_PUBLISHED["/"] }))} /> : null}
 
       {/* 1. Hero: Design your own outdoor kitchen (designer widget) + 2. Priced example designs */}
-      <Designer prices={priceTable} preview={preview} />
+      <Designer prices={priceTable} preview={preview} createdDate={indexable ? PAGE_PUBLISHED["/"] : null} />
 
       {/* 3. Pillar cards */}
       <section className="sec pillars" style={{ paddingTop: 0 }}>
@@ -239,10 +243,10 @@ async function HomeContent() {
   );
 }
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <Suspense fallback={null}>
-      <HomeContent />
+      <HomeContent searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import "@/components/coming-soon.css";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLdScript, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { CreatedDate } from "@/components/CreatedDate";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contractors/how-we-choose",
@@ -31,6 +34,7 @@ const STATES: [string, string][] = [
 export default function HowWeChoose() {
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/contractors/how-we-choose", name: "How we choose outdoor kitchen builders", datePublished: PAGE_PUBLISHED["/contractors/how-we-choose"] }))} />
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
@@ -42,6 +46,7 @@ export default function HowWeChoose() {
             <div className="t">
               <p className="eyebrow">How recommendations are chosen</p>
               <h1 className="h1">How we <i>pick builders.</i></h1>
+              <CreatedDate date={PAGE_PUBLISHED["/contractors/how-we-choose"]} />
               <p className="lede">Every builder on a city list shows why it is there: the outdoor kitchen pages on its own site, its license record where one exists, and when we last checked. These are the checks, in order of weight.</p>
             </div>
             <div className="m">

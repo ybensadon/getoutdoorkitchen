@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { publishedDesigns } from "@/content/designs";
@@ -8,6 +9,9 @@ import { toPriceTable } from "@/lib/price-data";
 import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
+import { CreatedDate } from "@/components/CreatedDate";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { webPageJsonLd } from "@/lib/seo";
 import "../designer.css";
 import "./designs.css";
 
@@ -25,7 +29,9 @@ export async function generateMetadata({ searchParams }: PageProps<"/designs">):
   return pageMetadata({ ...HUB_META, index: Object.keys(q ?? {}).length === 0 });
 }
 
-export default async function DesignsHub() {
+async function DesignsHubBody({ searchParams }: { searchParams: PageProps<"/designs">["searchParams"] }) {
+  const q = await searchParams;
+  const indexable = Object.keys(q ?? {}).length === 0;
   const { prices } = await loadPrices();
   const table = toPriceTable(prices);
   const designs = publishedDesigns();
@@ -42,6 +48,7 @@ export default async function DesignsHub() {
   return (
     <div className="pg-home pg-designs">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, crumbs))} />
+      {indexable ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/designs", name: "Outdoor kitchen designs", datePublished: PAGE_PUBLISHED["/designs"] }))} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(listLd)} />
       <section className="dz-top">
         <div className="wrap">
@@ -50,6 +57,7 @@ export default async function DesignsHub() {
           </nav>
           <p className="eyebrow" style={{ marginTop: 18 }}>Browse kitchens</p>
           <h1 className="dz-h1">Outdoor kitchen designs</h1>
+          {indexable ? <CreatedDate date={PAGE_PUBLISHED["/designs"]} /> : null}
           <p className="lede dz-lede">
             Real, configurable layouts. Each one opens with a live 2.5D preview and a planning range from dated, sourced prices, and you can change anything in the designer.
           </p>
@@ -84,5 +92,13 @@ export default async function DesignsHub() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function DesignsHub({ searchParams }: PageProps<"/designs">) {
+  return (
+    <Suspense fallback={null}>
+      <DesignsHubBody searchParams={searchParams} />
+    </Suspense>
   );
 }

@@ -78,6 +78,35 @@ export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
 
+/** WebPage JSON-LD. datePublished is included only when a real first-publish date is stored. dateModified is left out unless the page already had one. */
+export function webPageJsonLd({
+  siteUrl,
+  path,
+  name,
+  description,
+  datePublished,
+  dateModified,
+}: {
+  siteUrl: string;
+  path: string;
+  name: string;
+  description?: string;
+  datePublished?: string | null;
+  dateModified?: string | null;
+}) {
+  const published = datePublished && /^\d{4}-\d{2}-\d{2}$/.test(datePublished) ? datePublished : null;
+  const modified = dateModified && /^\d{4}-\d{2}-\d{2}$/.test(dateModified) ? dateModified : null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    ...(description ? { description } : {}),
+    url: `${siteUrl}${path === "/" ? "/" : path}`,
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+  };
+}
+
 /**
  * Article JSON-LD with the same shape as the guide pages: headline, description, dateModified (only when a real
  * date is known), author and publisher (the site Organization with its logo), and mainEntityOfPage.

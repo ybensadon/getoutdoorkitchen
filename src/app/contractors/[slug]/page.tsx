@@ -14,6 +14,8 @@ import { getLinkGate } from "@/lib/link-gate.server";
 import { categoryLabel, formatDate, formatPhone, licenseBoardName, milesFrom } from "@/lib/contractor-format";
 import { SITE_URL } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { CreatedDate } from "@/components/CreatedDate";
+import { CITY_PAGE_PUBLISHED } from "@/content/page-dates";
 import "../city.css";
 
 // City pages read the database at request time (the build has no database). The proxy
@@ -246,6 +248,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             description: cityDescription(p),
             // Same date the page shows as "last checked" and the sitemap uses as lastmod.
             dateModified: p.lastVerified,
+            ...(p.eligibility.indexable ? { datePublished: CITY_PAGE_PUBLISHED } : {}),
           }),
         )}
       />
@@ -260,6 +263,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             <div className="l">
               <p className="eyebrow">Checked builders · {city.name}, {city.state}</p>
               <h1 className="h1">Outdoor kitchen builders in <i>{city.name}.</i></h1>
+              {p.eligibility.indexable ? <CreatedDate date={CITY_PAGE_PUBLISHED} /> : null}
               <p className="lede">A short list of builders around {city.name} whose own websites show outdoor kitchen work. Every listing shows why it&apos;s here and when we checked.</p>
             </div>
             <div className="r">

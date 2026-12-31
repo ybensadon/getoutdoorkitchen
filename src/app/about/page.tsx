@@ -5,6 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { AI_NOTE_LONG, SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
+import { CreatedDate } from "@/components/CreatedDate";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { webPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -16,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function About() {
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/about", name: "About", datePublished: PAGE_PUBLISHED["/about"] }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "About", path: "/about" }]))} />
 
       <section className="soon-top">
@@ -28,6 +32,7 @@ export default function About() {
             <div className="t">
               <p className="eyebrow">About us</p>
               <h1 className="h1">Build it, price it, <i>cook in it.</i></h1>
+              <CreatedDate date={PAGE_PUBLISHED["/about"]} />
               <p className="lede">GetOutdoorKitchen helps you plan an outdoor kitchen from first sketch to first fire: ideas, cost ranges, local builders and recipes for every kind of fire.</p>
             </div>
           </div>

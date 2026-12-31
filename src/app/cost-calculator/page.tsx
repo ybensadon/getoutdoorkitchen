@@ -16,7 +16,8 @@ import { indexableCityStatuses } from "@/lib/contractors";
 import { renderableGuides } from "@/content/guides";
 import { publishedDesigns } from "@/content/designs";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
-import { PAGE_UPDATED } from "@/content/page-dates";
+import { PAGE_PUBLISHED, PAGE_UPDATED } from "@/content/page-dates";
+import { CreatedDate } from "@/components/CreatedDate";
 import "./calculator.css";
 
 const CALCULATOR_TITLE = "Outdoor kitchen cost calculator";
@@ -79,6 +80,7 @@ function calculatorArticleLd(prices: PriceFile) {
     path: "/cost-calculator",
     headline: CALCULATOR_TITLE,
     description: CALCULATOR_DESCRIPTION,
+    datePublished: CALCULATOR_INDEXABLE ? PAGE_PUBLISHED["/cost-calculator"] : null,
     dateModified: dates.length ? dates[dates.length - 1] : null,
   });
 }
@@ -106,6 +108,7 @@ export default async function CalculatorPage() {
             <div className="l">
               <p className="eyebrow">Cost calculator</p>
               <h1 className="h1" style={{ marginTop: 14 }}>Price your outdoor kitchen, <i>appliances and all.</i></h1>
+              {CALCULATOR_INDEXABLE ? <CreatedDate date={PAGE_PUBLISHED["/cost-calculator"]} /> : null}
               <p className="lede" style={{ marginTop: 14, maxWidth: 640 }}>Five quick choices and {total} appliances and extras, split into the parts a builder will quote. No email needed to see or save it.</p>
             </div>
             <div className="r"><a className="tag" href="#sources" style={{ height: 32, fontSize: 12.5, padding: "0 14px" }}>Prices checked {checkedLabel(prices)}</a></div>

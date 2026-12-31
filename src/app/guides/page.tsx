@@ -9,6 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { SHARE_IMAGES } from "@/lib/photos";
+import { CreatedDate } from "@/components/CreatedDate";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { webPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/guides",
@@ -22,6 +25,7 @@ export default function GuidesIndex() {
   const published = renderableGuides();
   return (
     <div className="pg-guide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/guides", name: "Outdoor kitchen guides", datePublished: PAGE_PUBLISHED["/guides"] }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]))} />
 
       <section className="gtop">
@@ -33,6 +37,7 @@ export default function GuidesIndex() {
             <div className="t">
               <p className="eyebrow">How-to guides</p>
               <h1 className="h1" style={{ marginTop: 14 }}>Outdoor kitchen guides</h1>
+              <CreatedDate date={PAGE_PUBLISHED["/guides"]} />
               <p className="lede" style={{ marginTop: 16, maxWidth: 680 }}>
                 Layout, utilities, materials, permits and hiring, plainly explained. Start with the <Link className="link" href="/guides/planning-your-outdoor-kitchen-layout">layout guide</Link>: it decides almost everything else.
               </p>

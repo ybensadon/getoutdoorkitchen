@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { PHOTOS, photographerUrl, unsplashUrl, UTM } from "@/lib/photos";
 import { allLivePhotos, providerHome, providerName } from "@/lib/db-photos";
 import "@/components/coming-soon.css";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd, jsonLdScript } from "@/lib/seo";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/photo-credits",
@@ -16,6 +18,7 @@ export default async function PhotoCredits() {
   const live = await allLivePhotos();
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/photo-credits", name: "Photo credits", datePublished: PAGE_PUBLISHED["/photo-credits"] }))} />
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

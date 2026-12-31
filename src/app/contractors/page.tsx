@@ -6,7 +6,9 @@ import { PlanCards } from "@/components/PlanCards";
 import { StateJump } from "@/components/StateJump";
 import { cityPath, STATE_NAMES } from "@/lib/cities";
 import { cityStatuses } from "@/lib/contractors";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLdScript, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { SITE_URL } from "@/lib/site";
 import { connection } from "next/server";
 import { NearYou } from "@/components/NearYou";
 import type { CityGroup } from "@/components/CityDirectory";
@@ -48,6 +50,7 @@ async function ContractorsBody() {
   return (
     <div className="pg-soon">
       <ScrollTopOnNavigate />
+      {live.length > 0 ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/contractors", name: "Outdoor kitchen builders by city", datePublished: PAGE_PUBLISHED["/contractors"] }))} /> : null}
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

@@ -18,6 +18,7 @@ import "../guide.css";
 import "../../designer.css";
 import "../../designs/designs.css";
 import { DesignsUsingGuide } from "@/components/DesignsUsingGuide";
+import { CreatedDate } from "@/components/CreatedDate";
 
 // City links in the builder block are read at request time (the build has no database).
 export const instant = false;
@@ -97,6 +98,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             <div className="t">
               <p className="eyebrow">{body.eyebrow}</p>
               <h1 className="h1" style={{ marginTop: 14 }}>{body.h1}</h1>
+              <CreatedDate date={g.publishedAt} />
               <p className="lede" style={{ marginTop: 16, maxWidth: 680 }}>
                 {body.lede}
               </p>
@@ -104,7 +106,6 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             <div className="m">
               <div className="byline">
                 <div><small>Read</small><b>{body.readTime}</b></div>
-                <div><small>Updated</small><b>Dec 2026</b></div>
                 <div><small>By</small><b>GetOutdoorKitchen</b></div>
                 <div><small>Level</small><b>{body.level}</b></div>
               </div>

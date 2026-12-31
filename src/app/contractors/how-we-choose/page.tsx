@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import "@/components/coming-soon.css";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLdScript, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { PAGE_PUBLISHED } from "@/content/page-dates";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contractors/how-we-choose",
@@ -31,6 +33,7 @@ const STATES: [string, string][] = [
 export default function HowWeChoose() {
   return (
     <div className="pg-soon">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(webPageJsonLd({ siteUrl: SITE_URL, path: "/contractors/how-we-choose", name: "How we choose outdoor kitchen builders", datePublished: PAGE_PUBLISHED["/contractors/how-we-choose"] }))} />
       <section className="soon-top">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

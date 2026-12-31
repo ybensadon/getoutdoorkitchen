@@ -14,6 +14,7 @@ import { getLinkGate } from "@/lib/link-gate.server";
 import { categoryLabel, formatDate, formatPhone, licenseBoardName, milesFrom } from "@/lib/contractor-format";
 import { SITE_URL } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
+import { CITY_PAGE_PUBLISHED } from "@/content/page-dates";
 import "../city.css";
 
 // City pages read the database at request time (the build has no database). The proxy
@@ -246,6 +247,7 @@ export default async function CityPage({ params }: PageProps<"/contractors/[slug
             description: cityDescription(p),
             // Same date the page shows as "last checked" and the sitemap uses as lastmod.
             dateModified: p.lastVerified,
+            ...(p.eligibility.indexable ? { datePublished: CITY_PAGE_PUBLISHED } : {}),
           }),
         )}
       />
